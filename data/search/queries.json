@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q-01",
+    "text": "Gece yeterince dinlenemezsem zihnim neden bulanık olur?",
+    "relevant": [
+      "doc-001"
+    ]
+  },
+  {
+    "id": "q-02",
+    "text": "Mikropların yayılmasını önlemek için ellerimi nasıl temizlemeliyim?",
+    "relevant": [
+      "doc-004"
+    ]
+  },
+  {
+    "id": "q-03",
+    "text": "Doğu Roma'nın hükümdarlığı hangi yıl son buldu?",
+    "relevant": [
+      "doc-007"
+    ]
+  },
+  {
+    "id": "q-04",
+    "text": "Gökyüzündeki nem neden tekrar aşağı iner?",
+    "relevant": [
+      "doc-023"
+    ]
+  },
+  {
+    "id": "q-05",
+    "text": "Evi boşaltırken ev sahibinden güvence parasını geri isteyebilir miyim?",
+    "relevant": [
+      "doc-027"
+    ]
+  },
+  {
+    "id": "q-06",
+    "text": "İnternetten aldığım ayakkabıdan vazgeçersem ne yapmalıyım?",
+    "relevant": [
+      "doc-029"
+    ]
+  },
+  {
+    "id": "q-07",
+    "text": "Şehrin iki yakasını denizin altından birleştiren hat",
+    "relevant": [
+      "doc-036"
+    ]
+  },
+  {
+    "id": "q-08",
+    "text": "Zeytinyağıyla ovulmuş pehlivanların Trakya'daki yıllık karşılaşması",
+    "relevant": [
+      "doc-035"
+    ]
+  },
+  {
+    "id": "q-09",
+    "text": "Kırmızı baklagilden yapılan kaşıkla yenen sıcak yemek",
+    "relevant": [
+      "doc-011"
+    ]
+  },
+  {
+    "id": "q-10",
+    "text": "Cam lif üzerinden çok hızlı bağlantı nasıl sağlanıyor?",
+    "relevant": [
+      "doc-020"
+    ]
+  },
+  {
+    "id": "q-11",
+    "text": "Bilgisayarlar örneklere bakarak kendiliğinden nasıl beceri kazanır?",
+    "relevant": [
+      "doc-018"
+    ]
+  },
+  {
+    "id": "q-12",
+    "text": "Hasarlı bir cihaz için satıcıdan hangi talepte bulunabilirim?",
+    "relevant": [
+      "doc-028"
+    ]
+  }
+]
