@@ -1,0 +1,18 @@
+Açık Zekâ (Open Intelligence)
+Copyright 2026 Sercan Solmaz and Açık Zekâ contributors
+
+This is an independent community project. It is NOT an official product of
+TÜBİTAK or TÜBİTAK BİLGEM and is not endorsed, sponsored or certified by them.
+
+Built with Bilge — https://bilge.gov.tr/license
+Bilge ile geliştirilmiştir.
+
+The Lab's precomputed results are outputs of BILGEM-AI/Bilge-embedding-1B,
+licensed under the TÜBİTAK Bilge Community License Agreement 1.0
+(bilge-community-1.0). "Tübitak Bilge" is used as a trademark by TÜBİTAK BİLGEM;
+this project uses the name only to identify the origin of the models.
+
+Licensing in this repository:
+  - Source code: MIT (LICENSE)
+  - data/meaning, data/search, content/: CC BY 4.0
+  - Third-party components: THIRD_PARTY_NOTICES.md

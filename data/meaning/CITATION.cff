@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "Open Turkish Meaning Dataset"
+version: 0.1.0
+date-released: 2026-12-12
+license: CC-BY-4.0
+authors:
+  - name: "Açık Zekâ contributors"
+  - family-names: Solmaz
+    given-names: Sercan
+keywords: [turkish, semantics, idioms, evaluation, embeddings]
