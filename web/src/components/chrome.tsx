@@ -25,21 +25,21 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
         {dict.nav.skip}
       </a>
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-        <Link href={href(locale)} className="flex items-baseline gap-2 font-semibold tracking-tight">
+        <Link href={href(locale)} className="flex items-baseline gap-2 whitespace-nowrap font-semibold tracking-tight">
           <span aria-hidden className="inline-block h-3 w-3 translate-y-[1px] bg-accent" />
           <span className="text-lg">{locale === "tr" ? site.name : site.nameEn}</span>
           <span className="hidden font-mono text-[0.7rem] font-normal text-muted sm:inline">v{site.version}</span>
         </Link>
 
-        <nav aria-label="Ana / Main" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Ana / Main" className="hidden items-center gap-1 whitespace-nowrap lg:flex">
           {primary.map((item) => (
             <Link key={item.path} href={href(locale, item.path)} className="px-3 py-2 text-[0.95rem] font-medium hover:text-accent">
               {item.label}
             </Link>
           ))}
-          <span aria-hidden className="mx-2 h-5 w-px bg-rule" />
+          <span aria-hidden className="mx-2 hidden h-5 w-px bg-rule xl:block" />
           {secondary.map((item) => (
-            <Link key={item.path} href={href(locale, item.path)} className="px-2.5 py-2 text-sm text-muted hover:text-ink">
+            <Link key={item.path} href={href(locale, item.path)} className="hidden px-2.5 py-2 text-sm text-muted hover:text-ink xl:block">
               {item.label}
             </Link>
           ))}
@@ -51,7 +51,7 @@ export function SiteHeader({ locale, dict }: { locale: Locale; dict: Dictionary 
             <ThemeToggle labels={themeLabels} />
           </div>
           {/* No-JS friendly mobile menu */}
-          <details className="relative lg:hidden">
+          <details className="relative xl:hidden">
             <summary className="grid h-9 cursor-pointer list-none place-items-center border border-ink px-3 text-sm font-medium [&::-webkit-details-marker]:hidden">
               {dict.nav.menu}
             </summary>

@@ -1,0 +1,36 @@
+name: Model integration (manual)
+
+# Runs the real model only when a maintainer starts it. Needs a repository secret
+# HF_TOKEN from an account that has accepted the Bilge license itself.
+# Weights are cached between runs instead of downloaded every time.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  embed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-bilge-embedding-1b-fe3d333f
+      - run: |
+          pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.5.0"
+          pip install -r services/inference/requirements.txt
+      - name: Generate precomputed results on CPU (float32)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python scripts/generate_embeddings.py all --device cpu --dtype float32
+      - run: python scripts/validate_data.py && python scripts/run_evaluations.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluations
+          path: data/evaluations/

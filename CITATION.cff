@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it as below."
+type: software
+title: "Açık Zekâ (Open Intelligence)"
+abstract: "An independent, open-source community platform around TÜBİTAK BİLGEM's BİLGE Turkish language models: model catalog, guides, a Turkish Meaning Lab and the Open Turkish Meaning Dataset."
+version: 0.1.0
+date-released: 2026-12-12
+license: MIT
+authors:
+  - family-names: Solmaz
+    given-names: Sercan
+  - name: "Açık Zekâ contributors"
+keywords: [turkish, nlp, embeddings, bilge, open-source]
