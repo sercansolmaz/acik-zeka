@@ -1,0 +1,233 @@
+[
+  {
+    "slug": "bilge-wiki-tr-plus",
+    "name": "BILGEM-AI/BILGE-Wiki-Tr-Plus",
+    "description": {
+      "tr": "Türkçe Vikipedi dökümünden (20 Kasım 2025) türetilmiş; her kayda bir anotasyon modeliyle konu etiketi ve kalite skoru eklenmiş.",
+      "en": "Derived from the Turkish Wikipedia dump (20 November 2025); an annotator model added a topic label and quality score to each entry."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/BILGE-Wiki-Tr-Plus",
+    "languages": [
+      "tr"
+    ],
+    "category": "pretraining",
+    "format": "json",
+    "size": "100K<n<1M",
+    "license": "CC-BY-4.0",
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "bilge-synthetic-stories",
+    "name": "BILGEM-AI/BILGE-Synthetic-Stories",
+    "description": {
+      "tr": "Cosmopedia yöntemiyle, 27B parametreli bir modelle üretilmiş sentetik Türkçe hikâyeler.",
+      "en": "Synthetic Turkish stories generated with a 27B-parameter model following the Cosmopedia method."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/BILGE-Synthetic-Stories",
+    "languages": [
+      "tr"
+    ],
+    "category": "pretraining",
+    "format": "json",
+    "size": "1M<n<10M",
+    "license": "Apache-2.0",
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "bilge-synthetic-math",
+    "name": "BILGEM-AI/BILGE-Synthetic-Math",
+    "description": {
+      "tr": "Cosmopedia yöntemiyle, 27B parametreli bir modelle üretilmiş sentetik Türkçe matematik metinleri.",
+      "en": "Synthetic Turkish math texts generated with a 27B-parameter model following the Cosmopedia method."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/BILGE-Synthetic-Math",
+    "languages": [
+      "tr"
+    ],
+    "category": "pretraining",
+    "format": "json",
+    "size": "1M<n<10M",
+    "license": "Apache-2.0",
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "bilge-synthetic-web",
+    "name": "BILGEM-AI/BILGE-Synthetic-Web",
+    "description": {
+      "tr": "Cosmopedia yöntemiyle, 27B parametreli bir modelle üretilmiş sentetik Türkçe web tarzı metinler.",
+      "en": "Synthetic Turkish web-style texts generated with a 27B-parameter model following the Cosmopedia method."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/BILGE-Synthetic-Web",
+    "languages": [
+      "tr"
+    ],
+    "category": "pretraining",
+    "format": "json",
+    "size": "1M<n<10M",
+    "license": "Apache-2.0",
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "gsm8k-tr",
+    "name": "BILGEM-AI/GSM8K-TR",
+    "description": {
+      "tr": "openai/gsm8k (main) matematik problemlerinin Türkçe çevirisi. Yalnızca değerlendirme için; eğitim verisi olarak kullanılması amaçlanmıyor.",
+      "en": "Turkish translation of openai/gsm8k (main) math word problems. Intended for evaluation only, not for training."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/GSM8K-TR",
+    "languages": [
+      "tr",
+      "en"
+    ],
+    "category": "benchmark",
+    "format": "json",
+    "size": "1K<n<10K",
+    "license": "MIT",
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "bilge-tiny-mathqs",
+    "name": "BILGEM-AI/Bilge-Tiny-MathQs",
+    "description": {
+      "tr": "google/gemma-4-31B-it ile sentetik üretilmiş 310 Türkçe matematik sorusu (soru, adım adım çözüm, cevap).",
+      "en": "310 Turkish math questions synthetically generated with google/gemma-4-31B-it (problem, step-by-step solution, answer)."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/Bilge-Tiny-MathQs",
+    "languages": [
+      "tr"
+    ],
+    "category": "benchmark",
+    "format": "json",
+    "size": "n<1K",
+    "license": "Apache-2.0",
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "arc-challenge-tr",
+    "name": "BILGEM-AI/ARC-Challenge-TR",
+    "description": {
+      "tr": "ARC-Challenge test bölümünden 1.172 çoktan seçmeli fen sorusu ve Türkçe çevirileri.",
+      "en": "1,172 multiple-choice science questions from the ARC-Challenge test split with Turkish translations."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/ARC-Challenge-TR",
+    "languages": [
+      "tr",
+      "en"
+    ],
+    "category": "benchmark",
+    "format": "json",
+    "size": "1K<n<10K",
+    "license": "CC-BY-SA-4.0",
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "ea-mt-benchmark-1375",
+    "name": "BILGEM-AI/EA-MT-Benchmark-1375",
+    "description": {
+      "tr": "EA-MT Benchmark en-tr yapılandırmasından 1.375 örneklik alt küme; varlık farkındalıklı, kültürlerarası çeviri değerlendirmesi.",
+      "en": "A 1,375-example subset of the EA-MT Benchmark en-tr configuration for entity-aware, cross-cultural translation evaluation."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/EA-MT-Benchmark-1375",
+    "languages": [
+      "en",
+      "tr"
+    ],
+    "category": "translation",
+    "format": "json",
+    "size": "1K<n<10K",
+    "license": "CC-BY-SA-4.0",
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "hellaswag-tr",
+    "name": "BILGEM-AI/Hellaswag-TR",
+    "description": {
+      "tr": "Türkçe kaynak metinlerden kurulmuş 1.554 pasajlık, dört seçenekli devam seçme testi (çeviri değil).",
+      "en": "A 1,554-passage, four-choice continuation benchmark built from Turkish source texts (not a translation)."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/Hellaswag-TR",
+    "languages": [
+      "tr"
+    ],
+    "category": "benchmark",
+    "format": "json",
+    "size": "1K<n<10K",
+    "license": null,
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "piqa-tr",
+    "name": "BILGEM-AI/PIQA-TR",
+    "description": {
+      "tr": "PIQA fiziksel sağduyu testinin Türkçe çevirisi; yalnızca değerlendirme için (canary GUID içerir).",
+      "en": "Turkish translation of the PIQA physical commonsense benchmark; for evaluation only (contains a canary GUID)."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/PIQA-TR",
+    "languages": [
+      "tr"
+    ],
+    "category": "benchmark",
+    "format": "json",
+    "size": "1K<n<10K",
+    "license": null,
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "turpat-logo-3k",
+    "name": "BILGEM-AI/TURPAT-Logo-3K",
+    "description": {
+      "tr": "Görüntü getirme / embedding modellerini değerlendirmek için marka logosu üçlüleri (anchor, positive, negative).",
+      "en": "Trademark logo triplets (anchor, positive, negative) for evaluating image retrieval / embedding models."
+    },
+    "owner": "TÜBİTAK BİLGEM",
+    "source": "https://huggingface.co/datasets/BILGEM-AI/TURPAT-Logo-3K",
+    "languages": [
+      "tr"
+    ],
+    "category": "vision",
+    "format": "parquet",
+    "size": "1K<n<10K",
+    "license": null,
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "open-turkish-meaning",
+    "name": "Open Turkish Meaning Dataset",
+    "description": {
+      "tr": "Bu projenin özgün Türkçe anlam test seti: deyimler, atasözleri, olumsuzluk, ek yapısı ve daha fazlası. Durum etiketleriyle (taslak, inceleme bekliyor, insan onaylı) yayımlanır.",
+      "en": "This project's original Turkish meaning test set: idioms, proverbs, negation, suffixes and more. Published with review status labels (draft, pending review, human-reviewed)."
+    },
+    "owner": "Açık Zekâ topluluğu",
+    "source": "https://github.com/sercansolmaz/acik-zeka/tree/main/data/meaning",
+    "languages": [
+      "tr"
+    ],
+    "category": "meaning",
+    "format": "jsonl",
+    "size": null,
+    "license": "CC-BY-4.0",
+    "gated": false,
+    "lastVerified": "2026-12-12"
+  }
+]

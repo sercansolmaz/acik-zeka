@@ -1,0 +1,23 @@
+# deps / builds
+node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+*.tsbuildinfo
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# model files never go in git
+*.safetensors
+*.bin
+*.gguf
+models/
+hf-cache/
+# secrets
+.env
+.env.*
+!.env.example
+# os
+.DS_Store
