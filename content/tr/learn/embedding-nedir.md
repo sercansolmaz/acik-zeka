@@ -19,13 +19,13 @@ Embedding, bir metni karşılaştırılabilir sayılardan oluşan bir vektörle 
 
 ## BİLGE modelinin belgelenmiş özellikleri
 
-Araştırma kaydına göre model çift yönlü dikkat, mean pooling ve L2 normalizasyon kullanır; çıktı vektörü 2048 boyutludur. Matryoshka desteği yoktur, bu yüzden tam 2048 boyut kullanılmalıdır. Boyutu keyfî biçimde kesmek, kartın tanımladığı kullanımdan uzaklaşır. Bu bilgilerden başka bir embedding modelinin aynı davranışı göstereceği sonucu çıkmaz.
+Model kartına göre model çift yönlü dikkat, mean pooling ve L2 normalizasyon kullanır; çıktı vektörü 2048 boyutludur. Matryoshka desteği yoktur, bu yüzden tam 2048 boyut kullanılmalıdır. Boyutu keyfî biçimde kesmek, kartın tanımladığı kullanımdan uzaklaşır. Bu bilgilerden başka bir embedding modelinin aynı davranışı göstereceği sonucu çıkmaz.
 
 Kartta 8192 token sınırı belirtilir; eğitim 2048 token ile yapılmıştır. Bu iki bilgiyi birbirine eşitlemeyin. Uzun belgeleri tek parça işlemek yerine anlamlı bölümlere ayırmayı değerlendirebilirsiniz. Bölme tercihinin etkisini kendi belge grubunuzda ölçün; belirli bir parça uzunluğunun her görevde üstün olduğunu varsaymayın. [Tokenizer rehberi](/tr/learn/tokenizer-nasil-calisir), token ile kelimenin neden ayrı ele alındığını anlatır.
 
 ## Arama ile simetrik karşılaştırma farklıdır
 
-Arama görevinde soru ve belge aynı role sahip değildir. Model kartındaki kullanım, sorgu için `encode_query`, belgeler için `encode_document` yöntemlerini ayırır. Model yapılandırmasında görev prompt'ları kayıtlıdır. Düz `encode()` çağrısının otomatik olarak arama talimatı eklediğini varsaymayın; araştırma kaydında varsayılan prompt adının boş olduğu belirtilir.
+Arama görevinde soru ve belge aynı role sahip değildir. Model kartındaki kullanım, sorgu için `encode_query`, belgeler için `encode_document` yöntemlerini ayırır. Model yapılandırmasında görev prompt'ları kayıtlıdır. Düz `encode()` çağrısının otomatik olarak arama talimatı eklediğini varsaymayın; model kartına göre varsayılan prompt adı boştur.
 
 İki cümleyi simetrik anlamsal benzerlik açısından karşılaştırırken ise iki tarafa da `prompt_name="sts"` uygulanır. Yalnız bir tarafa bu talimatı eklemek, aynı karşılaştırma düzenini korumaz. Görevi seçtikten sonra kayıtlarınızda kullanılan yöntemi ve prompt adını belirtin. Böylece farklı ayarlarla üretilen sonuçlar yanlışlıkla aynı deney gibi görünmez.
 

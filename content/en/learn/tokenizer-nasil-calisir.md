@@ -19,7 +19,7 @@ When learning, first read the sentence as a person, then consider the representa
 
 ## Separate assumptions from measurements in Turkish examples
 
-It may seem useful to predict exact token counts for a word with suffixes, punctuation or a different spelling. However, do not publish those numbers as results without measuring them using BİLGE's actual tokenizer files. The research record states that gated files could not be downloaded and that the Tokenizer Lab is awaiting model testing. This article therefore contains no token breakdown presented as a real output.
+It may seem useful to predict exact token counts for a word with suffixes, punctuation or a different spelling. However, do not publish those numbers as results without measuring them using BİLGE's actual tokenizer files. This article therefore contains no token breakdown presented as a real output.
 
 To prepare an experiment, choose a short sentence, its negated version and a version with different suffixes. These are suggested test inputs, not claims about exactly how the model will split them. Record the source text, tokenizer version and model revision together. This prevents outputs from two different installations from being mistaken for the same experiment.
 
@@ -33,7 +33,7 @@ When planning to split a document, consider headings, paragraph boundaries and w
 
 The released BİLGE models are gated on Hugging Face. Accept the license through your own account before obtaining tokenizer files. Follow the [Hugging Face guide](/en/learn/hugging-face-kullanimi) for authentication. Do not write a token into shared notes, article text or source code; when needed, keep it in the `HF_TOKEN` environment variable.
 
-The embedding model uses custom modeling code. The research record calls for inspecting that code before execution. A downloadable file does not establish that every execution option has been verified in your local environment. This article supplies no specific tokenizer API call or sample output, because usage details absent from the source should not be presented as a finished recipe.
+According to the model card, the embedding model uses custom modeling code. Inspect that code before execution. A downloadable file does not establish that every execution option has been verified in your local environment. This article supplies no specific tokenizer API call or sample output, because usage details absent from the source should not be presented as a finished recipe.
 
 Public model use requires “Built with Bilge — https://bilge.gov.tr/license”. “Bilge” cannot be a product brand; nominative use identifying the model is permitted. This summary is not legal advice.
 

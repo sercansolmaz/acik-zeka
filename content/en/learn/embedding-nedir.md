@@ -19,13 +19,13 @@ An embedding represents text as a vector: a sequence of numbers that can be comp
 
 ## Documented properties of the BİLGE model
 
-According to the research record, the model uses bidirectional attention, mean pooling and L2 normalization, with a 2048-dimensional output vector. It has no Matryoshka support, so the full 2048 dimensions should be used. Arbitrarily truncating the vector departs from the documented usage. These properties do not establish that another embedding model behaves in the same way.
+According to the model card, the model uses bidirectional attention, mean pooling and L2 normalization, with a 2048-dimensional output vector. It has no Matryoshka support, so the full 2048 dimensions should be used. Arbitrarily truncating the vector departs from the documented usage. These properties do not establish that another embedding model behaves in the same way.
 
 The card specifies an 8192-token limit and states that training used 2048 tokens. Those are different facts. For long documents, consider splitting the text into meaningful passages rather than processing everything as one piece. Evaluate the effect on your own document collection; do not assume that one passage length is best for every task. The [tokenizer guide](/en/learn/tokenizer-nasil-calisir) explains why tokens and words need separate treatment.
 
 ## Search differs from symmetric comparison
 
-In search, a question and a document have different roles. The model card's usage distinguishes `encode_query` for queries from `encode_document` for documents. Task prompts are registered in the model configuration. Do not assume that a plain `encode()` call automatically adds the search instruction: the research record states that the default prompt name is unset.
+In search, a question and a document have different roles. The model card's usage distinguishes `encode_query` for queries from `encode_document` for documents. Task prompts are registered in the model configuration. Do not assume that a plain `encode()` call automatically adds the search instruction: the model card states that the default prompt name is unset.
 
 For symmetric semantic similarity between two sentences, apply `prompt_name="sts"` to both sides. Adding it to only one side does not preserve the same comparison setup. Once you choose a task, record the method and prompt name. This prevents results produced under different settings from being mistaken for the same experiment.
 

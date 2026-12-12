@@ -15,13 +15,13 @@ sources:
 
 ## Start with the repository identifier
 
-When inspecting a model page on Hugging Face, first read the owner and complete repository identifier. The released BİLGE models verified in the research record belong to the `BILGEM-AI` account. Seeing the word “bilge” in a search result does not prove that it belongs to this family. The research record notes that the word is also a common name and produces unrelated results.
+When inspecting a model page on Hugging Face, first read the owner and complete repository identifier. According to the Hugging Face page, the released BİLGE models belong to the `BILGEM-AI` account. Seeing the word “bilge” in a search result does not prove that it belongs to this family.
 
 The model card, files, license and revision answer different questions. The card explains purpose and usage; files identify the components to be executed; the license sets the terms of use. A revision helps identify which version an experiment used. Keeping these details in a structured record is more useful for later review than relying on a screenshot.
 
 ## Check account identity for gated access
 
-All three released BİLGE models are gated. You must accept the relevant model's license yourself through your own account. Another person's acceptance does not grant access to your account, and this platform does not accept on your behalf. Automatic approval in the research record should not be interpreted as removing this step.
+All three released BİLGE models are gated. You must accept the relevant model's license yourself through your own account. Another person's acceptance does not grant access to your account, and this platform does not accept on your behalf. Automatic approval on the Hugging Face page should not be interpreted as removing this step.
 
 The authentication step below assumes an existing local CLI. This command prepares access; it is not a model test. This article does not provide a verified installation recipe for an environment that lacks the CLI.
 

@@ -20,7 +20,7 @@ Açık Zekâ, bu modeller çevresinde geliştirilen bağımsız, açık kaynak t
 
 ## Yayımlanmış modelleri ayırın
 
-12 Aralık 2026 tarihli araştırma kaydında üç yayımlanmış model vardır. `BILGEM-AI/Bilge-9B-base`, ön eğitimli temel modeldir. Talimat izleyen bir sohbet modeli olarak sunulmaz ve sohbet şablonu yoktur. Soru yazıp güvenilir bir asistan cevabı beklemek, bu modelin açıklanan amacıyla örtüşmez. Kurumların kendi verileriyle uyarlama yapması beklenir.
+bilge.gov.tr'deki model sayfasına göre üç yayımlanmış model vardır. `BILGEM-AI/Bilge-9B-base`, ön eğitimli temel modeldir. Talimat izleyen bir sohbet modeli olarak sunulmaz ve sohbet şablonu yoktur. Soru yazıp güvenilir bir asistan cevabı beklemek, bu modelin açıklanan amacıyla örtüşmez. Kurumların kendi verileriyle uyarlama yapması beklenir.
 
 `BILGEM-AI/Bilge-embedding-1B`, metin için vektör üretir. Yeni bir cevap, özet veya çeviri metni üretmez. Anlamsal aramada soru ve belgeler bu vektörlerle karşılaştırılabilir. Benzerlik puanı doğruluk yüzdesi değildir; metinler arasındaki göreli yakınlığı gösterir. Ayrıntılar için [embedding açıklamasını](/tr/learn/embedding-nedir) okuyun.
 

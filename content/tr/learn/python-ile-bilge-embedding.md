@@ -15,7 +15,7 @@ sources:
 
 Bu rehber `BILGEM-AI/Bilge-embedding-1B` için resmî kartta belirtilen kullanım düzenini izler. Örnekler bu sitede model çalıştırılarak doğrulanmadı; burada sayısal sonuç veya süre ölçümü verilmez. Kodun sözdizimi bakımından incelenmesi, model ağırlıklarıyla başarılı bir çalıştırma yapıldığı anlamına gelmez. Kendi ortamınızda sonucu ayrıca değerlendirmeniz gerekir.
 
-Araştırma kaydındaki gereksinimler `torch>=2.5.0`, `transformers>=4.57.1` ve `sentence-transformers>=5.0.0` şeklindedir. Model gated erişimlidir. Lisansı Hugging Face'te kendi hesabınızla kabul edin, ardından mevcut CLI ortamında `hf auth login` ile kimlik doğrulayın. `HF_TOKEN` kullanıyorsanız değeri ortam değişkeninde tutun; koda veya paylaşılan çıktıya yazmayın. [İndirme rehberi](/tr/learn/bilge-nasil-indirilir), erişim adımlarını açıklar.
+Model kartına göre gereksinimler `torch>=2.5.0`, `transformers>=4.57.1` ve `sentence-transformers>=5.0.0` şeklindedir. Model gated erişimlidir. Lisansı Hugging Face'te kendi hesabınızla kabul edin, ardından mevcut CLI ortamında `hf auth login` ile kimlik doğrulayın. `HF_TOKEN` kullanıyorsanız değeri ortam değişkeninde tutun; koda veya paylaşılan çıktıya yazmayın. [İndirme rehberi](/tr/learn/bilge-nasil-indirilir), erişim adımlarını açıklar.
 
 ## Resmî yükleme çağrısını koruyun
 
@@ -47,7 +47,7 @@ similarity = left @ right.T
 print(similarity)
 ```
 
-Araştırma kaydına göre model L2 normalizasyon uygular. Bu nedenle burada vektörlerin iç çarpımı cosine benzerliği olarak okunur. Sonucu yüzdeye çevirip doğruluk diye sunmayın. Değer, bu temsil uzayındaki göreli yakınlığı anlatır; iki ifadenin bütün bağlamlarda eşdeğer olduğunu kanıtlamaz. Karşılaştırmaya olumsuz bir cümle ve konuyla ilgisiz bir cümle ekleyerek değerlendirme kapsamını genişletebilirsiniz.
+Model kartına göre model L2 normalizasyon uygular. Bu nedenle burada vektörlerin iç çarpımı cosine benzerliği olarak okunur. Sonucu yüzdeye çevirip doğruluk diye sunmayın. Değer, bu temsil uzayındaki göreli yakınlığı anlatır; iki ifadenin bütün bağlamlarda eşdeğer olduğunu kanıtlamaz. Karşılaştırmaya olumsuz bir cümle ve konuyla ilgisiz bir cümle ekleyerek değerlendirme kapsamını genişletebilirsiniz.
 
 Karşılaştırma tablosunda her satırın hangi iki metne ait olduğunu açık tutun. Cümleleri sonradan değiştirirseniz eski vektörlerle yeni metinleri eşleştirmeyin. Birden fazla çifti değerlendirirken yalnızca en yüksek puanı seçmek yerine her çiftin beklenen ilişkisini ayrıca not edin. Bu kayıt, başarısız örnekleri daha sonra yeniden incelemenizi sağlar.
 

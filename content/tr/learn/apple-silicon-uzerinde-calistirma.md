@@ -10,11 +10,12 @@ sources:
   - "https://huggingface.co/BILGEM-AI/Bilge-embedding-1B"
   - "https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate"
   - "https://bilge.gov.tr/faq/"
+  - "https://bilge.gov.tr/acik-modellerimiz/"
 ---
 
 ## Önce test durumunu okuyun
 
-BİLGE modellerinin Apple Silicon üzerinde çalışması bu makalede doğrulanmış değildir. Bu cihazda henüz test edilmedi; sonuçlar `docs/hardware-results.md` dosyasında yayımlanacak. Araştırma kaydı, M1 Max 64 GB için embedding modelinin ilk deneme adayı olduğunu belirtir; bu beklenti çalışma garantisi değildir. Model açılması, bütün görevlerin doğru ve kararlı çalışması anlamına da gelmez.
+BİLGE modellerinin Apple Silicon üzerinde çalışması bu makalede doğrulanmış değildir. Bu cihazda henüz test edilmedi; sonuçlar `docs/hardware-results.md` dosyasında yayımlanacak. Model açılması, bütün görevlerin doğru ve kararlı çalışması anlamına da gelmez.
 
 Açık Zekâ bağımsız bir topluluk platformudur, TÜBİTAK'ın resmî ürünü değildir. Burada gelecekte yapılacak bir denemenin planı ile yapılmış bir ölçüm ayrı tutulur. Bu yazıda hız, bellek tüketimi, sıcaklık veya donanıma özgü başarı puanı verilmez. Başka bir makinenin sonucu da aynı cihaz adına otomatik olarak taşınamaz.
 
@@ -36,9 +37,9 @@ Model kartının resmî yükleme çağrısı [Python embedding rehberinde](/tr/l
 
 ## Model seçimini ve erişimi ayrı kontrol edin
 
-`Bilge-embedding-1B` metin üretmez; arama için temsil üretir. Araştırma kaydında resmî BF16 VRAM değerleri minimum 4 GB ve önerilen 8 GB olarak yer alır. Bu değerleri Apple Silicon için ölçülmüş birleşik bellek sonucu gibi okumayın. `Bilge-9B-base` için değerler 24 GB ve 48 GB, Gemma 3 27B tabanlı translate modeli için 80 GB ve 96 GB+ şeklindedir.
+`Bilge-embedding-1B` metin üretmez; arama için temsil üretir. bilge.gov.tr'deki model sayfasına göre resmî BF16 VRAM değerleri minimum 4 GB ve önerilen 8 GB olarak yer alır. Bu değerleri Apple Silicon için ölçülmüş birleşik bellek sonucu gibi okumayın. `Bilge-9B-base` için değerler 24 GB ve 48 GB, Gemma 3 27B tabanlı translate modeli için 80 GB ve 96 GB+ şeklindedir.
 
-Translate modelinin M1 Max 64 GB üzerinde BF16 çalıştırılması araştırma kaydında beklenmez. Bu sınırı bir topluluk dönüşümünün çözdüğü de burada doğrulanmış değildir. `Bilge-1B-base` ve Instruct modeli `Bilge-gemma3-27B-it` yalnızca duyurulmuştur; yayımlanmamıştır. Deneme planını bu modeller zaten erişilebilir gibi kurmayın.
+bilge.gov.tr'deki model sayfasına göre `Bilge-1B-base` ve Instruct modeli `Bilge-gemma3-27B-it` yalnızca duyurulmuştur; yayımlanmamıştır. Deneme planını bu modeller zaten erişilebilir gibi kurmayın.
 
 ## Topluluk dönüşümlerini resmî sürüm saymayın
 

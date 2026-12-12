@@ -16,13 +16,13 @@ sources:
 
 Base and Instruct do not describe the same user experience. Base identifies a pretrained foundation. Instruct describes a model category adapted for instruction-oriented use. Clarify that distinction before designing an application: a foundation that continues text and an assistant expected to carry out a user's task need different evaluations.
 
-The verified situation for BİLGE is more specific. The released `BILGEM-AI/Bilge-9B-base` is not an instruction-following chat model and has no chat template. The FAQ summary in the research record says that the base models were not designed for question-and-answer prompts. Expecting a finished chat experience directly from this model goes beyond the use described in its documentation.
+The verified situation for BİLGE is more specific. The released `BILGEM-AI/Bilge-9B-base` is not an instruction-following chat model and has no chat template. The BİLGE FAQ page says that the base models were not designed for question-and-answer prompts. Expecting a finished chat experience directly from this model goes beyond the use described in its documentation.
 
 ## Do not count the announced Instruct model as released
 
 `Bilge-gemma3-27B-it` has only been announced as the official Instruct model; it has not been released. `Bilge-1B-base` has also only been announced. This article supplies no download command, sample output or verified execution result for either model. Appearing in a catalog does not mean that model files are available. The [BİLGE family guide](/en/learn/bilge-nedir) lists the three released models separately.
 
-You may encounter community Instruct or chat fine-tunes. These are not official releases. The research record states that they have not been tested and that their quality has not been verified. When reviewing a derivative, inspect its owner, base model and individual model card. Information about the official family is not evidence of that derivative's performance.
+You may encounter community Instruct or chat fine-tunes. These are not official releases. They have not been tested here and their quality has not been verified. When reviewing a derivative, inspect its owner, base model and individual model card. Information about the official family is not evidence of that derivative's performance.
 
 ## Separate the other tasks from chat
 
