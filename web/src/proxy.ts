@@ -10,7 +10,7 @@ export function pickLocale(acceptLanguage: string | null): Locale {
       const [tag, q] = part.trim().split(";q=");
       return { lang: tag.toLowerCase().split("-")[0], q: q ? Number(q) : 1 };
     })
-    .filter((x) => !Number.isNaN(x.q))
+    .filter((x) => Number.isFinite(x.q) && x.q > 0)
     .sort((a, b) => b.q - a.q);
   for (const { lang } of ranked) {
     if ((locales as readonly string[]).includes(lang)) return lang as Locale;

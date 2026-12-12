@@ -107,8 +107,9 @@ def load_model(device: str = "auto", dtype: str = "bfloat16") -> Loaded:
     import torch
     from sentence_transformers import SentenceTransformer
 
-    if os.environ.get("HF_HUB_OFFLINE") != "1":
-        check_remote_code()
+    # Always verify, also offline: hf_hub_download then hashes the cached copy,
+    # which is the same file transformers is about to execute.
+    check_remote_code()
     dev = pick_device(device)
     torch_dtype = {"bfloat16": torch.bfloat16, "float32": torch.float32, "float16": torch.float16}[dtype]
     model = SentenceTransformer(

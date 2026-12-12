@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Produce the Lab's precomputed results by running the real Bilge-embedding-1B model.
 
-Nothing here invents a score: if the model cannot be loaded the script stops and
-writes nothing, so the website keeps showing "model test pending".
+Nothing here invents a score. Each result file is written only after its own real
+run succeeds; a step that cannot load its model stops and writes nothing, so that
+page keeps showing "model test pending". (With `all`, the tokenizer file may
+already be written when the embedding step stops.)
 
 Usage (from the repository root, inside .venv):
   hf auth login                                   # after accepting the license on huggingface.co yourself
@@ -174,7 +176,7 @@ def main() -> None:
         if "GatedRepo" in name or "401" in str(e) or "403" in str(e):
             sys.exit(
                 "STOP: no access to the gated model. Accept the license on huggingface.co with your own account, "
-                "then run `hf auth login` (or set HF_TOKEN). Nothing was written."
+                "then run `hf auth login` (or set HF_TOKEN). No result was written for this step."
             )
         raise
 

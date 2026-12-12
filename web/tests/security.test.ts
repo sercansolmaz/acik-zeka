@@ -36,4 +36,9 @@ describe("locale negotiation", () => {
     expect(pickLocale("en-US,en;q=0.9")).toBe("en");
     expect(pickLocale("tr;q=0.5,en;q=0.9")).toBe("en");
   });
+  it("treats q=0 as not acceptable and ignores junk", () => {
+    expect(pickLocale("en;q=0,tr;q=0.1")).toBe("tr");
+    expect(pickLocale("en;q=0")).toBe("tr");
+    expect(pickLocale("en;q=abc,tr")).toBe("tr");
+  });
 });

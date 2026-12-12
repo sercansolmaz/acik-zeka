@@ -19,6 +19,11 @@ export async function GET(request: Request) {
         </div>
       </div>
     ),
-    { width: 1200, height: 630 },
+    {
+      width: 1200,
+      height: 630,
+      // Same query → same image; let the CDN / browser keep it instead of re-rendering.
+      headers: { "Cache-Control": "public, max-age=86400, s-maxage=604800, immutable" },
+    },
   );
 }

@@ -5,7 +5,7 @@
 Safety defaults:
 - input limits (MAX_CHARS per text, 2 texts per similarity call),
 - per-IP rate limit (RATE_PER_MIN, in memory; put a real limiter in front for multi-instance),
-- per-request timeout (TIMEOUT_S),
+- per-request timeout (TIMEOUT_S) plus a cap on concurrent model runs (MAX_CONCURRENT),
 - request bodies are never logged or stored,
 - no outbound requests from user input (no SSRF surface: the API takes text, never URLs).
 """
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import asyncio
 import os
+import threading
 import time
 from collections import defaultdict, deque
 from typing import Callable
@@ -24,6 +25,9 @@ MAX_CHARS = int(os.environ.get("MAX_CHARS", "1000"))
 RATE_PER_MIN = int(os.environ.get("RATE_PER_MIN", "20"))
 TIMEOUT_S = float(os.environ.get("TIMEOUT_S", "10"))
 ENABLED = os.environ.get("LIVE_INFERENCE") == "1"
+# A timed-out request cannot stop the model mid-computation, so cap how many run at once.
+MAX_CONCURRENT = int(os.environ.get("MAX_CONCURRENT", "2"))
+_slots = threading.BoundedSemaphore(MAX_CONCURRENT)
 
 
 class SimilarityIn(BaseModel):
@@ -40,13 +44,21 @@ class SimilarityOut(BaseModel):
 
 
 class RateLimiter:
+    MAX_KEYS = 10_000
+
     def __init__(self, per_minute: int, clock: Callable[[], float] = time.monotonic):
         self.per_minute = per_minute
         self.clock = clock
         self.hits: dict[str, deque[float]] = defaultdict(deque)
 
+    def _sweep(self, now: float) -> None:
+        for k in [k for k, q in self.hits.items() if not q or now - q[-1] > 60]:
+            del self.hits[k]
+
     def allow(self, key: str) -> bool:
         now = self.clock()
+        if key not in self.hits and len(self.hits) >= self.MAX_KEYS:
+            self._sweep(now)
         q = self.hits[key]
         while q and now - q[0] > 60:
             q.popleft()
@@ -91,8 +103,17 @@ def health() -> dict:
 async def similarity(body: SimilarityIn, encode=Depends(get_encoder)) -> SimilarityOut:
     from bilge_embed import MODEL_ID, MODEL_REVISION
 
+    if not _slots.acquire(blocking=False):
+        raise HTTPException(503, "Server busy. Try again shortly.")
+
+    def work() -> list[list[float]]:
+        try:
+            return encode([body.a, body.b])
+        finally:
+            _slots.release()  # only when the computation has really finished
+
     try:
-        va, vb = await asyncio.wait_for(asyncio.to_thread(encode, [body.a, body.b]), timeout=TIMEOUT_S)
+        va, vb = await asyncio.wait_for(asyncio.to_thread(work), timeout=TIMEOUT_S)
     except asyncio.TimeoutError:
         raise HTTPException(504, "Inference timed out.") from None
     score = sum(x * y for x, y in zip(va, vb))

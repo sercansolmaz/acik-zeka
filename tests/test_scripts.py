@@ -64,3 +64,10 @@ def test_no_results_committed_without_provenance():
         if data.get("kind") in ("similarity", "search"):
             assert len(data["run"]["revision"]) == 40
             assert data["run"]["ranAt"]
+
+
+def test_load_model_checks_remote_code_even_offline(fake_hub, monkeypatch):
+    """HF_HUB_OFFLINE=1 must not skip the review gate (the cached file is what runs)."""
+    monkeypatch.setenv("HF_HUB_OFFLINE", "1")
+    with pytest.raises(be.RemoteCodeNotApproved):
+        be.load_model("cpu", "float32")

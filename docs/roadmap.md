@@ -19,6 +19,8 @@ Blocking for a full v0.1.0:
 - Contributors page generated from git history (no fake profiles).
 - Local document search desktop recipe.
 - Lighthouse / axe CI for accessibility.
+- Pin GitHub Actions to commit SHAs and lock Python CI dependencies.
+- Markdown sanitizer: restore rehype-sanitize's `clobberPrefix` and prefix heading anchors, before any non-maintainer content is rendered.
 
 ## Later
 

@@ -13,7 +13,9 @@ export const LearnFrontmatter = z.object({
   order: z.number().int().positive(),
   level: z.string(),
   question: z.string().min(1),
-  updated: z.union([z.string(), z.date()]).transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v)),
+  updated: z
+    .union([z.iso.date(), z.date()])
+    .transform((v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v)),
   tested: z.boolean(),
   sources: z.array(z.url()).min(1),
 });

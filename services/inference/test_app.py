@@ -63,3 +63,26 @@ def test_rate_limiter_window():
     t[0] = 61.0
     assert rl.allow("ip")
     _ = time
+
+
+def test_busy_when_all_slots_in_use(client):
+    taken = [service._slots.acquire(blocking=False) for _ in range(service.MAX_CONCURRENT)]
+    try:
+        assert all(taken)
+        r = client.post("/v1/similarity", json={"a": "a", "b": "b"})
+        assert r.status_code == 503
+    finally:
+        for _ in taken:
+            service._slots.release()
+    assert client.post("/v1/similarity", json={"a": "a", "b": "b"}).status_code == 200
+
+
+def test_rate_limiter_drops_idle_keys():
+    t = [0.0]
+    rl = service.RateLimiter(5, clock=lambda: t[0])
+    rl.MAX_KEYS = 3
+    for ip in ("a", "b", "c"):
+        rl.allow(ip)
+    t[0] = 120.0
+    assert rl.allow("d")
+    assert set(rl.hits) == {"d"}

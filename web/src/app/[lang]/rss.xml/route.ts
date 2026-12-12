@@ -18,9 +18,9 @@ export async function GET(_req: Request, { params }: { params: Promise<{ lang: s
   const articles = await getLearnArticles(lang);
   const items = articles
     .map(
-      (a) => `<item><title>${esc(a.title)}</title><link>${site.url}/${lang}/learn/${a.slug}</link><guid>${site.url}/${lang}/learn/${a.slug}</guid><pubDate>${new Date(`${a.updated}T00:00:00Z`).toUTCString()}</pubDate><description>${esc(a.description)}</description></item>`,
+      (a) => `<item><title>${esc(a.title)}</title><link>${esc(`${site.url}/${lang}/learn/${a.slug}`)}</link><guid>${esc(`${site.url}/${lang}/learn/${a.slug}`)}</guid><pubDate>${new Date(`${a.updated}T00:00:00Z`).toUTCString()}</pubDate><description>${esc(a.description)}</description></item>`,
     )
     .join("");
-  const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(lang === "tr" ? site.name : site.nameEn)}</title><link>${site.url}/${lang}</link><description>${esc(dict.meta.description)}</description><language>${lang}</language>${items}</channel></rss>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(lang === "tr" ? site.name : site.nameEn)}</title><link>${esc(`${site.url}/${lang}`)}</link><description>${esc(dict.meta.description)}</description><language>${lang}</language>${items}</channel></rss>`;
   return new Response(xml, { headers: { "Content-Type": "application/rss+xml; charset=utf-8" } });
 }
