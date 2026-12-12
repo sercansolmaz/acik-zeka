@@ -1,0 +1,35 @@
+# Etiket tanımları / Label definitions.
+# Bakımcı bir label-sync aracıyla uygular (ör. EndBug/label-sync, github-label-sync). Workflow yok.
+- name: good-first-issue
+  color: 7057ff
+  description: "Yeni başlayanlar için uygun / Good for newcomers"
+- name: help-wanted
+  color: 008672
+  description: "Yardım isteniyor / Extra help wanted"
+- name: documentation
+  color: 0075ca
+  description: "Dokümantasyon ve eğitimler / Documentation and tutorials"
+- name: dataset-contribution
+  color: fbca04
+  description: "Veri seti veya kayıt katkısı / Dataset or record contribution"
+- name: model-integration
+  color: 1d76db
+  description: "Bilge modeli entegrasyonu ve hataları / Bilge model integration and issues"
+- name: bug
+  color: d73a4a
+  description: "Bir şey çalışmıyor / Something is not working"
+- name: research
+  color: 5319e7
+  description: "Araştırma ve değerlendirme / Research and evaluation"
+- name: accessibility
+  color: 0e8a16
+  description: "Erişilebilirlik / Accessibility"
+- name: translation
+  color: c5def5
+  description: "Türkçe-İngilizce çeviri / Turkish-English translation"
+- name: showcase
+  color: f9d0c4
+  description: "Vitrin projesi / Showcase project"
+- name: needs-review
+  color: e99695
+  description: "Bakımcı incelemesi bekliyor / Waiting for maintainer review"

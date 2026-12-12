@@ -1,0 +1,40 @@
+name: "Dokümantasyonu düzelt / Fix documentation"
+description: "Bir sayfadaki hata, eksik veya belirsiz anlatımı bildirin. / Report an error, gap or unclear wording on a page."
+title: "[Dokümantasyon] "
+labels:
+  - documentation
+  - good-first-issue
+body:
+  - type: input
+    id: page_url
+    attributes:
+      label: "Sayfa adresi / Page URL"
+      description: "Sorunlu sayfanın adresi veya dosya yolu. / URL or file path of the page."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Sorun nedir? / What is the problem?"
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: "Önerilen düzeltme / Suggested fix"
+      description: "Doğru metni yazabilirseniz çok iyi olur. / If you can write the correct text, even better."
+  - type: markdown
+    attributes:
+      value: "**Bilgi / Note:** Katkılar yayımlanmadan önce bakımcılar tarafından gözden geçirilir; yayın garantisi yoktur. Bir yapay zekâ modeliyle (LLM) yazılan kayıtlar “insan onaylı” sayılmaz; yalnızca bir kişi gözden geçirip onayladığında sayılır. / Contributions are reviewed by maintainers before publication. Records written with an LLM are not counted as “human-reviewed” until a person checks them."
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: "Onaylar / Confirmations"
+      description: "Göndermeden önce lütfen işaretleyin. / Please tick before submitting."
+      options:
+        - label: "Gönderdiğim içeriğin CC BY 4.0 (metin/veri) veya MIT (kod) lisansıyla yayımlanmasını kabul ediyorum. / I agree that my submission is published under CC BY 4.0 (text/data) or MIT (code)."
+          required: true
+        - label: "Kişisel bilgi, özel yazışma veya başkasına ait lisanssız içerik eklemedim. / I did not include personal information, private messages, or unlicensed third-party content."
+          required: true
+        - label: "İçerik bir yapay zekâ aracıyla üretildiyse bunu açıklamaya yazdım. / If an AI tool produced any of this content, I said so in the description."
+          required: false

@@ -1,0 +1,74 @@
+name: "Deyim veya kültürel ifade / Idiom or cultural expression"
+description: "Veri setine bir deyim, kalıp söz veya kültürel ifade ekleyin. / Add an idiom, set phrase or cultural expression to the dataset."
+title: "[Deyim] "
+labels:
+  - dataset-contribution
+  - needs-review
+body:
+  - type: markdown
+    attributes:
+      value: "Gerçek anlam ile mecaz anlam arasındaki fark, modellerin en çok zorlandığı alanlardan biridir. / The gap between literal and figurative meaning is where models struggle most."
+  - type: input
+    id: expression
+    attributes:
+      label: "İfade / Expression"
+      description: "Deyim veya kültürel ifadenin kendisi. / The idiom or expression itself."
+      placeholder: "gözü kara"
+    validations:
+      required: true
+  - type: textarea
+    id: meaning
+    attributes:
+      label: "Anlamı / Meaning"
+      description: "Kendi cümlelerinizle açıklayın. / Explain in your own words."
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: "Örnek cümle / Example sentence"
+      description: "İfadenin doğal kullanıldığı bir cümle. / A sentence using it naturally."
+    validations:
+      required: true
+  - type: dropdown
+    id: regional
+    attributes:
+      label: "Bölgesel mi? / Regional?"
+      multiple: false
+      options:
+        - "Hayır, yaygın / No, widespread"
+        - "Evet, belirli bir yöreye özgü (aşağıda yazın) / Yes, regional (say where below)"
+        - "Bilmiyorum / Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: region_note
+    attributes:
+      label: "Bölge ve ek not / Region and extra notes"
+      description: "Bölgesel ise hangi yörede kullanılıyor? Başka notlarınız varsa ekleyin. / If regional, where is it used? Any other notes."
+  - type: dropdown
+    id: source
+    attributes:
+      label: "Kaynak / Source"
+      multiple: false
+      options:
+        - "Kendim yazdım / I wrote it myself"
+        - "Kamu malı (atasözü vb.) / Public domain (e.g. proverb)"
+        - "Diğer (aşağıda belirtin) / Other (say below)"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "**Bilgi / Note:** Katkılar yayımlanmadan önce bakımcılar tarafından gözden geçirilir; yayın garantisi yoktur. Bir yapay zekâ modeliyle (LLM) yazılan kayıtlar “insan onaylı” sayılmaz; yalnızca bir kişi gözden geçirip onayladığında sayılır. / Contributions are reviewed by maintainers before publication. Records written with an LLM are not counted as “human-reviewed” until a person checks them."
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: "Onaylar / Confirmations"
+      description: "Göndermeden önce lütfen işaretleyin. / Please tick before submitting."
+      options:
+        - label: "Gönderdiğim içeriğin CC BY 4.0 (metin/veri) veya MIT (kod) lisansıyla yayımlanmasını kabul ediyorum. / I agree that my submission is published under CC BY 4.0 (text/data) or MIT (code)."
+          required: true
+        - label: "Kişisel bilgi, özel yazışma veya başkasına ait lisanssız içerik eklemedim. / I did not include personal information, private messages, or unlicensed third-party content."
+          required: true
+        - label: "İçerik bir yapay zekâ aracıyla üretildiyse bunu açıklamaya yazdım. / If an AI tool produced any of this content, I said so in the description."
+          required: false

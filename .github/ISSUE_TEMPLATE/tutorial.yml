@@ -1,0 +1,65 @@
+name: "Eğitim yaz veya öner / Write or suggest a tutorial"
+description: "Yeni bir Öğren sayfası önerin veya yazmayı üstlenin. / Suggest or volunteer to write a Learn page."
+title: "[Eğitim] "
+labels:
+  - documentation
+body:
+  - type: markdown
+    attributes:
+      value: "İyi bir eğitim gerçek bir soruyu yanıtlar. Önce soruyu yazın. / A good tutorial answers a real question. Start with the question."
+  - type: textarea
+    id: question
+    attributes:
+      label: "Yanıtladığı gerçek soru / The real question it answers"
+      description: "Bir okur bunu nasıl sorardı? / How would a reader ask it?"
+      placeholder: "Embedding modeli bana cevap mı yazar?"
+    validations:
+      required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: "Hedef seviye / Target level"
+      multiple: false
+      options:
+        - "Başlangıç / Beginner"
+        - "Orta / Intermediate"
+        - "İleri / Advanced"
+    validations:
+      required: true
+  - type: textarea
+    id: outline
+    attributes:
+      label: "Taslak veya özet / Outline or summary"
+      description: "Ana başlıklar veya birkaç cümlelik özet. / Main headings or a short summary."
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: "Kaynaklar / Sources"
+      description: "Resmî belgeler, model kartları, makaleler. Bağlantı verin. / Official docs, model cards, papers. Add links."
+  - type: dropdown
+    id: author
+    attributes:
+      label: "Yazmayı üstleniyor musunuz? / Will you write it?"
+      multiple: false
+      options:
+        - "Evet / Yes"
+        - "Hayır, sadece öneriyorum / No, just suggesting"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "**Bilgi / Note:** Katkılar yayımlanmadan önce bakımcılar tarafından gözden geçirilir; yayın garantisi yoktur. Bir yapay zekâ modeliyle (LLM) yazılan kayıtlar “insan onaylı” sayılmaz; yalnızca bir kişi gözden geçirip onayladığında sayılır. / Contributions are reviewed by maintainers before publication. Records written with an LLM are not counted as “human-reviewed” until a person checks them."
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: "Onaylar / Confirmations"
+      description: "Göndermeden önce lütfen işaretleyin. / Please tick before submitting."
+      options:
+        - label: "Gönderdiğim içeriğin CC BY 4.0 (metin/veri) veya MIT (kod) lisansıyla yayımlanmasını kabul ediyorum. / I agree that my submission is published under CC BY 4.0 (text/data) or MIT (code)."
+          required: true
+        - label: "Kişisel bilgi, özel yazışma veya başkasına ait lisanssız içerik eklemedim. / I did not include personal information, private messages, or unlicensed third-party content."
+          required: true
+        - label: "İçerik bir yapay zekâ aracıyla üretildiyse bunu açıklamaya yazdım. / If an AI tool produced any of this content, I said so in the description."
+          required: false

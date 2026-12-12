@@ -1,0 +1,74 @@
+name: "Veri seti öner / Suggest a dataset"
+description: "Datasets kataloğuna eklenecek bir Türkçe veri seti önerin. / Suggest a Turkish dataset for the Datasets catalogue."
+title: "[Veri seti] "
+labels:
+  - dataset-contribution
+body:
+  - type: input
+    id: name
+    attributes:
+      label: "Ad / Name"
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: "Bağlantı / Link"
+      description: "Hugging Face veya GitHub adresi. / Hugging Face or GitHub address."
+      placeholder: "https://huggingface.co/datasets/…"
+    validations:
+      required: true
+  - type: input
+    id: owner
+    attributes:
+      label: "Sahibi / Owner"
+      description: "Veri setini yayımlayan kişi veya kurum. / Person or organisation that publishes it."
+    validations:
+      required: true
+  - type: dropdown
+    id: license
+    attributes:
+      label: "Lisans / License"
+      description: "Bilmiyorsanız “Bilmiyorum” seçin; bakımcılar kontrol eder. Lisansı belirsiz veri kataloğa eklenmez. / If unsure pick “I don't know”; maintainers will check. Unlicensed data is not listed."
+      multiple: false
+      options:
+        - "CC BY 4.0"
+        - "CC BY-SA 4.0"
+        - "CC0 / Public domain"
+        - "MIT"
+        - "Apache-2.0"
+        - "Diğer (aşağıda yazın) / Other (write below)"
+        - "Bilmiyorum / I don't know"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: "Dil / Language"
+      placeholder: "Türkçe / Turkish"
+  - type: input
+    id: size
+    attributes:
+      label: "Boyut / Size"
+      description: "Kayıt sayısı veya dosya boyutu. / Number of records or file size."
+      placeholder: "≈ 50 bin satır"
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Notlar / Notes"
+      description: "Neden kullanışlı? Bilinen sorunlar? / Why is it useful? Known issues?"
+  - type: markdown
+    attributes:
+      value: "**Bilgi / Note:** Katkılar yayımlanmadan önce bakımcılar tarafından gözden geçirilir; yayın garantisi yoktur. Bir yapay zekâ modeliyle (LLM) yazılan kayıtlar “insan onaylı” sayılmaz; yalnızca bir kişi gözden geçirip onayladığında sayılır. / Contributions are reviewed by maintainers before publication. Records written with an LLM are not counted as “human-reviewed” until a person checks them."
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: "Onaylar / Confirmations"
+      description: "Göndermeden önce lütfen işaretleyin. / Please tick before submitting."
+      options:
+        - label: "Gönderdiğim içeriğin CC BY 4.0 (metin/veri) veya MIT (kod) lisansıyla yayımlanmasını kabul ediyorum. / I agree that my submission is published under CC BY 4.0 (text/data) or MIT (code)."
+          required: true
+        - label: "Kişisel bilgi, özel yazışma veya başkasına ait lisanssız içerik eklemedim. / I did not include personal information, private messages, or unlicensed third-party content."
+          required: true
+        - label: "İçerik bir yapay zekâ aracıyla üretildiyse bunu açıklamaya yazdım. / If an AI tool produced any of this content, I said so in the description."
+          required: false

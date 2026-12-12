@@ -1,0 +1,60 @@
+name: "Kod örneği paylaş / Share a code example"
+description: "Bilge modelleriyle çalışan bir kod örneği önerin. / Suggest a code example that works with the Bilge models."
+title: "[Kod örneği] "
+labels:
+  - help-wanted
+  - needs-review
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: "Ne yapar? / What does it do?"
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: "Depo veya gist bağlantısı / Repository or gist link"
+      placeholder: "https://github.com/kullanici/ornek"
+    validations:
+      required: true
+  - type: textarea
+    id: deps
+    attributes:
+      label: "Bağımlılıklar ve sürümler / Dependencies and versions"
+      description: "Python, torch, transformers vb. sürümleri. / Python, torch, transformers etc. with versions."
+      placeholder: "python 3.12\ntorch 2.x\ntransformers 4.57.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: tested
+    attributes:
+      label: "Test edildi mi? / Tested?"
+      multiple: false
+      options:
+        - "Evet, gerçek modelle çalıştırdım / Yes, ran with the real model"
+        - "Evet, yalnızca birim testleri / Yes, unit tests only"
+        - "Hayır / No"
+    validations:
+      required: true
+  - type: input
+    id: tested_where
+    attributes:
+      label: "Nerede test edildi? / Tested where?"
+      description: "Cihaz ve işletim sistemi. / Device and OS."
+      placeholder: "Ubuntu 24.04, CUDA 12"
+  - type: markdown
+    attributes:
+      value: "**Bilgi / Note:** Katkılar yayımlanmadan önce bakımcılar tarafından gözden geçirilir; yayın garantisi yoktur. Bir yapay zekâ modeliyle (LLM) yazılan kayıtlar “insan onaylı” sayılmaz; yalnızca bir kişi gözden geçirip onayladığında sayılır. / Contributions are reviewed by maintainers before publication. Records written with an LLM are not counted as “human-reviewed” until a person checks them."
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: "Onaylar / Confirmations"
+      description: "Göndermeden önce lütfen işaretleyin. / Please tick before submitting."
+      options:
+        - label: "Gönderdiğim içeriğin CC BY 4.0 (metin/veri) veya MIT (kod) lisansıyla yayımlanmasını kabul ediyorum. / I agree that my submission is published under CC BY 4.0 (text/data) or MIT (code)."
+          required: true
+        - label: "Kişisel bilgi, özel yazışma veya başkasına ait lisanssız içerik eklemedim. / I did not include personal information, private messages, or unlicensed third-party content."
+          required: true
+        - label: "İçerik bir yapay zekâ aracıyla üretildiyse bunu açıklamaya yazdım. / If an AI tool produced any of this content, I said so in the description."
+          required: false

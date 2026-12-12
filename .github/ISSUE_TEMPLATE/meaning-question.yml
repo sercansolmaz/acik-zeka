@@ -1,0 +1,85 @@
+name: "Türkçe test sorusu / Turkish test question"
+description: "Türkçe Anlam Testi veri setine yeni bir soru önerin. / Propose a new question for the Open Turkish Meaning test set."
+title: "[Soru] "
+labels:
+  - dataset-contribution
+  - needs-review
+body:
+  - type: markdown
+    attributes:
+      value: "Her soru bir **anchor** (ana ifade) ve birkaç **seçenek** içerir; yalnızca biri doğrudur. Çeldiriciler makul ama yanlış olmalıdır. / Each question has an **anchor** phrase and several options; exactly one is correct. Distractors should be plausible but wrong."
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Kategori / Category"
+      description: "Sorunuza en uygun tek kategoriyi seçin. / Pick the single best category."
+      multiple: false
+      options:
+        - "idiom — Deyim / Idiom"
+        - "proverb — Atasözü / Proverb"
+        - "semantic-similarity — Anlamca benzerlik / Semantic similarity"
+        - "negation — Olumsuzluk / Negation"
+        - "agglutination — Ekleme (sondan eklemeli yapı) / Agglutination"
+        - "cultural-context — Kültürel bağlam / Cultural context"
+        - "colloquial — Günlük konuşma dili / Colloquial speech"
+        - "polysemy — Çok anlamlılık / Polysemy"
+        - "word-order — Sözcük sırası / Word order"
+        - "typo — Yazım hatası / Typo"
+    validations:
+      required: true
+  - type: input
+    id: anchor
+    attributes:
+      label: "Anchor ifade / Anchor phrase"
+      description: "Sorunun ana cümlesi veya ifadesi. / The main sentence or phrase of the question."
+      placeholder: "Bu işin altından kalkamadı."
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: "Seçenekler / Options"
+      description: "Her satıra bir seçenek yazın (en az 3, tercihen 4). Sırası önemli değil. / One option per line (at least 3, ideally 4). Order does not matter."
+      placeholder: "Seçenek 1\nSeçenek 2\nSeçenek 3\nSeçenek 4"
+    validations:
+      required: true
+  - type: input
+    id: answer
+    attributes:
+      label: "Doğru seçenek / Correct option"
+      description: "Doğru seçeneği yukarıdaki gibi aynen yazın. / Copy the correct option exactly as written above."
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: "Açıklama / Explanation"
+      description: "Neden doğru, çeldiriciler neden yanlış? Türkçe yazın; İngilizce eklemeniz çok iyi olur. / Why is it correct and why are the distractors wrong? Turkish is required; English is a bonus."
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: "Kaynak / Source"
+      description: "Sözlük veya kitaplardan kopyalama yapmayın. / Please do not copy from dictionaries or books."
+      multiple: false
+      options:
+        - "Kendim yazdım / I wrote it myself"
+        - "Kamu malı (atasözü vb.) / Public domain (e.g. proverb)"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "**Bilgi / Note:** Katkılar yayımlanmadan önce bakımcılar tarafından gözden geçirilir; yayın garantisi yoktur. Bir yapay zekâ modeliyle (LLM) yazılan kayıtlar “insan onaylı” sayılmaz; yalnızca bir kişi gözden geçirip onayladığında sayılır. / Contributions are reviewed by maintainers before publication. Records written with an LLM are not counted as “human-reviewed” until a person checks them."
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: "Onaylar / Confirmations"
+      description: "Göndermeden önce lütfen işaretleyin. / Please tick before submitting."
+      options:
+        - label: "Gönderdiğim içeriğin CC BY 4.0 (metin/veri) veya MIT (kod) lisansıyla yayımlanmasını kabul ediyorum. / I agree that my submission is published under CC BY 4.0 (text/data) or MIT (code)."
+          required: true
+        - label: "Kişisel bilgi, özel yazışma veya başkasına ait lisanssız içerik eklemedim. / I did not include personal information, private messages, or unlicensed third-party content."
+          required: true
+        - label: "İçerik bir yapay zekâ aracıyla üretildiyse bunu açıklamaya yazdım. / If an AI tool produced any of this content, I said so in the description."
+          required: false

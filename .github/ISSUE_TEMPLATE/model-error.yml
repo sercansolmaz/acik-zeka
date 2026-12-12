@@ -1,0 +1,57 @@
+name: "Model hatası bildir / Report a model error"
+description: "Bir Bilge modelinin beklenmedik veya hatalı çıktısını bildirin. / Report unexpected or wrong output from a Bilge model."
+title: "[Model hatası] "
+labels:
+  - model-integration
+  - research
+body:
+  - type: markdown
+    attributes:
+      value: "Skorları uydurmayın veya elle yazmayın; gerçekten çalıştırıp gördüğünüz değeri paylaşın. / Do not invent or hand-write scores; share only what you actually measured."
+  - type: dropdown
+    id: model
+    attributes:
+      label: "Model / Model"
+      multiple: false
+      options:
+        - "Bilge-embedding-1B"
+        - "Bilge-9B-base"
+        - "Bilge-gemma3-27b-translate"
+        - "Topluluk türevi / Community derivative"
+        - "Emin değilim / Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: "Girdi metni(leri) / Input text(s)"
+      description: "Modele verdiğiniz metin. Birden fazlaysa her satıra bir tane. / The text you gave the model; one per line if several."
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Beklenen davranış / Expected behaviour"
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: "Gözlenen davranış veya skor / Observed behaviour or score"
+      description: "Ne oldu? Sayısal skor varsa tam değeri yazın. / What happened? Give exact numbers if any."
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Ortam / Environment"
+      description: "Cihaz (CPU/CUDA/MPS), dtype, Python, torch, transformers, sentence-transformers sürümleri. / Device, dtype, and library versions."
+      placeholder: "Cihaz: MacBook M1 (MPS)\ndtype: bfloat16\ntorch: …\ntransformers: …"
+  - type: input
+    id: lab_link
+    attributes:
+      label: "Laboratuvar bağlantısı / Lab link"
+      description: "Sorun sitedeki Laboratuvar'da görüldüyse o sayfanın adresi. / If you saw it in the site's Lab, paste that page URL."
+  - type: markdown
+    attributes:
+      value: "**Bilgi / Note:** Gönderiler bakımcılar tarafından gözden geçirilir. GitHub hesabınız yeterlidir. / Maintainers review every submission. A GitHub account is all you need."

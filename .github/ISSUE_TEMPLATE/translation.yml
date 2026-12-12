@@ -1,0 +1,51 @@
+name: "Çeviriye katkı / Translation contribution"
+description: "Türkçe ↔ İngilizce site metinlerini iyileştirin. / Improve Turkish ↔ English site text."
+title: "[Çeviri] "
+labels:
+  - translation
+body:
+  - type: input
+    id: page
+    attributes:
+      label: "Sayfa / Page"
+      description: "Sayfa adresi veya dosya yolu. / Page URL or file path."
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: "Mevcut metin / Current text"
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: "Önerilen metin / Suggested text"
+    validations:
+      required: true
+  - type: dropdown
+    id: direction
+    attributes:
+      label: "Dil yönü / Direction"
+      multiple: false
+      options:
+        - "TR → EN"
+        - "EN → TR"
+        - "Her iki dil de düzeltilmeli / Both need fixing"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "**Bilgi / Note:** Katkılar yayımlanmadan önce bakımcılar tarafından gözden geçirilir; yayın garantisi yoktur. Bir yapay zekâ modeliyle (LLM) yazılan kayıtlar “insan onaylı” sayılmaz; yalnızca bir kişi gözden geçirip onayladığında sayılır. / Contributions are reviewed by maintainers before publication. Records written with an LLM are not counted as “human-reviewed” until a person checks them."
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: "Onaylar / Confirmations"
+      description: "Göndermeden önce lütfen işaretleyin. / Please tick before submitting."
+      options:
+        - label: "Gönderdiğim içeriğin CC BY 4.0 (metin/veri) veya MIT (kod) lisansıyla yayımlanmasını kabul ediyorum. / I agree that my submission is published under CC BY 4.0 (text/data) or MIT (code)."
+          required: true
+        - label: "Kişisel bilgi, özel yazışma veya başkasına ait lisanssız içerik eklemedim. / I did not include personal information, private messages, or unlicensed third-party content."
+          required: true
+        - label: "İçerik bir yapay zekâ aracıyla üretildiyse bunu açıklamaya yazdım. / If an AI tool produced any of this content, I said so in the description."
+          required: false

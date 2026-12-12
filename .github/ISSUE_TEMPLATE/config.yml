@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Sorular ve fikirler / Questions and ideas (Discussions)"
+    url: https://github.com/sercansolmaz/acik-zeka/discussions
+    about: "Soru sormak, fikir paylaşmak veya gösteri yapmak için Discussions'ı kullanın. / Use Discussions for questions, ideas and show-and-tell."
+  - name: "BİLGE resmî kanalı / Official BİLGE channel"
+    url: https://bilge.gov.tr
+    about: "BİLGE modellerinin kendisiyle ilgili konular (lisans, erişim, model sorunları) TÜBİTAK BİLGEM'e aittir. Açık Zekâ onlarla bağlantılı değildir; bağımsız bir topluluk projesidir. / Matters about the BİLGE models themselves belong to TÜBİTAK BİLGEM. Açık Zekâ is independent and not affiliated with them."

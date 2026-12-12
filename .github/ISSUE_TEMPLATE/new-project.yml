@@ -1,0 +1,104 @@
+name: "Yeni uygulama ekle (Vitrin) / Add a project (Showcase)"
+description: "Bilge modelleriyle geliştirdiğiniz bir projeyi Vitrin sayfasına önerin. / Suggest your Bilge-based project for the Showcase."
+title: "[Vitrin] "
+labels:
+  - showcase
+  - needs-review
+body:
+  - type: markdown
+    attributes:
+      value: "Açık Zekâ, TÜBİTAK BİLGEM'in BİLGE modelleri etrafında kurulmuş **bağımsız** bir topluluk projesidir; resmî bir TÜBİTAK ürünü değildir. / Açık Zekâ is an **independent** community project around TÜBİTAK BİLGEM's BİLGE models; it is not an official TÜBİTAK product."
+  - type: input
+    id: project_name
+    attributes:
+      label: "Proje adı / Project name"
+      description: "Projenizin adı. / The name of your project."
+    validations:
+      required: true
+  - type: input
+    id: developer
+    attributes:
+      label: "Geliştirici / Developer"
+      description: "Kişi, takım veya kurum adı. / Person, team or organisation."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: "Açıklama / Description"
+      description: "Proje ne işe yarıyor? Kimin için? 2–5 cümle yeterli. / What does it do and for whom? 2–5 sentences are enough."
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: "Kullanılan BİLGE modeli / Bilge model used"
+      description: "Birden fazla model kullandıysanız ana olanı seçip açıklamada diğerlerini yazın. / If you use several, pick the main one and list the rest in the description."
+      multiple: false
+      options:
+        - "Bilge-embedding-1B"
+        - "Bilge-9B-base"
+        - "Bilge-gemma3-27b-translate"
+        - "Topluluk türevi (açıklayın) / Community derivative (describe in the description)"
+    validations:
+      required: true
+  - type: input
+    id: github_url
+    attributes:
+      label: "GitHub bağlantısı / GitHub URL"
+      description: "Açık kaynak deponuzun adresi. / Address of your open-source repository."
+      placeholder: "https://github.com/kullanici/proje"
+    validations:
+      required: true
+  - type: input
+    id: demo_url
+    attributes:
+      label: "Demo bağlantısı / Demo URL (isteğe bağlı / optional)"
+      description: "Varsa çalışan demo veya video adresi. / A live demo or video, if any."
+  - type: input
+    id: license
+    attributes:
+      label: "Proje lisansı / Project license"
+      description: "Örn. MIT, Apache-2.0. Bilge modellerinin kendi lisans koşulları ayrıca geçerlidir. / E.g. MIT, Apache-2.0. The Bilge models' own license terms apply separately."
+      placeholder: "MIT"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: "Kategori / Category"
+      description: "search: arama · rag: belgeyle soru-cevap · chat: sohbet · education: eğitim · tooling: araç · research: araştırma · other: diğer"
+      multiple: false
+      options:
+        - "search"
+        - "rag"
+        - "chat"
+        - "education"
+        - "tooling"
+        - "research"
+        - "other"
+    validations:
+      required: true
+  - type: checkboxes
+    id: attribution
+    attributes:
+      label: "Atıf / Attribution"
+      description: "Projenizde veya README'nizde “Built with Bilge” atfı görünmelidir. / Your project or README must show the “Built with Bilge” attribution."
+      options:
+        - label: "Projemde “Built with Bilge” (Bilge ile geliştirilmiştir) atfını gösteriyorum. / My project displays the “Built with Bilge” attribution."
+          required: true
+  - type: markdown
+    attributes:
+      value: "**Bilgi / Note:** Katkılar yayımlanmadan önce bakımcılar tarafından gözden geçirilir; yayın garantisi yoktur. Bir yapay zekâ modeliyle (LLM) yazılan kayıtlar “insan onaylı” sayılmaz; yalnızca bir kişi gözden geçirip onayladığında sayılır. / Contributions are reviewed by maintainers before publication. Records written with an LLM are not counted as “human-reviewed” until a person checks them."
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: "Onaylar / Confirmations"
+      description: "Göndermeden önce lütfen işaretleyin. / Please tick before submitting."
+      options:
+        - label: "Gönderdiğim içeriğin CC BY 4.0 (metin/veri) veya MIT (kod) lisansıyla yayımlanmasını kabul ediyorum. / I agree that my submission is published under CC BY 4.0 (text/data) or MIT (code)."
+          required: true
+        - label: "Kişisel bilgi, özel yazışma veya başkasına ait lisanssız içerik eklemedim. / I did not include personal information, private messages, or unlicensed third-party content."
+          required: true
+        - label: "İçerik bir yapay zekâ aracıyla üretildiyse bunu açıklamaya yazdım. / If an AI tool produced any of this content, I said so in the description."
+          required: false
