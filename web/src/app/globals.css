@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
+/* Dark mode follows the `dark` class set by next-themes (light / dark / system). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Swiss editorial: neutral paper/ink, one accent, strong rules.
+ * Contrast targets WCAG 2.2 AA: ink on paper ≥ 15:1, muted ≥ 4.5:1, accent text ≥ 4.5:1.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #fbfaf7;
+  --paper-2: #f2f0ea;
+  --ink: #14130f;
+  --muted: #5b5850;
+  --rule: #d9d5ca;
+  --accent: #a4410e;       /* burnt orange, 5.9:1 on paper */
+  --accent-soft: #f6e5d9;
+  --ok: #1d6b3a;
+  --warn: #8a5a00;
+  --focus: #1f4fd1;
+  --code-bg: #f2f0ea;
+}
+
+.dark {
+  --paper: #121210;
+  --paper-2: #1b1b18;
+  --ink: #f1efe8;
+  --muted: #b0ac9f;
+  --rule: #34332e;
+  --accent: #f09a5c;
+  --accent-soft: #3a2416;
+  --ok: #6fcf8f;
+  --warn: #f0c060;
+  --focus: #8fb0ff;
+  --code-bg: #1b1b18;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-focus: var(--focus);
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "tnum" 0;
+  text-rendering: optimizeLegibility;
 }
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Long-form text (guides, docs, recipe READMEs). */
+.prose-oz {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  max-width: 70ch;
+}
+.prose-oz > * + * { margin-top: 1.1em; }
+.prose-oz h2 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 2.4em;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--rule);
+}
+.prose-oz h3 { font-size: 1.15rem; font-weight: 600; margin-top: 1.8em; }
+.prose-oz a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose-oz a:hover { text-decoration-thickness: 2px; }
+.prose-oz ul { list-style: square; padding-left: 1.25em; }
+.prose-oz ol { list-style: decimal; padding-left: 1.4em; }
+.prose-oz li + li { margin-top: 0.35em; }
+.prose-oz blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 0.25em 0 0.25em 1em;
+  color: var(--muted);
+}
+.prose-oz code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+.prose-oz pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  border-radius: 4px;
+}
+.prose-oz pre code { background: none; padding: 0; font-size: inherit; }
+.prose-oz table { width: 100%; border-collapse: collapse; font-size: 0.95rem; display: block; overflow-x: auto; }
+.prose-oz th, .prose-oz td { text-align: left; padding: 0.45em 0.75em; border-bottom: 1px solid var(--rule); }
+.prose-oz th { font-weight: 600; }
+.prose-oz hr { border: 0; border-top: 1px solid var(--rule); }
