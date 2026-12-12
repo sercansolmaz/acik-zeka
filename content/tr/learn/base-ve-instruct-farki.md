@@ -16,13 +16,13 @@ sources:
 
 Base ve Instruct, aynı kullanım deneyimini anlatan iki etiket değildir. Base, ön eğitimli temel modeli belirtir. Instruct ise talimat odaklı kullanım için uyarlanmış model kategorisini ifade eder. Uygulama tasarlarken önce bu farkı netleştirin: metnin devamını üretmeye dayanan bir temel ile kullanıcının görevini yerine getirmesi beklenen bir asistan aynı değerlendirmeden geçirilmez.
 
-BİLGE bağlamında doğrulanmış durum daha özeldir. Yayımlanmış `BILGEM-AI/Bilge-9B-base`, talimat takip eden sohbet modeli değildir ve sohbet şablonu yoktur. Araştırma kaydındaki SSS özeti, temel modellerin soru-cevap gibi istemler için tasarlanmadığını belirtir. Bu modelden doğrudan hazır bir sohbet deneyimi beklemek, kartın tanımladığı kullanım sınırını aşar.
+BİLGE bağlamında doğrulanmış durum daha özeldir. Yayımlanmış `BILGEM-AI/Bilge-9B-base`, talimat takip eden sohbet modeli değildir ve sohbet şablonu yoktur. BİLGE SSS sayfası, temel modellerin soru-cevap gibi istemler için tasarlanmadığını belirtir. Bu modelden doğrudan hazır bir sohbet deneyimi beklemek, kartın tanımladığı kullanım sınırını aşar.
 
 ## Duyurulan Instruct modelini yayımlanmış saymayın
 
 `Bilge-gemma3-27B-it`, resmî Instruct modeli olarak yalnızca duyurulmuştur; yayımlanmamıştır. `Bilge-1B-base` de yalnızca duyurulmuştur. Bu makale ikisi için indirme komutu, örnek çıktı veya doğrulanmış çalışma sonucu sunmaz. Adlarının katalogda yer alması, dosyalarının erişime açıldığı anlamına gelmez. [BİLGE ailesi rehberi](/tr/learn/bilge-nedir), yayımlanan üç modeli ayrı listeler.
 
-Topluluk tarafından hazırlanmış Instruct veya sohbet ince ayarları görülebilir. Bunlar resmî sürüm değildir; araştırma kaydında kalitelerinin doğrulanmadığı ve test edilmedikleri belirtilir. Bir türevi değerlendirirken sahibini, temel modeli ve kendi model kartını ayrı okuyun. Resmî aile adına ait bilgileri, türevin performansının kanıtı olarak göstermeyin.
+Topluluk tarafından hazırlanmış Instruct veya sohbet ince ayarları görülebilir. Bunlar resmî sürüm değildir; burada kaliteleri doğrulanmamış ve test edilmemiştir. Bir türevi değerlendirirken sahibini, temel modeli ve kendi model kartını ayrı okuyun. Resmî aile adına ait bilgileri, türevin performansının kanıtı olarak göstermeyin.
 
 ## Diğer iki görevi sohbetten ayırın
 

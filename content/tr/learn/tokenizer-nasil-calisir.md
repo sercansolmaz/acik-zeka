@@ -19,7 +19,7 @@ Tokenizer, metni modelin işleyebileceği birimlere ayıran bileşendir. Bu biri
 
 ## Türkçe örneklerde varsayımı ölçümden ayırın
 
-Ek almış bir sözcük, noktalama işareti veya farklı yazım biçimi için belirli token sayıları tahmin etmek öğretici görünebilir. Ancak BİLGE'nin tokenizer dosyalarıyla gerçekten ölçüm yapılmadıysa bu sayıları sonuç olarak yayımlamayın. Araştırma kaydında gated dosyaların indirilemediği ve Tokenizer Lab'in model testi beklediği belirtilir. Bu nedenle burada gerçek çıktıymış gibi sunulan bir token dökümü yoktur.
+Ek almış bir sözcük, noktalama işareti veya farklı yazım biçimi için belirli token sayıları tahmin etmek öğretici görünebilir. Ancak BİLGE'nin tokenizer dosyalarıyla gerçekten ölçüm yapılmadıysa bu sayıları sonuç olarak yayımlamayın. Bu nedenle burada gerçek çıktıymış gibi sunulan bir token dökümü yoktur.
 
 Bir deneme hazırlarken kısa bir cümle, aynı cümlenin olumsuzu ve ekleri değişmiş bir sürümünü seçebilirsiniz. Bunlar önerilen test girdileridir; modelin kesin olarak nasıl böleceğine ilişkin iddia değildir. Sonuçları kaydederken kaynak metni, kullanılan tokenizer sürümünü ve model revision bilgisini birlikte tutun. Böylece iki farklı kurulumun çıktısını yanlışlıkla aynı deney saymazsınız.
 
@@ -33,7 +33,7 @@ Belgeyi parçalara ayırmayı planlıyorsanız başlıkları, paragraf bütünl�
 
 Yayımlanmış BİLGE modelleri Hugging Face'te gated durumundadır. Tokenizer dosyalarını edinmeden önce lisansı kendi hesabınızla kabul etmelisiniz. Kimlik doğrulama ayrıntıları için [Hugging Face kullanımı](/tr/learn/hugging-face-kullanimi) makalesini izleyin. Token'ı metne, paylaşılan notlara veya kod içine yazmayın; gerekiyorsa `HF_TOKEN` ortam değişkeninde tutun.
 
-Embedding modeli özel modelleme kodu kullanır. Araştırma kaydı, bu kodun çalıştırılmadan önce incelenmesini ister. Bir dosyanın indirilebilir olması, her çalıştırma seçeneğinin yerel ortamınızda doğrulandığı anlamına gelmez. Bu makale belirli bir tokenizer API çağrısı veya örnek çıktı sunmaz; kaynakta olmayan kullanım ayrıntısını tamamlanmış tarif gibi göstermemeyi amaçlar.
+Model kartına göre embedding modeli özel modelleme kodu kullanır. Bu kodu çalıştırmadan önce inceleyin. Bir dosyanın indirilebilir olması, her çalıştırma seçeneğinin yerel ortamınızda doğrulandığı anlamına gelmez. Bu makale belirli bir tokenizer API çağrısı veya örnek çıktı sunmaz; kaynakta olmayan kullanım ayrıntısını tamamlanmış tarif gibi göstermemeyi amaçlar.
 
 Kamuya açık model kullanımında “Built with Bilge — https://bilge.gov.tr/license” atfı zorunludur. “Bilge” ürün markası yapılamaz; modeli tanımlayan nominatif kullanım serbesttir. Bu özet hukuki tavsiye değildir.
 

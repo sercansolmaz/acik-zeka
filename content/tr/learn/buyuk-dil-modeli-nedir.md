@@ -16,11 +16,11 @@ sources:
 
 Büyük dil modeli kavramını anlamak için onu bütün soruların cevaplarını saklayan bir ansiklopedi gibi düşünmeyin. Metinle çalışan bir sistemin hangi görev için eğitildiği, girdiyi nasıl temsil ettiği ve çıktının nasıl değerlendirildiği önemlidir. Akıcı görünen bir çıktı, kaynağa dayandığını veya doğru olduğunu tek başına göstermez. Bir uygulamada çıktıyı kullanmadan önce neyi doğrulayacağınızı belirlemek gerekir.
 
-BİLGE ailesi bu ayrımları somutlaştırır. Araştırma kaydına göre `Bilge-9B-base`, ön eğitimli temel modeldir; talimat izleyen bir sohbet modeli değildir. Buna karşılık embedding modeli metnin sayısal temsilini üretir. İkisine aynı soruyu yöneltip aynı tür cevap beklemek, görevleri birbirine karıştırır. Ailenin genel görünümü için [BİLGE nedir?](/tr/learn/bilge-nedir) makalesine bakın.
+BİLGE ailesi bu ayrımları somutlaştırır. BİLGE SSS sayfasına göre `Bilge-9B-base`, ön eğitimli temel modeldir; talimat izleyen bir sohbet modeli değildir. Buna karşılık embedding modeli metnin sayısal temsilini üretir. İkisine aynı soruyu yöneltip aynı tür cevap beklemek, görevleri birbirine karıştırır. Ailenin genel görünümü için [BİLGE nedir?](/tr/learn/bilge-nedir) makalesine bakın.
 
 ## Ön eğitim ile kullanım amacı aynı şey değildir
 
-Ön eğitimli bir temel model, belirli bir uygulama için başlangıç noktası olabilir. Araştırmadaki SSS özeti, temel modellerin soru-cevap gibi istemler için tasarlanmadığını ve kurumların kendi verileriyle uyarlama yapmasının beklendiğini belirtir. Bu nedenle modelin büyüklüğünden hareketle bir asistanın hazır olduğunu varsaymayın. Model adı, kullanım amacı ve yayımlanma durumu birlikte okunmalıdır.
+Ön eğitimli bir temel model, belirli bir uygulama için başlangıç noktası olabilir. BİLGE SSS sayfası, temel modellerin soru-cevap gibi istemler için tasarlanmadığını ve kurumların kendi verileriyle uyarlama yapmasının beklendiğini belirtir. Bu nedenle modelin büyüklüğünden hareketle bir asistanın hazır olduğunu varsaymayın. Model adı, kullanım amacı ve yayımlanma durumu birlikte okunmalıdır.
 
 Instruct adı, talimat odaklı kullanımı anlatan ayrı bir kategoridir. Ancak BİLGE'nin `Bilge-gemma3-27B-it` modeli yalnızca duyurulmuştur; yayımlanmamıştır. `Bilge-1B-base` de aynı şekilde duyuru aşamasındadır. Topluluk ince ayarları bu durumu değiştirmez. [Base ve Instruct farkı](/tr/learn/base-ve-instruct-farki), görev beklentisini daha ayrıntılı ele alır.
 

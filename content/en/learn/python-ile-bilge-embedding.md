@@ -15,7 +15,7 @@ sources:
 
 This guide follows the usage pattern documented for `BILGEM-AI/Bilge-embedding-1B` in the official model card. The examples have not been verified by running the model on this site, so no numerical outputs or timing results are supplied. Checking code syntax does not establish a successful execution with model weights. Evaluate the results separately in your own environment.
 
-The recorded requirements are `torch>=2.5.0`, `transformers>=4.57.1` and `sentence-transformers>=5.0.0`. The model is gated. Accept its license yourself through your own Hugging Face account, then authenticate with `hf auth login` in an existing CLI environment. If you use `HF_TOKEN`, keep the value in an environment variable rather than source code or shared output. The [download guide](/en/learn/bilge-nasil-indirilir) explains access preparation.
+The model card requires `torch>=2.5.0`, `transformers>=4.57.1` and `sentence-transformers>=5.0.0`. The model is gated. Accept its license yourself through your own Hugging Face account, then authenticate with `hf auth login` in an existing CLI environment. If you use `HF_TOKEN`, keep the value in an environment variable rather than source code or shared output. The [download guide](/en/learn/bilge-nasil-indirilir) explains access preparation.
 
 ## Preserve the official loading call
 
@@ -47,7 +47,7 @@ similarity = left @ right.T
 print(similarity)
 ```
 
-The research record states that the model applies L2 normalization. The inner product of the vectors is therefore interpreted here as cosine similarity. Do not convert it into a percentage labeled as accuracy. The value describes relative closeness in this representation space; it does not prove that the statements are equivalent in every context. Add a negated sentence and an unrelated sentence to broaden the evaluation.
+The model card states that the model applies L2 normalization. The inner product of the vectors is therefore interpreted here as cosine similarity. Do not convert it into a percentage labeled as accuracy. The value describes relative closeness in this representation space; it does not prove that the statements are equivalent in every context. Add a negated sentence and an unrelated sentence to broaden the evaluation.
 
 Keep the identity of both texts clear in each row of a comparison table. If you later change the sentences, do not associate old vectors with the new text. When evaluating several pairs, record the expected relationship for each instead of selecting only the highest score. This record lets you revisit unsuccessful examples later.
 

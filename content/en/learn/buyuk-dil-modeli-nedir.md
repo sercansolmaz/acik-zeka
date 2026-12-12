@@ -16,11 +16,11 @@ sources:
 
 To understand a large language model, avoid treating it as an encyclopedia containing the answers to every question. What matters is the task it was trained for, how it represents the input and how its output will be evaluated. Fluent output alone does not establish that a statement is correct or supported by a source. Decide what you need to verify before using an output in an application.
 
-The BİLGE family makes these distinctions concrete. According to the research record, `Bilge-9B-base` is a pretrained base model, not an instruction-following chat model. The embedding model, by contrast, produces numerical representations of text. Sending both the same question and expecting the same kind of answer confuses their roles. See [What is BİLGE?](/en/learn/bilge-nedir) for an overview of the family.
+The BİLGE family makes these distinctions concrete. According to the BİLGE FAQ page, `Bilge-9B-base` is a pretrained base model, not an instruction-following chat model. The embedding model, by contrast, produces numerical representations of text. Sending both the same question and expecting the same kind of answer confuses their roles. See [What is BİLGE?](/en/learn/bilge-nedir) for an overview of the family.
 
 ## Pretraining does not define a finished application
 
-A pretrained base model can be a starting point for a particular application. The FAQ summary in the research record says that the base models were not designed for question-and-answer prompts and that organizations are expected to adapt them with their own data. A model's size therefore does not establish that a usable assistant is ready. Read its name, intended purpose and release status together.
+A pretrained base model can be a starting point for a particular application. The BİLGE FAQ page says that the base models were not designed for question-and-answer prompts and that organizations are expected to adapt them with their own data. A model's size therefore does not establish that a usable assistant is ready. Read its name, intended purpose and release status together.
 
 Instruct describes a separate category oriented toward following instructions. However, BİLGE's `Bilge-gemma3-27B-it` has only been announced and has not been released. `Bilge-1B-base` is also at the announcement stage. Community fine-tunes do not change either status. The [Base and Instruct guide](/en/learn/base-ve-instruct-farki) examines these task expectations in more detail.
 

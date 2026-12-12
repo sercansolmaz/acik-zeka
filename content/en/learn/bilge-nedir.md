@@ -20,7 +20,7 @@ Açık Zekâ is an independent, open source community platform built around thes
 
 ## Distinguish the released models
 
-The research record dated 12 December 2026 lists three released models. `BILGEM-AI/Bilge-9B-base` is a pretrained base model. It is not presented as an instruction-following chat model and has no chat template. Typing a question and expecting a reliable assistant response does not match its stated purpose. Organizations are expected to adapt it using their own data.
+According to the model page on bilge.gov.tr, three models are released. `BILGEM-AI/Bilge-9B-base` is a pretrained base model. It is not presented as an instruction-following chat model and has no chat template. Typing a question and expecting a reliable assistant response does not match its stated purpose. Organizations are expected to adapt it using their own data.
 
 `BILGEM-AI/Bilge-embedding-1B` produces vectors for text. It does not generate answers, summaries or translations. Semantic search can compare questions and documents through these vectors. A similarity score is not an accuracy percentage; it describes relative closeness between texts. Read the [embedding introduction](/en/learn/embedding-nedir) for the distinction in more detail.
 

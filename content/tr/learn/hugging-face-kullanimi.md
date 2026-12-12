@@ -15,13 +15,13 @@ sources:
 
 ## Depo kimliği ile başlayın
 
-Hugging Face'te bir model sayfasını incelerken önce sahibi ve tam depo kimliğini okuyun. BİLGE'nin araştırmada doğrulanan yayımlanmış modelleri `BILGEM-AI` hesabındadır. Bir aramada “bilge” sözcüğünün görünmesi, sonucun bu aileye ait olduğunu kanıtlamaz. Araştırma kaydı, bu sözcüğün yaygın bir ad olduğu için ilgisiz sonuçlar da getirdiğini belirtir.
+Hugging Face'te bir model sayfasını incelerken önce sahibi ve tam depo kimliğini okuyun. Hugging Face sayfasına göre BİLGE'nin yayımlanmış modelleri `BILGEM-AI` hesabındadır. Bir aramada “bilge” sözcüğünün görünmesi, sonucun bu aileye ait olduğunu kanıtlamaz.
 
 Model kartı, dosyalar, lisans ve revision bilgisi farklı soruları yanıtlar. Kart kullanım amacını ve örnekleri anlatır; dosyalar çalıştırılacak bileşenleri gösterir; lisans kullanım koşullarını belirler. Revision ise deney kaydında hangi sürümün kullanıldığını tanımlamaya yardımcı olur. Bir ekran görüntüsü yerine bu bilgileri düzenli not almak, sonucu daha sonra incelemeyi kolaylaştırır.
 
 ## Gated erişimde hesap eşleşmesini kontrol edin
 
-Yayımlanmış üç BİLGE modeli de gated erişimlidir. Kendi hesabınızla ilgili modelin lisansını kendiniz kabul etmelisiniz. Başkasının kabulü, sizin hesabınıza erişim sağlamaz; platform da lisansı sizin adınıza kabul etmez. Araştırma kaydındaki otomatik onay bilgisi, bu adımın gereksiz olduğu şeklinde yorumlanmamalıdır.
+Yayımlanmış üç BİLGE modeli de gated erişimlidir. Kendi hesabınızla ilgili modelin lisansını kendiniz kabul etmelisiniz. Başkasının kabulü, sizin hesabınıza erişim sağlamaz; platform da lisansı sizin adınıza kabul etmez. Hugging Face sayfasındaki otomatik onay bilgisi, bu adımın gereksiz olduğu şeklinde yorumlanmamalıdır.
 
 Yerel ortamda mevcut CLI ile kimlik doğrulama adımı aşağıdadır. Bu komut bir model testi değildir; erişim hazırlığıdır. Henüz CLI bulunmayan bir ortam için bu makale doğrulanmış kurulum tarifi sunmaz.
 
