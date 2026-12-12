@@ -1,0 +1,90 @@
+{
+  "$id": "urn:acik-zeka:schema:similarity-results",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "similarity"
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "libraries": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "device": {
+          "type": "string"
+        },
+        "dtype": {
+          "type": "string"
+        },
+        "ranAt": {
+          "type": "string"
+        },
+        "script": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "revision",
+        "libraries",
+        "device",
+        "dtype",
+        "ranAt",
+        "script"
+      ]
+    },
+    "promptName": {
+      "type": "string",
+      "const": "sts"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "recordId": {
+            "type": "string"
+          },
+          "scores": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": -1,
+              "maximum": 1
+            }
+          }
+        },
+        "required": [
+          "recordId",
+          "scores"
+        ]
+      }
+    }
+  },
+  "required": [
+    "kind",
+    "run",
+    "promptName",
+    "prompt",
+    "items"
+  ]
+}

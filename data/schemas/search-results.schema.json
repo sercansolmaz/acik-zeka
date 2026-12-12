@@ -1,0 +1,105 @@
+{
+  "$id": "urn:acik-zeka:schema:search-results",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "search"
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "libraries": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "device": {
+          "type": "string"
+        },
+        "dtype": {
+          "type": "string"
+        },
+        "ranAt": {
+          "type": "string"
+        },
+        "script": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "model",
+        "revision",
+        "libraries",
+        "device",
+        "dtype",
+        "ranAt",
+        "script"
+      ]
+    },
+    "queryPrompt": {
+      "type": "string"
+    },
+    "documentPrompt": {
+      "type": "string"
+    },
+    "queries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "docId": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "docId",
+                "score"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "results"
+        ]
+      }
+    }
+  },
+  "required": [
+    "kind",
+    "run",
+    "queryPrompt",
+    "documentPrompt",
+    "queries"
+  ]
+}

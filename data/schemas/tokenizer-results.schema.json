@@ -1,0 +1,106 @@
+{
+  "$id": "urn:acik-zeka:schema:tokenizer-results",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "tokenizer"
+    },
+    "tokenizers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "revision": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "library": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "revision",
+          "library"
+        ]
+      }
+    },
+    "ranAt": {
+      "type": "string"
+    },
+    "script": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "characters": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "words": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "byTokenizer": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "tokens": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "tokens",
+                "count"
+              ]
+            }
+          }
+        },
+        "required": [
+          "text",
+          "characters",
+          "words",
+          "byTokenizer"
+        ]
+      }
+    }
+  },
+  "required": [
+    "kind",
+    "tokenizers",
+    "ranAt",
+    "script",
+    "items"
+  ]
+}

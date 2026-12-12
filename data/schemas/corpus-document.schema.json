@@ -1,0 +1,37 @@
+{
+  "$id": "urn:acik-zeka:schema:corpus-document",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^doc-\\d{3}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1200
+    },
+    "topic": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "license": {
+      "type": "string",
+      "const": "CC-BY-4.0"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "text",
+    "topic",
+    "source",
+    "license"
+  ]
+}
