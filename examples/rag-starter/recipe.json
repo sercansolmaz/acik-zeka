@@ -1,0 +1,1 @@
+{"title":{"tr":"RAG başlangıç şablonu","en":"RAG starter"},"summary":{"tr":"RAG için getirme katmanı: parçala, embed et, en yakın parçaları bul, LLM prompt'unu oluştur.","en":"Retrieval layer for RAG: chunk, embed, find nearest chunks, build the LLM prompt."},"order":4,"tested":false}
