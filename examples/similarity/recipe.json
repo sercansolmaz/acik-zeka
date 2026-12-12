@@ -1,0 +1,1 @@
+{"title":{"tr":"Metin benzerliği","en":"Text similarity"},"summary":{"tr":"İki metnin anlamsal benzerliğini sts prompt'u ve kosinüs ile hesaplayın.","en":"Compute the semantic similarity of two texts with the sts prompt and cosine."},"order":1,"tested":false}
