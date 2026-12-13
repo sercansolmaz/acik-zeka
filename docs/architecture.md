@@ -4,7 +4,7 @@
 
 The web application lives in `web/`. The Python tools share the data files in this repository.
 
-- `web/src/lib/schemas.ts` defines the Zod schemas. Python validates data against exported JSON Schema files in `data/schemas/`. CI checks that both versions agree.
+- `web/src/lib/schemas.ts` defines the Zod schemas. Python validates data against exported JSON Schema files in `data/schemas/`. The local check script verifies that both versions agree.
 - `web/src/components/ui.tsx` contains shared interface components.
 - Contributors write Markdown with frontmatter. The renderer sanitizes the output.
 - The `[lang]` route uses typed dictionaries in `web/src/i18n` for English and Turkish.

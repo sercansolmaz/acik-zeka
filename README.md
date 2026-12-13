@@ -33,7 +33,7 @@ git clone https://github.com/sercansolmaz/acik-zeka.git && cd acik-zeka
 cd web && npm ci && npm run dev            # http://localhost:3000 → redirects to /tr or /en
 ```
 
-Checks (same as CI):
+[Run local checks](docs/local-checks.md) with `bash scripts/check-local.sh`. GitHub pushes and pull requests do not trigger CI. Individual commands:
 
 ```bash
 cd web && npm run lint && npm run typecheck && npm test && npm run build

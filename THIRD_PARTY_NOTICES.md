@@ -21,7 +21,7 @@ Checked on 2026-12-12. Versions are those in `web/package-lock.json` and the Pyt
 | class-variance-authority | Apache-2.0 |
 | tailwindcss (build) | MIT |
 
-Fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1, self-hosted via `next/font`.
+Fonts: IBM Plex Sans and IBM Plex Mono, SIL Open Font License 1.1, self-hosted via Fontsource.
 
 ## Python dependencies
 

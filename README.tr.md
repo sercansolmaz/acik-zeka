@@ -33,7 +33,7 @@ git clone https://github.com/sercansolmaz/acik-zeka.git && cd acik-zeka
 cd web && npm ci && npm run dev            # http://localhost:3000 → /tr veya /en'e yönlenir
 ```
 
-Kontroller (CI ile aynı):
+[Yerel kontrolleri](docs/local-checks.md) `bash scripts/check-local.sh` ile çalıştırın. Push ve çekme istekleri GitHub CI sürecini başlatmaz. Tek tek denetlemek için aşağıdaki komutları kullanabilirsiniz.
 
 ```bash
 cd web && npm run lint && npm run typecheck && npm test && npm run build
