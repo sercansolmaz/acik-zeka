@@ -1,5 +1,7 @@
 # Açık Zekâ
 
+**Tek dosyalık Türkçe sürüm** · [Kurulum ve kapsam](docs/portable-tr.md). Node 24+ ile web klasöründe `npm ci` ve `npm run portable` çalıştır. Ardından `out/index.html` dosyasını aç.
+
 > Bir model yayımlandı. Şimdi sıra birlikte geliştirmekte.
 
 TÜBİTAK BİLGEM'in Türkçe odaklı dil modeli ailesi **BİLGE** etrafında bağımsız, ücretsiz ve açık kaynak bir topluluk platformu: modellerin ne olduğunu öğren, zor Türkçe ifadelerde gerçekte nasıl davrandıklarını gör, onlarla uygulama geliştir ve katkıda bulun.

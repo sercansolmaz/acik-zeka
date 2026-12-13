@@ -47,6 +47,8 @@ diff -ru ../expected-schemas ../data/schemas
 npm run lint
 npm run typecheck
 npm test
+npm run portable
+gitleaks dir --no-banner --redact out
 npm run build
 if $online; then npm audit --omit=dev --audit-level=high; fi
 echo "Local checks passed for $rev"

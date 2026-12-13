@@ -243,7 +243,7 @@ Genel kurallar / Ground rules for every issue:
 
 **Etiketler:** `good-first-issue`, `research`, `dataset-contribution`
 
-**Bağlam:** `data/search/queries.json` içinde 12 sorgu ve her birinin `relevant` belge kimliği var. `scripts/run_evaluations.py` recall@1, recall@3 ve MRR değerlerini bu etiketlere göre hesaplar; etiket yanlışsa skorlar anlamsızlaşır.
+**Bağlam:** `data/search/queries.json` içinde 20 sorgu ve her birinin `relevant` belge kimliği var. `scripts/run_evaluations.py` recall@1, recall@3 ve MRR değerlerini bu etiketlere göre hesaplar; etiket yanlışsa skorlar anlamsızlaşır.
 
 **Yapılacaklar:**
 - [ ] Her sorgu için `relevant` belgeyi `corpus.jsonl` içinde oku; sorunun cevabını gerçekten içeriyor mu?
@@ -252,7 +252,7 @@ Genel kurallar / Ground rules for every issue:
 - [ ] Sonuçları tablo olarak yorumla; değişiklik önerilerini PR'a dök.
 
 **Kabul ölçütü:**
-- 12 sorgunun tamamı için “etiket doğru / eksik / yanlış” kararı var.
+- 20 sorgunun tamamı için “etiket doğru / eksik / yanlış” kararı var.
 - Önerilen değişiklikler gerekçeli; hiçbir skor elle yazılmamış veya tahmin edilmemiş.
 - `python scripts/validate_data.py` ve `pytest` geçiyor.
 
