@@ -301,7 +301,7 @@ window.sentenceGallery = function sentenceGallery(initial,kit){
  if(kit.browse){browse();return}
  const previous=sentenceGallery.last;
  const panel=` <section class="proof" aria-label="Etkileşimli Türkçe örneği">
- <div class="folio">${kit.home?'<h2>Türkçe Anlam Laboratuvarı</h2><button id="nextSample">Başka örnek →</button>':'<span id="group"></span><span id="position"></span>'}</div>
+ <div class="folio">${kit.home?'<h2>Türkçe Anlam Laboratuvarı</h2><div class="sampleNav"><button id="autoSample"></button><button id="nextSample">Başka örnek →</button></div>':'<span id="group"></span><span id="position"></span>'}</div>
  <div id="sentence" class="sentence" aria-live="polite"></div>
  <div id="drawing"></div>
  <div class="caption"><div class="controls"><button id="swap"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h19l-5-5M22 17H3l5 5"/></svg><span></span></button>
@@ -364,9 +364,74 @@ ${panel}
  get('order').onclick=()=>{ordered=!ordered;update(true)};
  get('swap').onclick=()=>{proof.classList.add('changed');reverse=!reverse;update(false)};
  if(kit.home){
-  list=[0,41,12,71,23,92,31,53,83,61];
-  get('nextSample').onclick=()=>step(1);
-  show(0,true);
+  const key='acik-zeka.home.first';
+  let previousStart=sentenceGallery.previousStart;
+  try{
+   const saved=localStorage.getItem(key);
+   if(saved!==null)previousStart=Number(saved);
+  }catch{ /* Storage may be disabled. */ }
+  const remaining=[];
+  function nextSample(){
+   const first=index===undefined;
+   if(!remaining.length){
+    for(let i=0;i<all.length;i++)remaining.push(i);
+    // Exclude the previous opener or the last scene of the preceding cycle.
+    const skip=first?previousStart:index;
+    if(Number.isInteger(skip)&&skip>=0&&skip<all.length&&all.length>1){
+     remaining[skip]=remaining[all.length-1];
+     remaining[all.length-1]=skip;
+    }
+   }
+   const avoid=first?previousStart:index;
+   const limit=remaining.length-(remaining.length>1&&remaining.at(-1)===avoid?1:0);
+   const slot=Math.floor(Math.random()*limit);
+   const chosen=remaining[slot];
+   remaining[slot]=remaining.at(-1);
+   remaining.pop();
+   show(chosen,first);
+   if(first){
+    sentenceGallery.previousStart=chosen;
+    try{localStorage.setItem(key,String(chosen))}catch{ /* In-memory fallback above. */ }
+   }
+  }
+  const toggle=get('autoSample'), motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let timer,visible=false,paused=motion.matches;
+  function schedule(){
+   clearTimeout(timer);
+   const play=!paused&&visible&&!document.hidden&&root.isConnected;
+   for(const id of ['sentence','reading'])get(id).setAttribute('aria-live',play?'off':'polite');
+   if(play)timer=setTimeout(()=>{nextSample();schedule()},8000);
+  }
+  function setPaused(value){
+   paused=value;
+   toggle.title=paused?'Otomatik geçişi başlat':'Otomatik geçişi duraklat';
+   toggle.setAttribute('aria-label',toggle.title);
+   toggle.innerHTML='<svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="'+(paused?'M4 2L14 8L4 14Z':'M3 2h4v12H3zM9 2h4v12H9z')+'"/></svg>';
+   schedule();
+  }
+  const observer=new IntersectionObserver(([entry])=>{
+   visible=entry.intersectionRatio>=0.45;
+   schedule();
+  },{threshold:0.45});
+  const motionChanged=()=>setPaused(motion.matches);
+  observer.observe(root);
+  document.addEventListener('visibilitychange',schedule);
+  motion.addEventListener('change',motionChanged);
+  root.addEventListener('focusin',event=>{
+   if(event.target!==toggle&&event.target.matches(':focus-visible'))setPaused(true);
+  });
+  root.addEventListener('click',schedule);
+  toggle.onclick=()=>setPaused(!paused);
+  get('nextSample').onclick=nextSample;
+  window.sentenceGallery.dispose=()=>{
+   visible=false;
+   clearTimeout(timer);
+   observer.disconnect();
+   motion.removeEventListener('change',motionChanged);
+   document.removeEventListener('visibilitychange',schedule);
+  };
+  setPaused(paused);
+  nextSample();
   return;
  }
  topic.onchange=filter;

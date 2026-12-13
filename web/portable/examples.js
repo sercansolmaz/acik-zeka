@@ -8,7 +8,7 @@ window.homeExamples = function(){
  const panels=[archiveDemo,translationDemo,adaptationDemo];
  const root=$('examples');
  root.innerHTML=`<div class="demoHeading"><h2 id="demoTitle">BİLGE ile neler yapılabilir?</h2>
- <p>Örnekler tarayıcıda çalışır. BİLGE çıktısı içermez.</p></div>
+ <p>Bu üç örnek, kullanım alanlarını model çalıştırmadan gösterir.</p></div>
  <div class="demoNav" role="group" aria-label="Deney seçin">${activities.map(([title],i)=>`<button type="button" aria-controls="activity-${i}" aria-pressed="false"><span>0${i+1}</span>${title}</button>`).join('')}</div>
  ${activities.map(([title,category,info,guide,label],i)=>{
  const m=db.models.find(m=>m.hfId && m.category===category);
@@ -36,7 +36,7 @@ function archiveDemo(el){
  const prompts=['İki kıtayı birleştiren tren','Kanatlıların mevsimlik seyahati','Telefonumun şarjı çabuk bitiyor','Uzun mesafe koşusu'];
  const groups=['kıta kıtayı kıtalar asya avrupa','tren trenle raylı demiryoluyla marmaray trenler','kanatlıların kuş kuşlar leylek','seyahati yolculuğu göç','telefon telefonumun pil pilin bataryaları şarj şarjı piller','koşu koşusu maraton','deniz denizin denizaltı boğaz','uyku uyuyamıyorum uykusuzluk dinlenme','orman ormanlar ormanların ağaç','web internet bağlantı fiber','bisiklet pedallı bisikletle','ekmek maya mayalı','yağmur yağış bulutlar','basketbol pota','deprem fay','dergi kitap matbaa basımcılığın','çorba mercimek mercimekli'].map(words);
  const docs=db.docs.map(d=>({...d,terms:new Set(words(d.title+' '+d.text))}));
- el.innerHTML=`<div class="try"><h3>Adını bilmediğiniz bir belgeyi bulun</h3><p>Bir soru yazın veya örnek seçin. “İlişkili kelimeleri de ara” seçimini kaldırıp farkı görün.</p>
+ el.innerHTML=`<div class="try"><h3>Adını bilmediğiniz bir belgeyi bulun</h3><p>“Marmaray” yazmadan ilgili belgeyi nasıl bulduk? “İlişkili kelimeleri de ara” seçimini kaldırıp sonucu karşılaştırın.</p>
  <label for="archiveQ">${docs.length} belgede ara</label><input type="search" id="archiveQ" maxlength="150" autocomplete="off" placeholder="Bir kelime veya soru yazın">
  <label class="withBox"><input id="vocab" type="checkbox" checked> İlişkili kelimeleri de ara</label>
  <div class="samples">${prompts.map(x=>`<button>${e(x)}</button>`).join('')}</div></div>

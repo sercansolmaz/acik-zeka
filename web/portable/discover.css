@@ -1,0 +1,26 @@
+.dxLinks{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0;border-block:1px solid var(--l)}
+.dxLinks a{display:grid;grid-template-columns:38px 1fr;gap:8px 16px;padding:25px 6%;align-content:start;color:var(--ink);text-decoration:none}
+.dxLinks a+a{border-left:1px solid var(--l)}
+.dxLinks svg{width:100%;grid-row:span 2;color:var(--a)}
+.dxLinks strong{font-size:clamp(18px,1.55vw,22px);line-height:1.2;letter-spacing:-.03em}
+.dxLinks span{color:var(--muted);font-size:16px;line-height:1.45}
+.dxLinks a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.dxRow{display:flex;gap:8px;flex-wrap:wrap}
+.dxRow a,.dx button{display:inline-flex;align-items:center;padding:10px 14px;min-height:44px;border-radius:5px;font-weight:600;font-size:16px;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--l)}
+.dxRow a:hover,.dx button:hover{border-color:var(--ink)}
+.dxRow [aria-current],.dxRow button[aria-pressed=true],#dxWord,.dx .dxOver{background:var(--mint);color:#081c32;border-color:transparent}
+.dxStage{background:#081c32;color:#fff;line-height:1.55;letter-spacing:-.03em;font-size:clamp(23px,3vw,39px);font-weight:560;padding:clamp(18px,4vw,48px) 5%;border-radius:7px}
+.dxStage span{display:inline-block;background:#204364;padding:0 .3em;border-bottom:3px solid var(--mint)}
+.dxStage span:nth-child(even){border-color:#ffac54}
+#dxLine{line-height:2}
+#dxLine button{font-size:inherit;padding:.12em .25em;min-width:44px;vertical-align:middle;line-height:1.15}
+#dxWord{touch-action:none;cursor:grab;position:relative;z-index:1;user-select:none}
+#dxWord:active{cursor:grabbing}
+#dxLine .dxSlot:not(.dxOver){background:transparent;color:var(--mint);border:1px dashed currentColor}
+.dx :is(p,ol,h2){margin:0;line-height:1.5}
+.dx h2{font-size:clamp(21px,3vw,30px)}
+.dx .panel,.dx #dxResult{gap:16px;grid-template-columns:minmax(0,1fr)}
+.dx progress{width:100%;accent-color:var(--a)}
+.dx li+li{margin-top:8px}
+@media(max-width:960px){.dxLinks{grid-template-columns:1fr}.dxLinks a{padding:18px 0;gap:6px 14px;grid-template-columns:30px 1fr}.dxLinks a+a{border-left:0;border-top:1px solid var(--l)}}
+@media(max-width:500px){.dxRow a,.dxRow button{font-size:15px;padding:8px 10px}.dx .panel{padding:12px}.dxStage{font-size:21px}}

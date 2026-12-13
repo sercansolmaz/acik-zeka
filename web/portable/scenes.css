@@ -189,3 +189,12 @@
  .coastInside:has(#homeLab) .definition p{font-size:16px;line-height:1.4;margin:10px 0 6px}
  .coastInside:has(#homeLab) .paths a:first-child{padding:0;min-height:36px;font-size:15px;color:var(--mint);background:transparent;gap:10px}
 }
+#homeLab .sampleNav{display:flex;align-items:center;margin-left:auto}
+#homeLab #autoSample{display:grid;place-items:center;width:36px;min-height:44px;padding:0;border:0;background:transparent;color:var(--blue)}
+#homeLab #autoSample:hover{color:var(--ink)}
+@container(max-width:335px){
+ #homeLab .folio{gap:2px}
+ #homeLab .folio h2{font-size:12px}
+ #homeLab #autoSample{width:29px}
+ #homeLab #nextSample{font-size:12px}
+}

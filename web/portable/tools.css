@@ -1,0 +1,53 @@
+.coastInside .definition h1{font-size:clamp(38px,4vw,58px);text-wrap:balance}
+.coastInside:has(#homeLab) .definition p{font-size:clamp(16px,1.4vw,19px);line-height:1.48;margin:14px 0 6px;max-width:51ch}
+.guideLinks{display:flex;flex-wrap:wrap;gap:0 26px}
+.guideLinks a{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--mint);font-size:16px;text-decoration:none;font-weight:600}
+.guideLinks a:hover,.toolMenu a:hover span{text-decoration:underline;text-underline-offset:4px}
+#toolHeading{margin:22px 0 0;font-size:clamp(22px,2.1vw,30px);font-weight:570;letter-spacing:-.035em}
+.coastInside:has(#homeLab) .definition .toolNote{color:#ccdae8;font-size:15px;line-height:1.45;margin:8px 0 15px;max-width:none}
+.toolMenu{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}
+.toolMenu a{display:flex;align-items:center;gap:11px;min-height:51px;padding:9px 0;border-top:1px solid #395064;text-decoration:none;font-size:clamp(15px,1.3vw,17px);font-weight:560;color:#fff;line-height:1.27}
+.toolMenu svg{width:20px;flex:none;color:var(--mint)}
+.toolMenu a:is(:hover,:focus-visible){color:var(--mint)}
+.definition a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media(min-width:801px){.coast .coastInside:has(#homeLab){grid-template-columns:44fr 51fr}}
+@media(max-width:800px){
+ .guideLinks{gap:0 20px}
+ .guideLinks a{font-size:15px;gap:6px}
+ #toolHeading{margin-top:12px}
+ .coastInside:has(#homeLab) .definition .toolNote{font-size:14px;margin:6px 0 12px}
+}
+.desk{max-width:960px;margin:clamp(26px,5vw,70px) auto;gap:18px;overflow-wrap:anywhere}
+.desk h1{font-size:clamp(34px,5vw,58px)}
+.desk small{color:var(--muted)}
+.desk label{display:grid;gap:8px;min-width:0;font-weight:600}
+.desk :is(input,textarea,select){min-width:0;width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--l);border-radius:5px;padding:12px;font-family:inherit;font-size:16px;font-weight:400;line-height:1.55;resize:vertical}
+.desk .pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.desk blockquote{margin:0;padding-left:14px;border-left:3px solid var(--sea)}
+.desk ins,.desk del{border-radius:3px;padding:2px 4px;line-height:2}
+.desk ins{color:#004d3f;background:#bcf8de}
+.desk del{color:#832314;background:#ffe1dc}
+.metrics{display:flex;flex-wrap:wrap;gap:14px 8%;font-size:15px}
+.metrics b{display:block;font-size:32px;color:var(--a)}
+#plan ol{padding-left:20px;margin:0}
+#plan li+li{margin-top:16px}
+#plan pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:800px){
+ .desk .pair{grid-template-columns:minmax(0,1fr)}
+ .toolMenu a{min-height:48px;font-size:14px;gap:7px}
+ .coastInside:has(#homeLab) .definition p{font-size:16px;margin:10px 0 0}
+}
+#workspace details{font-size:15px;color:var(--muted)}
+#workspace details summary{cursor:pointer;color:var(--a);font-weight:550}
+#workspace details[open] summary{margin-bottom:10px}
+#workspace #loaded:empty{display:none}
+#workspace :is(small,#loaded){font:inherit;font-size:14px}
+#workspace button[hidden]{display:none}
+#workspace #loaded{font-weight:600;color:var(--ink);padding:12px;background:var(--soft);border-left:3px solid var(--a)}
+#workspace #loaded{white-space:pre-line}
+#askForm{background:var(--soft);padding:clamp(14px,3vw,24px);border-radius:6px;gap:14px}
+#askForm button:disabled{opacity:.55;cursor:default}
+#answer:empty{display:none}
+#answer blockquote{margin:14px 0 0;border-color:var(--a)}
+#answer small{display:block;margin-top:6px}
+#answer h3{margin:14px 0 8px}
