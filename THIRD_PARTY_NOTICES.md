@@ -6,7 +6,7 @@ Checked on 2026-12-12. Versions are those in `web/package-lock.json` and the Pyt
 
 | Component | License | Use here |
 |---|---|---|
-| BILGEM-AI/Bilge-embedding-1B (rev. fe3d333f) | TÜBİTAK Bilge Community License 1.0 (Apache-2.0 + Additional Terms) | Downloaded by the user at run time to produce precomputed Lab results. Outputs are published with "Built with Bilge — https://bilge.gov.tr/license". |
+| BILGEM-AI/Bilge-embedding-1B (rev. fe3d333f) | TÜBİTAK Bilge Community License 1.0 (Apache-2.0 + Additional Terms) | Optional local examples only. The public website does not load this model. [Terms for model users](https://www.bilge.gov.tr/license/). |
 
 ## Web runtime dependencies (npm)
 

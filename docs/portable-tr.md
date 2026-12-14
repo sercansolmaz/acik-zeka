@@ -47,7 +47,7 @@ Laboratuvardaki #yuz bağlantısında yer alan “yüz” örneği önceden yaz�
 
 ## Ana sayfa
 
-13 Aralık 2026 düzenlemesinde giriş bölümü BİLGE’nin tanımını ve üç kullanım alanını gösterir. Uygulama örnekleri açıklama amaçlıdır ve model çıkarımı içermez. Her satır ilgili rehbere ve resmî model kartına bağlanır. Boğaz çizimi dekoratiftir. Girişin altındaki bağımsızlık açıklaması #hakkinda sayfasına yönlendirir.
+Açılışta Açık Zekâ adı ve bağımsızlık açıklaması birlikte görünür. TÜBİTAK veya TÜBİTAK BİLGEM ile resmî bir bağlantı yoktur. Model adları rehberin konusunu belirtir.
 
 ## Ana sayfadaki örnekler
 
@@ -79,4 +79,4 @@ Kartın üzerine gelindiğinde veya Tab tuşuyla odaklanıldığında kısa bir 
 
 Dokunmatik ekranlarda galeri, görünür alanın ortasına en yakın satırı izler. Aynı satır 140 ms merkezde kaldığında ilk kart oynar. Satır merkezde kalmaya devam ederse diğer kartlar soldan sağa, 2,45 saniye arayla birer kez oynar. Satır değiştiğinde bekleyen oynatmalar iptal edilir. Hareket azaltma açıkken otomatik önizleme devre dışıdır.
 
-Ana sayfada BİLGE tanımının yanında Türkçe Anlam Laboratuvarı'nın etkileşimli bir seçkisi bulunur. Açılıştaki kedi ve köpek örneğiyle birlikte 10 sahne, galeri ile aynı çizim ve dil bilgisi denetimlerini kullanır. “Başka örnek” bağlantısı sayfa adresini değiştirmeden sıradaki örneği yükler. Model çalıştırılmaz.
+Ana sayfadaki Türkçe Anlam Laboratuvarı, galeriden rastgele örnekler gösterir. “Başka örnek” bağlantısıyla yeni bir sahne seçilebilir. Model çalıştırılmaz.

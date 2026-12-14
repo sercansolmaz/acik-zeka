@@ -1,16 +1,16 @@
 Açık Zekâ (Open Intelligence)
 Copyright 2026 Sercan Solmaz and Açık Zekâ contributors
 
-This is an independent community project. It is NOT an official product of
-TÜBİTAK or TÜBİTAK BİLGEM and is not endorsed, sponsored or certified by them.
+Açık Zekâ bağımsız bir açık kaynak projesidir. TÜBİTAK veya TÜBİTAK BİLGEM ile resmî bir bağlantısı yoktur.
+Açık Zekâ is an independent open-source project with no official affiliation with TÜBİTAK or TÜBİTAK BİLGEM.
+Neither institution produced, endorsed, sponsored or certified this project.
 
-Built with Bilge — https://bilge.gov.tr/license
-Bilge ile geliştirilmiştir.
-
-The Lab's precomputed results are outputs of BILGEM-AI/Bilge-embedding-1B,
-licensed under the TÜBİTAK Bilge Community License Agreement 1.0
-(bilge-community-1.0). "Tübitak Bilge" is used as a trademark by TÜBİTAK BİLGEM;
-this project uses the name only to identify the origin of the models.
+The published website does not run BİLGE. This release contains no model
+weights or project-generated BİLGE evaluation results. Optional code examples
+are separate from the published website and require authorized model access.
+“Tübitak Bilge” is a trademark used by TÜBİTAK BİLGEM. Model names identify
+the models described in the guide. Model terms and attribution requirements
+for applications that actually use the models: https://www.bilge.gov.tr/license/
 
 Licensing in this repository:
   - Source code: MIT (LICENSE)

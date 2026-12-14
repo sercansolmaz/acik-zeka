@@ -91,7 +91,7 @@ Model dosyaları ve metin parçalayıcılar için yalnızca [TÜBİTAK BİLGEM�
 ## 7. Model çalıştırma stratejisi (karar)
 
 - İlk model `Bilge-embedding-1B`. M1 Max 64 GB'ta (MPS ve CPU) çalıştırılması beklenir; bu **test edilene kadar iddia edilmez**. Sonuçlar `docs/hardware-results.md` dosyasına yazılır.
-- Halka açık sürüm **precomputed** modunda: sonuçlar gerçek model çalıştırılarak üretilir, repo içine JSON olarak konur, her kayıtta model, revision, kütüphane sürümleri, cihaz, dtype, prompt ve tarih bulunur.
+- Halka açık sürüm BİLGE çalıştırmıyor. Yetkili erişimle yapılabilecek model ölçümleri ayrı bir çalışmadır.
 - Model ağırlıkları repoya girmez. GitHub Actions modeli indirmez; model testleri ayrı ve elle tetiklenir.
 
 ## 8. Model değerlendirmesi

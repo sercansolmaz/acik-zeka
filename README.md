@@ -1,14 +1,14 @@
 # Açık Zekâ · Open Intelligence
 
-> A model has been released. Now let's build together.
-
-An independent, free and open-source community platform around **BİLGE**, the Turkish-first language model family released by TÜBİTAK BİLGEM: learn what the models are, see how they really behave on hard Turkish, build with them and contribute back.
-
-**[Türkçe README](README.tr.md)**
-
-> **Independence notice.** This project is **not an official product of TÜBİTAK or TÜBİTAK BİLGEM** and is not endorsed, sponsored or certified by them. "Bilge" is used only to identify the models. Official channels: [bilge.gov.tr](https://bilge.gov.tr), [huggingface.co/BILGEM-AI](https://huggingface.co/BILGEM-AI).
+> **Açık Zekâ bağımsız bir açık kaynak projesidir. TÜBİTAK veya TÜBİTAK BİLGEM ile resmî bir bağlantısı yoktur.**
 >
-> **Built with Bilge** — https://bilge.gov.tr/license
+> **Açık Zekâ is an independent open-source project with no official affiliation with TÜBİTAK or TÜBİTAK BİLGEM.** Neither institution produced, endorsed or sponsored this project.
+
+[Visit the site](https://sercansolmaz.github.io/acik-zeka/) · [Türkçe README](README.tr.md) · [Portable version](docs/portable-tr.md)
+
+Explore Turkish language exercises, search documents and compare texts in your browser. The published tools do not run BİLGE. The simulations are teaching examples. This release contains no BİLGE evaluation results produced by the project.
+
+The name BİLGE identifies the models developed by TÜBİTAK BİLGEM. This repository does not distribute model weights. [Official model information](https://www.bilge.gov.tr/) · [Model licenses](https://www.bilge.gov.tr/license/)
 
 ## Status: v0.1.0 pre-release — "BİLGE model integration pending"
 
@@ -22,7 +22,7 @@ An independent, free and open-source community platform around **BİLGE**, the T
 | Real Bilge-embedding-1B run | ⛔ blocked: requires authorized model access |
 | Open Turkish Meaning Dataset | 100 records, **all drafts** (LLM-drafted, not yet human-reviewed) |
 
-No score on the site is typed by hand. Lab numbers appear only after `scripts/generate_embeddings.py` has run the real model, and every result carries model revision, library versions, device, dtype and date.
+Exercise scores reflect user answers. BİLGE measurements require authorized access and a verified model run.
 
 ## 5-minute quickstart
 
@@ -56,7 +56,7 @@ hf auth login
 
 ```
 web/                 Next.js 16.5 site (App Router, TypeScript strict, Tailwind 4)
-data/                catalogs, meaning dataset, search corpus, precomputed results, JSON Schemas
+data/                catalogs, meaning dataset, search corpus, optional evaluation files, JSON Schemas
 content/             guides and pages in tr/ and en/
 examples/            similarity, semantic-search, clustering, rag-starter
 scripts/             validate_data, generate_embeddings, run_evaluations, export_dataset, review_meaning
