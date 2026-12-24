@@ -81,3 +81,12 @@ class DependencyPolicy(unittest.TestCase):
         self.assertIsNone(self.check())
         self.file.update(filename=policy.PYTHON, patch="")
         self.assertIsNone(self.check())
+
+    def test_web_major_versions_stay_open(self):
+        for package, old, new in (("typescript", "5", "7"), ("@types/node", "24.19.5", "26.6.12")):
+            with self.subTest(package=package):
+                line = f'    "{package}": "^'
+                self.assertFalse(policy.eligible([
+                    change(policy.WEB, line + old + '",', line + new + '",'),
+                    dict(filename=policy.LOCK, status="modified"),
+                ]))
