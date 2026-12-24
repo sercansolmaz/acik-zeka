@@ -2,7 +2,7 @@ import type { Locale } from "./config";
 
 const tr = {
   meta: {
-    tagline: "Bir model yayımlandı. Şimdi sıra birlikte geliştirmekte.",
+    tagline: "Türkçe ve yapay zekâ için bağımsız rehber",
     description:
       "TÜBİTAK BİLGEM'in BİLGE modelleri etrafında bağımsız, ücretsiz ve açık kaynak bir Türkçe yapay zekâ geliştirici ekosistemi: öğren, dene, geliştir, katkıda bulun.",
   },
@@ -33,12 +33,12 @@ const tr = {
   },
   home: {
     eyebrow: "Bağımsız açık kaynak proje",
-    heroTitle: "Bir model yayımlandı. Şimdi sıra birlikte geliştirmekte.",
+    heroTitle: "Türkçe ve yapay zekâ için bağımsız rehber",
     heroBody:
-      "BİLGE, TÜBİTAK BİLGEM'in Türkçe odaklı dil modeli ailesi. Bu site, modelleri anlamanız, gerçek davranışlarını görmeniz ve onlarla uygulama geliştirmeniz için topluluk tarafından hazırlanıyor.",
+      "Açık Zekâ bağımsız bir açık kaynak projesidir. TÜBİTAK veya TÜBİTAK BİLGEM ile resmî bir bağlantısı yoktur. Bu sitede BİLGE çalıştırılmaz.",
     pillars: {
       learn: { title: "Öğren", body: "Embedding, tokenizer, RAG ve lisanslar üzerine kaynaklı, kısa eğitimler." },
-      lab: { title: "Dene", body: "Türkçe Anlam Laboratuvarı: modelin deyimleri, olumsuzluğu ve ekleri nasıl anladığını gör." },
+      lab: { title: "Dene", body: "Türkçe Anlam Laboratuvarı’nda deyimleri, olumsuzluğu ve ekleri incele." },
       build: { title: "Geliştir", body: "Kopyalayıp çalıştırabileceğin, sürümleri sabitlenmiş kod örnekleri." },
       contribute: { title: "Katkıda bulun", body: "Test sorusu, deyim, eğitim veya uygulama ekle. Hesap gerekmez, GitHub yeterli." },
     },
@@ -46,7 +46,7 @@ const tr = {
     modelsBody: "Hugging Face ve bilge.gov.tr üzerinden doğrulanan durum. Duyurulan ama yayımlanmayan modeller ayrıca işaretli.",
     labTitle: "Türkçe Anlam Laboratuvarı",
     labBody:
-      "Bir embedding modeli metin üretmez; anlamca yakın olanı yakın, uzak olanı uzak yerleştirir. Laboratuvar bu davranışı Türkçenin zor yerlerinde test eder.",
+      "Türkçede anlam benzerliğini incelemek için hazırlanan deneyleri keşfet. Bu sürümde model sonuçları henüz yok.",
     guidesTitle: "Başlangıç rehberleri",
     datasetsTitle: "Veri setleri",
     datasetsBody: "BİLGEM'in Hugging Face'te yayımladığı veri setleri ve bu projenin açık Türkçe anlam veri seti.",
@@ -117,10 +117,10 @@ const tr = {
   lab: {
     title: "Türkçe Anlam Laboratuvarı",
     intro:
-      "Bilge-embedding-1B'nin Türkçe ifadeleri nasıl konumlandırdığını gerçek, önceden hesaplanmış sonuçlarla incele. Hiçbir skor elle yazılmaz; hepsi modeli çalıştıran betiklerin çıktısıdır.",
+      "Türkçe ifadeler için tasarlanan deneyleri incele. Bu sürümde BİLGE test sonuçları yayımlanmadı.",
     modes: {
       title: "Çalışma modları",
-      precomputed: "Önceden hesaplanmış: gerçek model çalıştırılarak üretilen sonuçlar (bu sürüm).",
+      precomputed: "Önceden hesaplama için yetkili model erişimi gerekir.",
       local: "Yerel: modeli kendi bilgisayarında çalıştır (Geliştir bölümüne bak).",
       live: "Canlı: sunucu tarafında inference. Henüz kapalı.",
     },
@@ -258,7 +258,7 @@ export type Dictionary = typeof tr;
 
 const en: Dictionary = {
   meta: {
-    tagline: "A model has been released. Now let's build together.",
+    tagline: "An independent guide to Turkish and AI",
     description:
       "An independent, free and open-source Turkish AI developer ecosystem around TÜBİTAK BİLGEM's BİLGE models: learn, try, build and contribute.",
   },
@@ -289,12 +289,12 @@ const en: Dictionary = {
   },
   home: {
     eyebrow: "Independent open-source project",
-    heroTitle: "A model has been released. Now let's build together.",
+    heroTitle: "An independent guide to Turkish and AI",
     heroBody:
-      "BİLGE is TÜBİTAK BİLGEM's Turkish-first language model family. This site is built by the community to help you understand the models, see how they actually behave and build applications with them.",
+      "Açık Zekâ is an independent open-source project with no official affiliation with TÜBİTAK or TÜBİTAK BİLGEM. This site does not run BİLGE.",
     pillars: {
       learn: { title: "Learn", body: "Short, sourced guides on embeddings, tokenizers, RAG and licenses." },
-      lab: { title: "Try", body: "The Turkish Meaning Lab: see how the model handles idioms, negation and suffixes." },
+      lab: { title: "Try", body: "Explore idioms, negation and suffixes in the Turkish Meaning Lab." },
       build: { title: "Build", body: "Copy-and-run code examples with pinned versions." },
       contribute: { title: "Contribute", body: "Add a test question, an idiom, a guide or an app. No account needed beyond GitHub." },
     },
@@ -302,7 +302,7 @@ const en: Dictionary = {
     modelsBody: "Status verified on Hugging Face and bilge.gov.tr. Announced but unreleased models are marked separately.",
     labTitle: "Turkish Meaning Lab",
     labBody:
-      "An embedding model does not generate text; it places similar meanings close together and different meanings far apart. The lab tests that behaviour where Turkish is hard.",
+      "Explore experiments designed to test meaning in Turkish. No model results are published in this release.",
     guidesTitle: "Getting started",
     datasetsTitle: "Datasets",
     datasetsBody: "Datasets published by BİLGEM on Hugging Face, plus this project's open Turkish meaning dataset.",
@@ -373,10 +373,10 @@ const en: Dictionary = {
   lab: {
     title: "Turkish Meaning Lab",
     intro:
-      "Explore how Bilge-embedding-1B places Turkish expressions, using real precomputed results. No score is typed by hand; every number is the output of a script that runs the model.",
+      "Explore experiments for Turkish expressions. This release contains no BİLGE evaluation results.",
     modes: {
       title: "Run modes",
-      precomputed: "Precomputed: results produced by running the real model (this release).",
+      precomputed: "Precomputation requires authorized model access.",
       local: "Local: run the model on your own computer (see Build).",
       live: "Live: server-side inference. Not enabled yet.",
     },

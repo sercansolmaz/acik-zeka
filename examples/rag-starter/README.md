@@ -54,7 +54,7 @@ pytest test_lib.py -q
 
 ## Lisans
 
-Bu örnek kodu MIT lisanslıdır (depo kökündeki LICENSE). Model lisansı ayrıdır: bilge-community-1.0. Built with Bilge — https://bilge.gov.tr/license
+Bu örnek kodu MIT lisanslıdır (depo kökündeki LICENSE). Model lisansı ayrıdır: bilge-community-1.0. Modeli kullanan bir ürün yayımlarken gereken atıf örneği: Built with Bilge — https://bilge.gov.tr/license
 
 ## Kaynak
 
@@ -64,4 +64,4 @@ Model kartı: https://huggingface.co/BILGEM-AI/Bilge-embedding-1B
 
 ## English summary
 
-Retrieval layer template for RAG: chunk documents (~1500 characters), embed them, find the k nearest chunks to a question, then build and print a prompt for an LLM. There is no generation step: BİLGE's instruct model is not yet released, so connect the generation step to a model of your choice. The embedding model needs `trust_remote_code=True`; review the remote code at the pinned revision first. Unit tests run without the model; end-to-end runs with the model are not yet verified. Code: MIT; model: bilge-community-1.0 (Built with Bilge — https://bilge.gov.tr/license).
+Retrieval layer template for RAG: chunk documents (~1500 characters), embed them, find the k nearest chunks to a question, then build and print a prompt for an LLM. There is no generation step: BİLGE's instruct model is not yet released, so connect the generation step to a model of your choice. The embedding model needs `trust_remote_code=True`; review the remote code at the pinned revision first. Unit tests run without the model; end-to-end runs with the model are not yet verified. Code: MIT; model: bilge-community-1.0 (attribution for products using the model: Built with Bilge — https://bilge.gov.tr/license).

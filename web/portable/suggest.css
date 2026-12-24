@@ -1,0 +1,26 @@
+.sceneOffer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px 0;border-bottom:1px solid var(--l);font-size:16px}
+.sceneOffer a,.sceneBack,.trackDraft,#draftInfo a{color:var(--blue);font-weight:600}
+.sceneOffer a{white-space:nowrap}
+.proposal{margin:32px auto 64px;max-width:980px}
+.proposal h1{font-size:clamp(36px,5vw,58px);letter-spacing:-.055em;margin:24px 0 8px;line-height:1.07}
+.proposal>p{font-size:18px;line-height:1.45;color:var(--muted)}
+.draftLayout{display:grid;grid-template-columns:1fr 1.1fr;gap:5%;margin:28px 0;align-items:start}
+.draftLayout>*{min-width:0}
+.proposal label{display:block;font-size:15px;font-weight:600;margin-bottom:18px}
+.proposal :is(input,textarea,select){display:block;width:100%;margin-top:7px;border:1px solid var(--l);border-radius:5px;background:var(--stock);padding:12px;color:var(--ink);font:400 16px/1.4 Arial,sans-serif;resize:vertical}
+.proposal [hidden]{display:none}
+.draftView{background:var(--sky);padding:20px;border-radius:6px;text-align:center}
+.draftLegend{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--blue)}
+#draftPair{padding:18px 0 10px;overflow-wrap:anywhere}
+#draftPair p{font-size:clamp(23px,2.3vw,32px);font-weight:650;line-height:1.15;letter-spacing:-.04em;color:var(--ink)}
+#draftPair span{display:block;margin:8px;color:var(--blue)}
+#draftPair em{font-style:normal;color:var(--mark)}
+.proposal :is(button,.btn){font-size:15px;border-radius:5px;padding:10px 13px;min-height:43px}
+.draftView button{color:var(--blue);border-color:transparent;text-decoration:underline}
+.draftPrivacy,#draftInfo,#copyStatus{font-size:14px;line-height:1.45;margin:12px 0;color:var(--muted)}
+#draftInfo{color:var(--blue);font-weight:600}
+.draftActions{display:flex;gap:9px;flex-wrap:wrap}
+#openDraft{display:inline-flex;align-items:center;gap:8px}
+#openDraft svg{height:19px;width:19px;fill:currentColor}
+.proposal :is([aria-disabled=true],:disabled){opacity:.55;cursor:default}
+@media(max-width:760px){.draftLayout{display:block;margin:20px 0}.proposal{margin:20px auto 38px}.sceneOffer{font-size:14px}.draftView{padding:14px}.proposal label{margin-bottom:12px}.proposal>p{font-size:16px}}

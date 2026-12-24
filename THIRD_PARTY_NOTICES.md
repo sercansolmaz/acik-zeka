@@ -6,14 +6,14 @@ Checked on 2026-12-12. Versions are those in `web/package-lock.json` and the Pyt
 
 | Component | License | Use here |
 |---|---|---|
-| BILGEM-AI/Bilge-embedding-1B (rev. fe3d333f) | TÜBİTAK Bilge Community License 1.0 (Apache-2.0 + Additional Terms) | Downloaded by the user at run time to produce precomputed Lab results. Outputs are published with "Built with Bilge — https://bilge.gov.tr/license". |
-| dbmdz/bert-base-turkish-cased (tokenizer only) | MIT | Tokenizer Lab comparison |
-| Qwen/Qwen2.5-0.5B (tokenizer only) | Apache-2.0 | Tokenizer Lab comparison |
+| BILGEM-AI/Bilge-embedding-1B (rev. fe3d333f) | TÜBİTAK Bilge Community License 1.0 (Apache-2.0 + Additional Terms) | Optional local examples only. The public website does not load this model. [Terms for model users](https://www.bilge.gov.tr/license/). |
 
 ## Web runtime dependencies (npm)
 
 | Package | License |
 |---|---|
+| pdfjs-dist | Apache-2.0 |
+| fflate | MIT |
 | next 16.5.1, react / react-dom 19.3.1 | MIT |
 | next-themes, zod, clsx, tailwind-merge, server-only | MIT |
 | unified, remark-parse, remark-gfm, remark-rehype, rehype-slug, rehype-sanitize, rehype-stringify, gray-matter | MIT |

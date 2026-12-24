@@ -1,14 +1,12 @@
 # Açık Zekâ
 
-> Bir model yayımlandı. Şimdi sıra birlikte geliştirmekte.
+> **Açık Zekâ bağımsız bir açık kaynak projesidir. TÜBİTAK veya TÜBİTAK BİLGEM ile resmî bir bağlantısı yoktur.** Bu kurumlar projeyi hazırlamamış, onaylamamış veya desteklememiştir.
 
-TÜBİTAK BİLGEM'in Türkçe odaklı dil modeli ailesi **BİLGE** etrafında bağımsız, ücretsiz ve açık kaynak bir topluluk platformu: modellerin ne olduğunu öğren, zor Türkçe ifadelerde gerçekte nasıl davrandıklarını gör, onlarla uygulama geliştir ve katkıda bulun.
+[Siteyi aç](https://sercansolmaz.github.io/acik-zeka/) · [English README](README.md) · [Kurulum ve kapsam](docs/portable-tr.md)
 
-**[English README](README.md)**
+Tarayıcınızda Türkçe alıştırmaları yapabilir, belgelerde arama yapabilir ve metinleri karşılaştırabilirsiniz. Bu araçlar BİLGE çalıştırmaz. Sitedeki simülasyonlar eğitim amaçlıdır. Bu sürümde proje tarafından üretilmiş BİLGE test sonuçları yoktur.
 
-> **Bağımsızlık bildirimi.** Bu proje **TÜBİTAK veya TÜBİTAK BİLGEM'in resmî ürünü değildir**; onlar tarafından onaylanmamış, desteklenmemiş veya sertifikalandırılmamıştır. "Bilge" adı yalnızca modelleri tanımlamak için kullanılır. Resmî kanallar: [bilge.gov.tr](https://bilge.gov.tr), [huggingface.co/BILGEM-AI](https://huggingface.co/BILGEM-AI).
->
-> **Bilge ile geliştirilmiştir** · Built with Bilge — https://bilge.gov.tr/license
+BİLGE adı, TÜBİTAK BİLGEM’in geliştirdiği modelleri tanımlamak için kullanılır. Model dosyaları burada dağıtılmaz. [Resmî model bilgileri](https://www.bilge.gov.tr/) · [Model lisansları](https://www.bilge.gov.tr/lisans/)
 
 ## Durum: v0.1.0 ön sürüm — "BİLGE model entegrasyonu bekleniyor"
 
@@ -22,7 +20,7 @@ TÜBİTAK BİLGEM'in Türkçe odaklı dil modeli ailesi **BİLGE** etrafında ba
 | Gerçek Bilge-embedding-1B çalıştırması | ⛔ bekliyor: yetkili model erişimi gerekiyor |
 | Open Turkish Meaning Dataset | 100 kayıt, **hepsi taslak** (LLM ile hazırlandı, henüz insan incelemesinden geçmedi) |
 
-Sitede hiçbir skor elle yazılmaz. Laboratuvar sayıları ancak `scripts/generate_embeddings.py` gerçek modeli çalıştırdıktan sonra görünür ve her sonuç model revision'ı, kütüphane sürümleri, cihaz, dtype ve tarihle birlikte gelir.
+Tarayıcıdaki alıştırma puanları kullanıcı yanıtlarına dayanır. BİLGE ölçümleri için ayrıca yetkili erişim ve doğrulanmış bir model çalıştırması gerekir.
 
 ## 5 dakikada başla
 

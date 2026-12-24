@@ -5,7 +5,7 @@ This notice describes only the data processing the site **actually does**. If th
 - **No accounts.** There is no sign-up, sign-in or user profile.
 - **No analytics or tracking.** The site loads no analytics script, ads or third-party trackers.
 - **No cookies.** The site sets no cookies. Your theme choice (light / dark / system) is kept only in your browser's local storage (`localStorage`) and is never sent to the server.
-- **Lab inputs are not sent.** The Lab shows precomputed results. In "Human vs BİLGE" your answers are processed only in your browser; "Share result" only copies a link containing the question id and the option you picked.
+- **Lab inputs stay in your browser.** Exercises run locally. This release does not run BİLGE.
 - **Fonts are self-hosted.** Fonts are downloaded at build time and served from this site; no request goes to Google when you visit.
 - **Server logs.** The hosting server (web server / reverse proxy) may keep standard access logs (IP address, time, requested URL). Their retention depends on the hosting configuration managed by the maintainer.
 

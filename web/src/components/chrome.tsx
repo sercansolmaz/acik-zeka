@@ -86,7 +86,7 @@ export function SiteFooter({ locale, dict }: { locale: Locale; dict: Dictionary 
           <p className="max-w-xl text-sm leading-relaxed text-muted">{dict.footer.license}</p>
           <p className="text-sm">
             <a href={site.attribution.url} className="underline underline-offset-4 hover:text-accent" rel="noopener noreferrer" target="_blank">
-              {locale === "tr" ? `${site.attribution.tr} · ${site.attribution.en}` : site.attribution.en}
+              {locale === "tr" ? "BİLGE model lisansları" : "BİLGE model licenses"}
             </a>
           </p>
         </div>
