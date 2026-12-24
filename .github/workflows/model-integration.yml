@@ -30,7 +30,7 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python scripts/generate_embeddings.py all --device cpu --dtype float32
       - run: python scripts/validate_data.py && python scripts/run_evaluations.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: evaluations
           path: data/evaluations/
