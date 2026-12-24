@@ -1,0 +1,743 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; worker-src blob:; object-src 'none'; frame-src 'none'; img-src data: blob:; base-uri 'none'">
+<meta name="referrer"  content="no-referrer"><title>Açık Zekâ · Türkçe ve yapay zekâ için bağımsız rehber</title>
+<meta name="description" content="Açık Zekâ bağımsız bir projedir. TÜBİTAK veya TÜBİTAK BİLGEM ile resmî bağlantısı yoktur. Türkçe alıştırmalarını ve tarayıcıda çalışan metin araçlarını keşfedin.">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow-x:clip;background:#f8f7f1;color:#172721;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--a:#aa391c;--l:#cecec4;--g:#165843}main,header,footer{width:min(1160px,90%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{min-height:82px;border-bottom:1px solid;padding:14px 0}a{color:inherit;text-underline-offset:4px}nav,.actions,.chips{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{gap:26px;font-size:15px;font-weight:550}nav a,.brand,.card{text-decoration:none}nav a:hover,nav a[aria-current],a:hover{color:var(--a)}.brand{font-size:25px;letter-spacing:-1px;font-weight:720;display:flex;align-items:center;gap:9px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(41px,5.2vw,72px);line-height:1.045;letter-spacing:-.058em;font-weight:640;text-wrap:balance}h2{font-size:clamp(26px,3vw,39px);line-height:1.14;letter-spacing:-.04em}h3{font-size:22px;line-height:1.23;letter-spacing:-.025em}p{max-width:68ch;color:#46544d}small,.tag,.num{font:12px/1.5 ui-monospace,monospace;letter-spacing:.045em}.tag,.num{color:var(--a);font-weight:bold}.tag{text-transform:uppercase;letter-spacing:.13em}.hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:2%;padding:48px 0 54px}.hero p{max-width:45ch;font-size:19px}.hero em{font-family:Georgia,serif;font-weight:400;color:var(--a)}.stack{display:grid;gap:22px;min-width:0}.hero svg{display:block;width:100%}
+button,.btn,input,select{font:inherit;min-height:46px;padding:11px 17px;border:1px solid #979f96;border-radius:7px;background:transparent;color:inherit;text-decoration:none;max-width:100%}button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;font-size:16px;font-weight:560}button:hover,.btn:hover{border-color:var(--a);color:var(--a)}.primary,.primary:hover{background:var(--g);border-color:var(--g);color:white}.primary:hover{background:#103b30}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card,.panel{display:grid;align-content:start;gap:14px;min-width:0;padding:24px;background:#fffef9;border:1px solid var(--l);border-radius:12px}.card:hover{border-color:var(--g);transform:translateY(-3px)}.card{transition:transform .18s}.card p{font-size:16px}.line{border-top:1px solid;padding:24px 0}.icon{height:45px;width:45px;color:var(--g)}.narrow{max-width:830px;margin:40px auto}.intro{margin:42px 0 28px}.intro h1{font-size:clamp(36px,5vw,56px)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}.opt{justify-content:flex-start;text-align:left;padding:16px;line-height:1.35}.opt b{font-family:monospace;color:var(--a)}.ok{background:#ddf2e4;border-color:var(--g)}.miss{background:#fce3d7;border-color:var(--a)}button:disabled{cursor:default;color:inherit}.note{padding:16px;background:#ebece3;border-left:3px solid var(--g);font-size:15px}.chips button{border-radius:50px;font-size:14px;padding:8px 14px;min-height:39px}.flow{overflow-wrap:anywhere}pre{overflow:auto;padding:15px;background:#142923;color:#f8f7f1;border-radius:6px;font-size:14px}article>*{margin:18px 0}article h2{font-size:27px;margin-top:32px}article a{color:var(--a)}summary{cursor:pointer;font-weight:600}details p{margin:12px 0}footer{font-size:13px;border-top:1px solid var(--l);padding:25px 0 40px;margin-top:60px}footer p{max-width:78ch}main{min-height:64vh}main:focus{outline:0}input,select{width:100%;background:#fffef9}label{display:grid;gap:8px;font-weight:550;min-width:0}progress{width:100%;height:9px;accent-color:var(--g)}.token{padding:5px 8px;background:#d8eadd;border-radius:5px;overflow-wrap:anywhere}.token:nth-child(even){background:#f8dacb}.plot{width:100%;display:block}.plot g{cursor:pointer}.plot text{font:16px Arial;fill:#164737}.plot g:hover text{fill:var(--a)}:focus-visible{outline:3px solid #b84e20;outline-offset:4px}
+@media(max-width:800px){.hero,.pair,.grid{grid-template-columns:1fr}.hero{gap:8px;padding:32px 0}.hero svg{max-width:380px;justify-self:center}nav{gap:15px;font-size:14px}header{gap:12px}.panel,.card{padding:18px}.hero p{font-size:17px}.stack{gap:17px}h1{font-size:clamp(38px,9vw,60px)}.intro{margin-top:26px}.narrow{margin:24px auto}.actions{gap:9px}.btn,button{font-size:15px;padding:10px 13px}.plot text{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+.gh{display:inline-flex;align-items:center;gap:9px;color:white;background:#202521;padding:10px 16px;border-radius:8px;font-size:15px;font-weight:600;text-decoration:none}
+.gh:hover{background:#165843;color:white}.gh svg{width:22px;height:22px;flex:none}nav{margin-left:auto;gap:21px}header .gh{margin-left:8px}
+.communityLinks{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.communityLinks a{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--l);gap:10px;text-decoration:none;font-weight:550}
+.communityLinks a:hover{background:#f2efe6}
+.review{margin:32px 0;display:grid;grid-template-columns: .85fr 1.15fr;border:1px solid var(--l);border-radius:14px;overflow:hidden;background:#fffef9}
+.review>div{padding:clamp(18px,3vw,34px);align-content:start}.review>div:first-child{background:#e9eee5}
+.review h2{font-size:30px}.review p{font-size:16px}.matrix{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:345px}
+.matrix button{display:grid;place-items:center;border-color:transparent;border-radius:5px;font:12px ui-monospace,monospace;min-height:26px;aspect-ratio:1;padding:0;background:#d0e0d1;color:#284339}
+.matrix button:hover,.matrix button[aria-pressed=true]{color:white;background:#a13a1d}
+.matrix .checked{background:#18503f;color:#fff}.ref{color:var(--g);font-weight:550}
+.review ol{margin:0;padding-left:25px}.review li{padding:4px}.feedbacklink{font-size:15px;color:var(--g);width:fit-content}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:no-preference){
+main>.intro,.hero .stack,.collective,.review,#feedback .panel,#record,.opt,.token,.card,.plot,.chips button,.review details[open] p{animation:rise .45s cubic-bezier(.2,.7,.3,1) backwards}
+.card:nth-child(3n+2),.opt:nth-child(2){animation-delay:.065s}.card:nth-child(3n+3),.opt:nth-child(3){animation-delay:.13s}.opt:nth-child(4){animation-delay:.18s}
+.btn,.gh,.communityLinks a,.matrix button,.opt{transition:transform .2s,background-color .2s,color .2s}
+.btn:hover,.gh:hover,.opt:enabled:hover{transform:translateY(-2px)}.matrix button:hover{transform:scale(1.12)}
+}
+@media(max-width:970px){nav{order:3;width:100%;margin:0;justify-content:space-between;gap:8px}header .gh{margin:0}.communityLinks{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.review{grid-template-columns:1fr}.review .stack{gap:14px}.communityLinks{grid-template-columns:1fr}.matrix{gap:3px}.matrix button{min-height:22px}}
+body{--sky:#dcecff;--cloud:#f9fcff;--sun:#ffb337;--hill:#b4cef8;--spire:#678dce;--town:#94b6ec;--window:#d9edff;--water:#76b6fa;--glint:#b5dcff;--ground:#c9dafa;--curb:#b3c6ed;--shadow:#91a8da;--stock:#fbfaf6;--paper:white;--ink:#131b32;--muted:#455069;--blue:#214bdc;--red:#ff5830;--runner:#172fa6;--a:#b93915;--l:#cdd3da;--g:var(--blue);--soft:#eceffe;--post:#ffe4ba;--mark:#bd360b;--serif:Georgia,serif;background:var(--stock);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}
+body.night{color-scheme:dark;--sky:#111b42;--cloud:#24315a;--sun:#fff2ba;--hill:#354877;--spire:#596ca9;--town:#293766;--window:#ffdb88;--water:#284694;--glint:#4f72b8;--ground:#1e2a56;--curb:#2a3767;--shadow:#0c122f;--stock:#101529;--paper:#191f35;--ink:#faf8ef;--muted:#c1cbe3;--blue:#aebfff;--red:#ff6937;--runner:#ffe1ae;--a:#ff9c7b;--mark:#ff956c;--soft:#252c4d;--post:#45273a;--l:#394463}
+main,header,footer{width:min(1270px,91%)}p{color:var(--muted)}
+header{border-bottom:1px solid var(--l);padding:18px 0;gap:22px;min-height:80px}
+.brand{font:750 30px/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.047em;color:var(--ink);white-space:nowrap}
+.brand svg{width:41px;height:41px;color:var(--blue)}
+nav{font-size:15px;gap:clamp(15px,2vw,30px);margin:auto}nav a{font-weight:550}
+.gh,.gh:hover{border-radius:40px;color:var(--stock);background:var(--ink);margin:0;font-size:14px}.gh:hover{background:var(--blue)}
+header .gh{margin:0}.tools{display:flex;gap:12px;align-items:center}
+#sky,#menu{min-height:42px;width:42px;padding:0;border-radius:50%;border-color:var(--l)}
+#menu{display:none}.night #moon,.night .day,#sun,.shade,.stars{display:none}.night #sun,.night .shade,.night .stars{display:block}.night .sun{translate:-117px -23px}.night .sun circle:first-child{r:52px}.night .sun .shade{r:48px}
+.sentence em{color:var(--mark);position:relative;font-style:normal}
+.sentence em:after{content:"";position:absolute;left:0;right:-.05em;height:.064em;bottom:0;background:var(--red);clip-path:polygon(0 60%,98% 0,100% 70%,3% 100%)}
+.chase{display:block;width:100%;color:var(--runner)}
+.runner{transition:transform .82s cubic-bezier(.66,0,.23,1)}.cat,.reversed .dog{transform:translate(188px,30px)}.dog,.reversed .cat{transform:translate(676px,30px)}
+.caption{display:flex;background:var(--stock);padding:26px max(4.5vw,(100vw - 1270px)/2);gap:5%;align-items:center;border-bottom:1px solid var(--l);justify-content:space-between}
+.controls{display:flex;gap:12px;flex:none}.caption p{line-height:1.38;max-width:49ch}.caption strong{color:var(--ink)}.caption b{color:var(--mark)}
+button,.btn{border-radius:40px;border-color:var(--l);font-weight:600;letter-spacing:-.025em}
+.controls button{padding:14px 22px;font-size:17px;min-height:56px}
+#swap{background:#ff6239;border:1px solid transparent;color:#141424}#swap:hover{background:#ff784c}#order{border-color:var(--ink)}#order:hover{color:var(--stock);background:var(--ink)}
+.columns{display:grid;grid-template-columns:1.45fr 1fr;gap:7%;margin:58px 0 0}
+h1,h2,h3{letter-spacing:-.042em}h1{font-size:clamp(42px,6vw,87px)}h2{font-size:clamp(29px,3.6vw,55px)}h3{font-size:25px}
+.columns h2{margin-bottom:23px}.columns h2 span{color:var(--blue)}
+.index a{display:grid;grid-template-columns:2em 1fr auto;align-items:baseline;border-top:1px solid var(--l);padding:20px 0;gap:4px 10px;text-decoration:none;color:var(--ink)}
+.index a span{font:italic 21px var(--serif);color:var(--blue)}.index a strong{font-size:clamp(23px,2.15vw,35px);letter-spacing:-.045em}.index a p{grid-column:2;font-size:16px;line-height:1.4}.index a b{font-size:24px;color:var(--blue)}
+.index a:hover strong,.index a:hover b{color:var(--a)}
+.post{background:var(--post);padding:clamp(22px,2.6vw,44px);display:block;position:relative;text-decoration:none;border-radius:4px 38px 4px 4px;color:var(--ink);overflow:hidden}
+.post .row,.tag,.num,.post .tag{color:var(--blue);font:600 12px/1.35 "Courier New",monospace;letter-spacing:.06em}.post .tag,.post .row{color:var(--ink)}
+.post blockquote{font:normal clamp(37px,4.2vw,62px)/.99 var(--serif);letter-spacing:-.055em;margin:36px 0 18px;max-width:9ch}
+.post svg{position:absolute;right:5%;top:21%;width:26%;transform:rotate(11deg)}.post strong{display:block;margin-top:26px;text-decoration:underline;text-underline-offset:5px}
+.learnMore{margin:32px 0}.learnMore p{margin:12px 0}.learnMore a{color:var(--blue)}
+.intro{margin:60px 0 34px}.intro h1{font-size:clamp(42px,5vw,78px)}.intro p{font-size:19px;max-width:65ch}
+.panel,.card,.review,input,select{background:var(--paper);border-color:var(--l)}.card{border-top:3px solid var(--blue);border-radius:0 0 12px 12px}
+.review{border:0;border-radius:20px}.review>div:first-child,.note{background:var(--soft)}.review h2{font-size:36px}.review ol{line-height:1.4}
+.matrix button{background:var(--paper);color:var(--ink);border-radius:50%}.matrix button:hover,.matrix button[aria-pressed=true]{background:var(--red);color:#151421}.matrix .checked{background:var(--blue);color:var(--stock)}
+.primary,.primary:hover,.btn.primary:hover{color:var(--stock);background:var(--blue);border-color:var(--blue)}
+.opt{background:var(--paper);border-radius:14px;font-weight:500;font-size:18px}.opt b{background:var(--soft);color:var(--blue);padding:6px 11px;border-radius:50%}.opt.ok,.opt.ok:disabled{background:#cdf7cf;border-color:#177451;color:#112915}.opt.miss,.opt.miss:disabled{background:#ffded3;color:#351813}
+.token{color:#142734}.plot{background:#f9fbfa;border-radius:10px}
+.narrow{margin:60px auto;max-width:880px}.narrow>h2{font-size:clamp(35px,4vw,58px);margin-top:24px}.narrow .panel{padding:28px}.narrow .pair{gap:12px}#feedback .panel{background:var(--soft);border:0}
+input,select{color:var(--ink)}.communityLinks a:hover{background:var(--soft)}
+footer{padding-bottom:32px}footer p{font-size:14px}
+@keyframes vault{0%,100%{transform:translateY(0)}45%{transform:translateY(-82px) rotate(-6deg)}}
+@keyframes dart{0%,100%{transform:translateY(0)}50%{transform:translateY(44px) rotate(4deg)}}
+@keyframes mark{from{opacity:0;transform:scaleX(.1)}to{opacity:1;transform:scaleX(1)}}
+@keyframes drift{from{transform:translate(565px,184px)}to{transform:translate(590px,181px)}}
+@media(prefers-reduced-motion:no-preference){
+.sentence em:after{animation:mark .42s ease both;transform-origin:left center}
+.proof.changed.reversed .cat>g,.proof.changed:not(.reversed) .dog>g{animation:vault .84s ease-in-out}
+.proof.changed.reversed .dog>g,.proof.changed:not(.reversed) .cat>g{animation:dart .8s ease-in-out}
+.runner>g{transform-box:fill-box;transform-origin:center}
+.index a b,.post svg,.brand svg,#swap svg{transition:transform .3s}.index a:hover b{transform:translate(4px,-4px)}.post:hover svg{transform:rotate(-8deg) scale(1.07)}.brand:hover svg{transform:rotate(-24deg)}#swap:hover svg{transform:rotate(180deg)}
+.ferry{animation:drift 4.8s ease-out}.proof,.caption,body{transition:background-color .35s}.sun{animation:rise .75s ease}
+}
+@media(prefers-reduced-motion:reduce){.runner{transition:none}}
+@media(min-width:1580px){.chase{max-width:1580px;margin:auto}.proof{position:relative;isolation:isolate}.proof:before{content:"";position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--sky);z-index:-1}}
+@media(max-width:1020px){.caption{gap:20px}.caption p{font-size:16px}.controls button{font-size:15px;padding:11px 16px;min-height:48px}.columns{gap:4%}.brand{font-size:26px}header{gap:12px}}
+@media(max-width:970px){header{flex-wrap:wrap;min-height:70px;padding:14px 0}#menu{display:inline-flex}header nav{display:none}header.open nav{display:flex;order:3;flex-basis:100%;margin:0;flex-wrap:wrap;padding:14px 0;gap:20px}header.open nav a{width:calc(33% - 14px)}.tools{gap:7px}.caption{flex-wrap:wrap;justify-content:center}.caption p{text-align:center;max-width:66ch}.post svg{width:22%}}
+@media(max-width:800px){.columns{grid-template-columns:1fr;gap:30px;margin:35px 0}.columns h2{margin-bottom:12px}.post svg{width:100px;right:9%}.post blockquote{font-size:46px}.intro,.narrow{margin-top:30px}.intro p{font-size:17px}.brand{gap:6px}.folio{font-size:11px;letter-spacing:0}.review h2{font-size:30px}.caption{gap:16px}.tools .gh{font-size:14px}}
+@media(max-width:610px){
+header{gap:8px}.brand{font-size:24px}.brand svg{width:32px;height:32px}.tools .gh{font-size:0;gap:0;padding:0;background:var(--ink);height:39px;width:39px;justify-content:center}#menu,#sky{min-height:39px;height:39px;width:39px}
+.proof{padding-top:17px}.folio{font-size:clamp(9px,2.65vw,13px);gap:9px;text-transform:none}.folio span+span{padding-left:9px}
+.sentence{font-size:14.7vw;white-space:normal;text-wrap:balance;line-height:.99;letter-spacing:-.046em;margin:24px 0 4px}
+.chase{width:132%;margin:10px -16% 0}
+.controls{width:100%;justify-content:center;gap:7px}.controls button{font-size:clamp(12px,3.6vw,17px);gap:6px;padding:10px 12px;min-height:45px}#swap svg{width:17px}.caption{padding:18px 4% 20px;gap:14px}.caption p{font-size:15px;max-width:38ch}
+.columns{margin-top:26px}.index a{grid-template-columns:1.3em 1fr auto;gap:5px 8px;padding:14px 0}.index a p{font-size:15px}.post svg{width:24%;right:4%}.post blockquote{font-size:clamp(34px,10vw,52px)}.opt{font-size:16px;padding:12px}.narrow>h2{margin-top:5px}.intro h1{font-size:38px}.narrow .panel{padding:20px}
+}
+body{--stock:#fbfaf7;--ink:#101e32;--muted:#3f5062;--blue:#124695;--l:#c9d0d4;--sky:#e0effd;--soft:#edf3f8;--runner:#163b88;letter-spacing:-.012em}
+body.night{--soft:#1c2b47}
+main,header,footer{width:min(1280px,90%)}header{min-height:84px;padding:16px 0}
+.brand{letter-spacing:-.055em;font-size:29px;font-weight:720}.brand svg{width:40px;height:40px}
+header .gh,.gh{border-radius:5px;padding:10px 15px}.gh svg{width:20px}
+nav{gap:clamp(16px,2.1vw,32px)}nav a{font-weight:510}
+#sky,#menu{border:none}#sky:hover,#menu:hover{background:var(--soft)}
+a:hover,nav a:hover,nav a[aria-current]{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mark);outline-offset:4px}
+.skip{position:fixed;top:-90px;left:1rem;z-index:10;background:var(--paper);padding:12px}.skip:focus{top:10px}
+.opening{display:grid;grid-template-columns: .94fr 1.12fr;gap:6%;align-items:center;margin:clamp(42px,4.6vw,70px) 0 clamp(48px,5vw,78px)}
+.opening>*{min-width:0}
+.kicker,.folio,.tag{font:600 13px/1.4 "Helvetica Neue",Arial,sans-serif;color:var(--blue);letter-spacing:.015em;text-transform:none}
+.kicker{display:flex;align-items:center;gap:12px;font-size:15px}.kicker:before{content:"";display:inline-block;width:33px;height:2px;background:currentColor}
+.lead h1{font:400 clamp(46px,5.55vw,81px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.043em;margin:21px 0 24px;text-wrap:initial}
+.lead h1 i{color:var(--blue);font-weight:400}
+.lead p{font-size:clamp(17px,1.4vw,20px);line-height:1.55;max-width:46ch;text-wrap:pretty}
+.lead .actions{gap:14px 24px;font-size:16px;font-weight:550;margin:26px 0 24px}
+.mainLink{display:inline-flex;align-items:center;gap:18px;padding:12px 19px;color:var(--stock);background:var(--blue);text-decoration:none;border-radius:5px}
+.mainLink:hover{color:var(--stock);background:var(--ink);text-decoration:none}.mainLink span{font-size:22px;line-height:1}
+.lead .identity,.disclosure{font-size:14px;color:var(--muted);line-height:1.45;max-width:none}.identity a{font-weight:600}
+.proof{margin:0;overflow:hidden;border-radius:6px;background:var(--sky);padding:0;position:relative}
+.folio{display:flex;align-items:center;padding:23px 28px 0;justify-content:space-between;gap:8px}
+.folio span+span{border:0;padding:0;letter-spacing:.02em;font:13px ui-monospace,monospace}
+.sentence{font:620 clamp(27px,3.38vw,48px)/1.16 "Helvetica Neue",Arial,sans-serif;text-align:center;letter-spacing:-.045em;white-space:nowrap;color:var(--ink);margin:30px 0 12px}
+.chase{width:100%;display:block;margin:0}
+.caption{padding:21px 28px 12px;display:flex;flex-direction:column;gap:14px;align-items:stretch;background:var(--soft);border:none}
+.controls{display:flex;gap:10px;justify-content:flex-start;width:auto}
+.controls button{padding:10px 15px;font-size:15px;min-height:44px;border-radius:5px;font-weight:550;letter-spacing:-.015em}
+#swap{background:var(--ink);color:var(--stock)}#swap:hover{background:var(--blue)}
+#order{border-color:var(--muted)}
+.caption p{font-size:16px;text-align:left;max-width:none;line-height:1.45;min-height:2.9em}
+.disclosure{padding:0 28px 21px;background:var(--soft);font-size:13px}.disclosure a{white-space:normal}
+h2,.review h2{font-size:clamp(27px,2.55vw,37px);font-weight:610;letter-spacing:-.038em}
+.sectionHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:21px}
+.sectionHead a,.margin a,.expanded a{color:var(--blue);font-weight:550;font-size:15px}
+.modelIndex{border-top:2px solid var(--ink)}.modelIndex details{border-bottom:1px solid var(--l)}
+.modelIndex summary{list-style:none;display:grid;grid-template-columns:1fr 1.72fr 1.06fr 23px;align-items:center;gap:3%;padding:22px 4px;line-height:1.4}
+.modelIndex summary::-webkit-details-marker{display:none}
+.modelIndex summary:hover,.modelIndex details[open] summary{color:var(--blue)}
+.modelIndex summary span:first-child{font-size:20px;letter-spacing:-.03em;font-weight:620}
+.modelIndex summary span+span{font-size:16px;color:var(--muted);font-weight:400}
+.modelIndex code{font:14px/1.45 ui-monospace,monospace;color:var(--blue);overflow-wrap:anywhere}
+.modelIndex b:after{content:'+';font:26px/1 Arial}.modelIndex details[open] b:after{content:'−'}
+.expanded{background:var(--soft);padding:23px 28px;margin-bottom:16px}.expanded p{margin:0 0 15px;max-width:78ch}.expanded .actions{gap:16px 28px}
+.columns{grid-template-columns:1.2fr 1fr;gap:8%;margin-top:65px}
+.margin{border-left:1px solid var(--l);padding-left:10%}.margin blockquote{font:italic clamp(28px,3vw,43px)/1.2 Georgia,serif;letter-spacing:-.04em;margin:22px 0 12px}.margin p{margin:0 0 16px}
+.learnMore{border-top:1px solid var(--l);padding-top:28px}.learnMore p{margin-top:14px}
+.index a strong{font-size:22px}.index a p{font-size:16px}.index a:hover{text-decoration:none}.index a:hover strong{color:var(--blue)}
+.intro h1,.narrow h1{font:500 clamp(39px,4.7vw,68px)/1.09 Georgia,serif;letter-spacing:-.045em}.intro h1::first-letter{color:inherit}
+.intro p{max-width:61ch}.intro{margin-top:49px}
+article p{max-width:75ch}.card,.review,.panel,button,.btn,input,select,.opt{border-radius:5px}.card{border:1px solid var(--l);background:var(--paper)}
+footer{gap:20px}footer p{font-size:14px}.gh:hover{color:var(--stock);text-decoration:none}
+@media(min-width:971px) and (max-width:1150px){nav{gap:15px;font-size:14px}header{gap:10px}.tools{gap:5px}.brand{font-size:26px}.brand svg{width:33px}.lead .actions{font-size:15px;gap:14px}.mainLink{padding:12px;gap:9px}}
+@media(max-width:970px){
+.opening{grid-template-columns:1fr;gap:32px;margin:35px auto 44px}.lead h1 br{display:none}.lead h1{font-size:clamp(48px,7vw,68px);margin:16px 0}.lead p{max-width:66ch}.lead .actions{margin:20px 0}.lead .identity br{display:none}
+.sentence{font-size:6vw}.proof .chase{margin:0;width:100%}.caption p{min-height:0}.folio{font-size:14px}.modelIndex summary{grid-template-columns:1fr 1.6fr 20px;gap:6px 16px}.modelIndex summary span:first-child{font-size:18px}.modelIndex summary span+span{grid-row:1/3;grid-column:2}.modelIndex summary b{grid-area:1/3/3/4}.modelIndex code{font-size:12px}.expanded{padding:20px}
+}
+@media(max-width:800px){.columns{grid-template-columns:1fr;gap:36px;margin-top:42px}.margin{border:0;padding:0}.lead .identity br{display:initial}.brand{font-size:25px}.brand svg{width:34px}header{min-height:70px;padding:12px 0}header.open nav{gap:12px}header.open nav a{width:calc(50% - 8px);font-size:16px;text-align:left;padding:7px 0}}
+@media(max-width:610px){
+.tools .gh{border-radius:50%;padding:0}.tools{gap:4px}header{gap:4px}.brand{font-size:23px}
+.lead h1 br{display:initial}.lead h1{font-size:clamp(40px,11.5vw,60px);line-height:1.02;margin:14px 0 17px}
+.lead p{font-size:16px;line-height:1.5}.lead .identity{font-size:13px}.lead .actions{font-size:14px;gap:14px 16px}.mainLink{padding:12px;gap:8px}.mainLink span{font-size:17px}
+.opening{gap:24px;margin:28px 0 36px}.kicker{font-size:14px}
+.folio{font-size:12px;padding:16px 14px 0}.folio span+span{font-size:11px}.sentence{font-size:7.2vw;line-height:1.2;margin:19px 0 9px}
+.caption{padding:14px 14px 9px;gap:12px}.controls{gap:7px}.controls button{font-size:clamp(12px,3.6vw,16px);padding:9px 10px;min-height:43px;gap:6px}#swap svg{width:14px}
+.caption p{font-size:15px;min-height:2.9em}.disclosure{padding:0 14px 14px;font-size:12px}
+.modelIndex summary{grid-template-columns:1fr 22px;padding:18px 0}.modelIndex summary span+span{grid-area:2/1/3/2;font-size:15px}.modelIndex summary b{grid-area:1/2/2/3}.modelIndex code{grid-column:1}.expanded{padding:16px;font-size:16px}.intro{margin-top:30px}.intro p{font-size:17px}.sectionHead{margin-bottom:15px}
+}
+@media(max-width:364px){.controls button{padding:9px 8px}#swap svg{display:none}.lead .actions{gap:10px 16px}.folio span+span{display:none}.brand svg{width:28px}.tools{gap:0}.lead .identity br{display:none}}
+body{--black:#191914;--sheet:#f7f4ea;--verm:#ec4625;--gold:#ffc431;--sea:#144db3;--stock:var(--sheet);--ink:var(--black);--muted:#404038;--blue:#143c94;--a:#af3116;--l:#bdbbaf;--soft:#ece9dd;--paper:#fcfaf2;--serif:Georgia,"Times New Roman",serif}
+body.night{--black:#fff5df;--sheet:#191e24;--stock:var(--sheet);--ink:var(--black);--muted:#e6e1d7;--blue:#a7c8ff;--sea:#6ea8ff;--a:#ff977c;--l:#686963;--soft:#282e36;--paper:#20272c}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dateline,.legend,.reading{border-top:1px solid var(--ink)}
+.dateline{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:15px 0 0}
+.dateline h1,.dateline span{font:600 13px/1.2 "Courier New",monospace;letter-spacing:.06em;text-transform:uppercase}
+.dateline span{font-weight:400;letter-spacing:.03em}
+.folioArt{padding:1.3% 0 1.6%;overflow:visible}
+.plate{width:100%;display:block;overflow:visible}
+.plate [data-sense]{cursor:pointer}
+.plate [data-sense="0"],.plate [data-sense="2"],.stamp{transform-box:fill-box;transform-origin:center}
+.legend{display:grid;grid-template-columns:auto 1fr auto;gap:4%;align-items:center;padding:22px 0}
+.switcher{display:flex;gap:clamp(12px,2vw,32px)}
+.switcher button,#cycle{font-weight:600;background:none;color:var(--ink);border:none;border-radius:0;gap:6px;line-height:1.2;padding:0;min-height:44px;font-size:17px;position:relative}
+.switcher button span{font:400 12px monospace;align-self:flex-start;margin-top:7px}
+.switcher button[aria-pressed=true]:after{content:"";height:3px;position:absolute;background:var(--verm);bottom:2px;left:0;right:0;transform:rotate(-2deg)}
+.switcher button:hover,#cycle:hover{color:var(--a)}
+#cycle{font-size:38px;font-weight:400;padding:0 10px}
+#context{border-left:1px solid var(--l);padding-left:6%}
+#context p:first-child{font:italic clamp(23px,2.2vw,34px)/1.2 var(--serif);color:var(--ink);letter-spacing:-.032em}
+#context em{color:var(--a);font-weight:600}
+#context p+p{margin-top:5px;font-size:15px}
+.reading{display:grid;grid-template-columns:1fr .87fr;gap:7%;padding:38px 0 46px;border-top-width:3px}
+.reading h2,.modelSection h2,.columns h2,.intro h1{font:500 clamp(30px,3.1vw,48px)/1.12 var(--serif);letter-spacing:-.042em}
+.reading p{margin:14px 0;font-size:18px;max-width:59ch;line-height:1.48}
+.reading a,.modelSection a,.margin a{color:var(--ink);font-weight:550;text-decoration-thickness:1px}
+.subject{padding-left:9%;border-left:1px solid var(--l)}
+.subject a{display:block;text-decoration:none}.subject a:hover span{color:var(--a)}
+.subject h2 span{float:right;font-size:.8em}.subject p{font-weight:400}
+.subject svg{background:var(--sky);width:100%;margin:20px 0 0}
+.subject .cat{transform:translate(188px,30px)}.subject .dog{transform:translate(676px,30px)}
+.modelSection{padding-top:30px;border-top:1px solid}.modelIndex{border-top-width:1px}
+.challenge{max-width:930px;margin:auto}.challenge .intro{margin:36px 0 25px}.challenge .proof{margin:0;border-radius:0}.challenge .sentence{font-size:clamp(30px,6vw,66px)}.challenge .chase{margin:0}.challenge .readingLinks{margin-top:22px}
+@media(prefers-reduced-motion:no-preference){
+.plate [data-sense],.plate .stamp,.plate .pupil,.plate .waterline{transition:transform .32s ease}
+.plate [data-sense="0"]:hover .pupil{transform:translate(5px,-3px)}
+.plate [data-sense="1"]:hover .stamp{transform:rotate(9deg)}
+.plate [data-sense="2"]:hover .waterline{transform:translate(-8px,6px)}
+.picked .stamp{animation:stamped .38s ease-out}.picked .waterline{animation:stroke .75s ease}.picked .pupil{animation:look .8s ease}
+#context p{animation:rise .24s ease both}
+@keyframes look{40%{transform:translate(-14px,1px)}}
+@keyframes stamped{from{transform:scale(1.25)}to{transform:scale(1)}}
+@keyframes stroke{40%{transform:translate(-12px,7px)}}
+}
+@media(max-width:1100px){nav{font-size:14px;gap:15px}.brand{font-size:42px}.tools{gap:8px}.legend{gap:3%}.switcher button{font-size:15px}}
+@media(max-width:970px){header{padding:14px 0}.brand{font-size:46px}.standfirst{gap:4%}.standfirst p{font-size:17px}.standfirst>a{font-size:15px}.legend{grid-template-columns:1fr auto;gap:12px}.switcher{grid-column:1;gap:28px}#cycle{grid-area:1/2}#context{grid-column:1/-1;padding:0;border:none}.reading{gap:4%}.reading p{font-size:16px}.subject{padding-left:6%}}
+@media(max-width:700px){.brand{font-size:clamp(30px,9.5vw,51px)}.standfirst{display:block;padding:16px 0 19px}.standfirst p{font-size:17px;line-height:1.36;margin-bottom:9px}.standfirst>a{font-size:15px}.dateline span{font:12px Arial,sans-serif;text-transform:none;letter-spacing:0}.dateline h1{font-size:11px}.folioArt{padding:6% 0}.legend{padding:7px 0 22px;gap:11px}.switcher{gap:17px}.switcher button{font-size:15px;gap:3px}.switcher button span{font-size:10px}#cycle{font-size:29px;padding:0 3px;min-width:34px}.reading{display:block;padding:22px 0}.subject{padding:22px 0 0;margin-top:28px;border:none;border-top:1px solid}.challenge .sentence{font-size:7vw}.tools .gh{color:var(--ink);background:none;width:32px;height:38px}.tools{gap:1px}header{gap:4px}#context p:first-child{font-size:25px}.plate{width:104%;margin-left:-2%}.reading h2{font-size:32px}}
+@media(max-width:365px){.dateline span{max-width:11ch;text-align:right}.switcher{gap:14px}.switcher button{font-size:14px}.switcher button span{display:none}.brand{font-size:30px}}
+body{--ink:#0a2135;--stock:#fff;--paper:#fff;--muted:#415567;--blue:#005c70;--a:#006879;--l:#d4dee5;--soft:#f1f6f8;--sea:#125097;--black:#151a20;--sheet:#fff;--navy:#081c32;--mint:#62eedc;letter-spacing:-.012em}
+body.night{--ink:#eff7ff;--stock:#081525;--paper:#102238;--muted:#b7c8d8;--blue:#6de7d8;--a:#9af8eb;--l:#2a4257;--soft:#12293c;--black:#f8f7e9;--sheet:#081525;--sea:#83adff}
+header,main,footer{width:min(1260px,89%)}header{min-height:76px;padding:16px 0;gap:20px;border-bottom:1px solid var(--l)}
+.brand{font-size:27px;letter-spacing:-.045em;font-weight:720;gap:10px}
+.brand svg{width:36px;height:36px;color:var(--blue)}.brand:hover svg{transform:none}
+nav{margin:auto;gap:clamp(16px,2vw,32px);font-size:15px}nav a{font-weight:500;letter-spacing:-.016em}
+.tools{gap:14px}.gh,header .gh{border-radius:4px;padding:9px 14px;font-size:14px}.gh:hover{color:var(--stock);background:var(--blue)}
+body:has(.coast) header{width:100%;padding-inline:max(5.5%,calc((100% - 1260px)/2));background:var(--navy);color:#f7fcff;border-color:#294159}
+body:has(.coast) header .brand{color:white}body:has(.coast) .brand svg{color:var(--mint)}
+body:has(.coast) header .tools .gh{background:#f4f9ff;color:var(--navy);border:1px solid transparent;display:inline-flex}
+body:has(.coast) header .tools .gh:hover{background:var(--mint);color:var(--navy)}
+body:has(.coast) header :is(button,a):hover{color:var(--mint);background:none}
+body:has(.coast) header :focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+@media(max-width:610px){body:has(.coast) header{padding-inline:5%}header .tools .gh{gap:0}}
+.coast{margin:0 calc(50% - 50vw);background:var(--navy);color:white;overflow:hidden}
+.coastInside{position:relative;width:min(1260px,89%);margin:auto;display:flex;align-items:center;padding:clamp(42px,4.3vw,75px) 0}
+.definition{width:48%;position:relative;z-index:1}
+.definition h1{font-size:clamp(50px,5vw,78px);letter-spacing:-.038em;line-height:1.06;font-weight:570;text-wrap:nowrap}
+.definition p{font-size:clamp(18px,1.43vw,22px);color:#d4e2ee;max-width:47ch;margin:19px 0 28px;line-height:1.55;letter-spacing:-.01em;text-wrap:pretty}
+.definition strong{font-weight:500;color:#fff}.paths{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.paths a{font-size:16px;letter-spacing:-.01em;font-weight:520;text-underline-offset:5px;text-decoration-color:#90aaba}
+.paths a:first-child{background:var(--mint);color:#031f2f;padding:12px 18px;text-decoration:none;border-radius:4px;font-weight:610;display:flex;gap:22px;align-items:center;line-height:1.2}
+.paths a:first-child span{font-size:21px;line-height:1}.paths a:first-child:hover{background:#b1fff4}.paths a+a:hover{color:var(--mint)}
+.strait{position:absolute;width:61%;right:-7%;bottom:0;display:block;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.crossing{animation:traffic 4s linear both}@keyframes traffic{from{stroke-dashoffset:25}to{stroke-dashoffset:-865}}}
+.byline{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;line-height:1.45;color:var(--muted);font-size:14px;border-bottom:1px solid var(--l)}
+.byline a,.tasks a,.nextSteps a{color:var(--blue);font-weight:550;text-decoration:none}.byline a:hover,.tasks a:hover,.nextSteps a:hover{text-decoration:underline}
+.tasks{margin:36px 0 60px}.tasks .sectionHead{margin-bottom:22px}.tasks h2,.nextSteps h2{font-size:clamp(27px,2.25vw,37px);letter-spacing:-.042em;font-weight:580}
+.usecase{border-bottom:1px solid var(--l)}.usecase:first-of-type{border-top:1px solid var(--ink)}
+.usecase summary{list-style:none;display:grid;grid-template-columns:1.22fr 1.65fr .97fr 22px;align-items:center;gap:3%;padding:19px 0;letter-spacing:-.012em}
+.usecase summary::-webkit-details-marker{display:none}
+.caseName{display:flex;align-items:center;gap:18px;font-size:clamp(18px,1.52vw,23px);font-weight:580;letter-spacing:-.034em;line-height:1.25}
+.caseName svg{color:var(--blue);flex:none;width:29px}
+.usecase summary span+span{font-size:16px;color:var(--muted);line-height:1.45;font-weight:400}
+.usecase summary code{font:13px/1.4 ui-monospace,monospace;color:var(--blue);overflow-wrap:anywhere}
+.usecase summary b:after{content:'+';font:26px/1 Arial;color:var(--blue)}
+.usecase[open] summary b:after{content:'−'}.usecase summary:hover .caseName,.usecase[open] .caseName{color:var(--blue)}
+.usecase .expanded{padding:24px 30px;margin:0 0 20px}.usecase .expanded p{margin:0 0 17px;max-width:82ch}
+.nextSteps{display:grid;grid-template-columns:1.1fr 1fr;gap:7%;margin-bottom:48px}.nextSteps section+section{border-left:1px solid var(--l);padding-left:12%}.nextSteps p{margin:16px 0 23px}
+.nextSteps section>a{display:block;margin-top:15px}.labLine{display:flex;gap:20px;margin:22px 0}.labLine a{flex:1;border-left:2px solid var(--blue);padding-left:14px;font-size:15px}.labLine span{display:block;font:bold 30px Georgia,serif;color:var(--ink);margin-bottom:6px}
+.intro h1,.narrow h1,.modelSection h2,.columns h2{font:580 clamp(34px,4.2vw,61px)/1.12 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.045em}.intro .tag,.kicker{color:var(--blue)}.intro{margin-top:46px}
+.modelIndex summary{padding:20px 0}.modelIndex code{font-size:13px}
+.edition{padding-top:32px}.dateline h1{font:600 clamp(24px,2vw,33px)/1.1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;text-transform:none}.dateline{border:0;padding:8px 0 16px}.legend{border-bottom:1px solid var(--l)}.reading{border:0}.reading h2{font:590 28px/1.25 "Helvetica Neue",Arial,sans-serif}
+@media(min-width:1436px){.strait{right:calc(50% - 50vw);width:calc(50vw + 48px);max-width:1050px}.coastInside{min-height:min(27vw,490px)}}@media(min-width:2000px){.strait{right:-380px;mask-image:linear-gradient(to right,black 80%,transparent)}}
+@media(max-width:1100px){nav{font-size:14px;gap:16px}.brand{font-size:24px}header{gap:10px}.tools{gap:4px}.paths{gap:18px}.paths a{font-size:15px}.strait{width:60%}.usecase summary{grid-template-columns:1.2fr 1.35fr .8fr 20px;gap:2%}.caseName{gap:11px}}
+@media(max-width:970px){header{padding:14px 0;min-height:68px}.tools{gap:10px}header.open nav{margin:0;order:3;width:100%}.definition{width:55%}.strait{width:54%}.paths a:first-child{padding:12px;gap:10px}.byline{align-items:flex-start}.byline a{flex:none}.caseName{font-size:17px}.usecase summary span+span{font-size:15px}.intro{margin-top:30px}}
+@media(max-width:800px){.coastInside{padding:32px 0 0;display:block}.definition{width:auto}.definition p{max-width:58ch;font-size:17px;line-height:1.5;margin:16px 0 21px}.definition h1{font-size:46px}.strait{position:relative;width:min(100%,490px);margin:-8px 0 0 auto;right:-7%}.nextSteps{grid-template-columns:1fr;gap:28px}.nextSteps section+section{padding:26px 0 0;border-top:1px solid var(--l);border-left:0}
+.usecase summary{grid-template-columns:1fr 23px;gap:7px 10px;padding:17px 0}.caseName{font-size:19px}.caseName svg{width:24px;height:26px}
+.usecase summary span+span,.usecase code{grid-column:1;margin-left:35px}.usecase summary b{grid-area:1/2}.tasks{margin:28px 0 40px}.usecase .expanded{padding:16px}.byline{display:block;padding:14px 0}.byline a{display:block;width:fit-content;margin-top:6px}}
+@media(max-width:610px){header,main,footer,.coastInside{width:90%}.brand{font-size:23px;gap:7px}.brand svg{width:31px;height:31px}.tools{gap:4px}header .tools .gh{font-size:0;padding:0;color:var(--stock);width:36px;height:36px;border-radius:4px}.tools .gh svg{width:20px}#sky,#menu{width:36px;min-height:36px}
+.coastInside{padding-top:28px}.definition h1{font-size:clamp(38px,10.5vw,52px)}.definition p{font-size:16px;margin:14px 0 20px}.paths{gap:15px}.paths a{font-size:14px}.paths a:first-child{padding:12px 13px;gap:8px}.strait{width:108%;margin:0 0 0 auto;right:0}.byline{font-size:13px}.tasks .sectionHead{gap:8px;margin-bottom:14px}.usecase summary code{font-size:12px}.labLine{gap:8px}.labLine a{font-size:14px}.intro h1{font-size:36px}.dateline{align-items:flex-start;flex-direction:column}.dateline span{max-width:none}}
+@media(max-width:365px){.paths{gap:13px}.paths a{font-size:12px;min-height:44px;display:flex;align-items:center}.paths a:first-child{padding:11px 9px;gap:6px}.paths a:first-child span{font-size:15px}.brand{font-size:21px}.tools{gap:2px}.caseName{font-size:18px}}
+@media(max-width:970px){
+ header .tools :is(#sky,#menu){width:44px;height:44px;min-height:44px}
+ header .tools .gh{min-height:44px}
+}
+@media(max-width:610px){
+ header .tools .gh{background:var(--ink);color:var(--stock);width:44px;height:44px;justify-content:center}
+ header .tools{gap:2px}
+}
+@media(max-width:365px){header .brand{font-size:20px;gap:5px}}
+/*EXAMPLE_STYLES*/
+</style>
+<a href="#icerik" class="skip" id="skip">İçeriğe geç</a>
+<header><a class="brand" href="#basla" aria-label="Açık Zekâ ana sayfa"><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M1 34 16 5h8L9 34Zm12 0 13-25 4 8-9 17Zm11 0 7-14 8 14Z"/></svg>Açık Zekâ</a><nav id="mainNav" aria-label="Ana menü"><a href="#modeller">Modeller</a><a href="#ogren">Rehberler</a><a href="#dene">Laboratuvar</a><a href="#fikir">Proje fikirleri</a><a href="#topluluk">Topluluk</a><a href="#hakkinda">Hakkında</a></nav><div class="tools"><button id="sky" title="Geceye geç" aria-label="Geceye geç"><svg viewBox="0 0 24 24" height="21" width="21" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><path id="moon" d="M21 14A9 9 0 0 1 10 3a8 8 0 0 0 11 11Z"/><g id="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg></button><a class="gh" href="https://github.com/sercansolmaz/acik-zeka" target="_blank" rel="noopener noreferrer" aria-label="GitHub’da Açık Zekâ deposunu aç"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub ↗</a><button id="menu" aria-expanded="false" aria-controls="mainNav" aria-label="Menü"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 8H20M2 14H20" stroke="currentColor" stroke-width="2"/></svg></button></div></header>
+<main id="icerik" tabindex="-1"></main>
+<footer><p>Açık Zekâ bağımsız bir açık kaynak projesidir. TÜBİTAK veya TÜBİTAK BİLGEM ile resmî bir bağlantısı yoktur.<br>Test yanıtlarınız tarayıcıda kalır. <a href="#hakkinda">Yöntem ve kaynaklar</a> · <a href="https://www.bilge.gov.tr/license">BİLGE lisansı</a> · <a href="https://creativecommons.org/licenses/by/4.0/">Açık Zekâ içerik ve verileri · CC BY 4.0</a></p><a class="gh" href="https://github.com/sercansolmaz/acik-zeka" target="_blank" rel="noopener noreferrer" aria-label="GitHub’da Açık Zekâ deposunu aç"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub ↗</a></footer>
+<template id="readerLicenses"><!--READER_LICENSES--></template>
+<script>
+"use strict";
+// Remove only the obsolete model cache from earlier releases on this origin.
+try{window.indexedDB?.deleteDatabase('acik-zeka-model')}catch{ /* Storage unavailable. */ }
+const db=/*DATA*/;
+const main=document.querySelector('main'), $=id=>document.getElementById(id);
+const e=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const words=s=>s.toLocaleLowerCase('tr').match(/\p{L}+/gu)||[];
+const link=(url,t,cls='')=>`<a class="btn ${cls}" href="#${url}">${t}</a>`;
+const intro=(title,txt,tag='Türkçe Anlam Laboratuvarı')=>`<div class="intro stack"><div class="tag">${tag}</div><h1>${title}</h1><p>${txt}</p></div>`;
+const options=arr=>arr.map((v,i)=>`<option value="${i}">${e(v)}</option>`).join('');
+const labs=[['yuz','Bir sözcük, üç anlam','“Yüz” sözcüğünün anlamının bağlama göre nasıl değiştiğini keşfedin.'],['galeri',`${(db.scenes.length+1).toLocaleString('tr-TR')} hareketli cümle`,'Konu seçin, sözcük arayın ve eklerin anlamı nasıl değiştirdiğini görün.'],['test','Türkçe anlam testi','Deyimler, ekler ve sözcük sırası üzerine 10 soruyu yanıtlayın.'],['ag','Kelime ağı','Aynı metinde geçen sözcükler arasındaki bağlantıları inceleyin.'],['ara','Arama deneyi','40 belgede arama yapın ve sözcük seçiminin sonuçlara etkisini görün.'],['parca','Metni parçala','Bir cümleyi sözcük ve karakter düzeyinde inceleyin.'],['cihaz','Bilgisayarım yeter mi?','Bilgisayarınızın belleğini modellerin gereksinimleriyle karşılaştırın.'],['kod','Kod örnekleri','Anlamsal arama ve metin karşılaştırma için Python örneklerini inceleyin.'],['fikir','Ne geliştirebilirim?','İlgi alanınıza göre 30 proje fikrini inceleyin.']];
+const cards=()=>'<div class="index">'+labs.map(([url,t,p],i)=>`<a href="#${url}"><span>0${i+1}</span><strong>${t}</strong><b aria-hidden="true">↗</b><p>${p}</p></a>`).join('')+'</div>';
+const repo='https://github.com/sercansolmaz/acik-zeka';
+const external=(path,title,cls='')=>`<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${repo}${e(path)}">${title} ↗</a>`;
+const form=(name,title)=>external('/issues/new?template='+name+'.yml',title);
+const report=q=>external('/issues/new?'+new URLSearchParams({title:'[Anlam] '+q.id+' · '+q.anchor,body:'Kayıt: '+q.id+'\nİfade: '+q.anchor+'\nDosya: data/meaning/meaning.jsonl\n\nKararsız kaldığım nokta:\n\nÖnerdiğim düzeltme ve gerekçem:\n'}),'Bu soruya düzeltme öner','feedbacklink');
+function community(){
+ const all=db.questions, reviewed=all.filter(q=>q.status==='human-reviewed').length;
+ main.innerHTML=intro('Projeye katkı','Türkçenin farklı kullanımlarını birlikte toplayalım. Birden fazla doğru yanıtı olan bir soru gördüyseniz kaydı seçip yorumunuzu ekleyebilirsiniz.','Açık Zekâ · Topluluk')+
+ `<div class="actions"><a class="btn primary" href="#oner">Cümle önerin</a>${external('/issues/new?template=idiom.yml','Deyim önerin','btn')}${external('/issues/new?template=meaning-question.yml','Soru yazın','btn')}${external('/issues?q=is%3Aissue%20is%3Aopen%20label%3Agood-first-issue','İlk katkı görevleri','btn')}</div>
+ <section class="review"><div class="stack"><span class="tag">Türkçe anlam veri seti</span><h2>Bir soru seçin</h2><p>Her numara bir soruya karşılık gelir. ${reviewed ? reviewed+' / '+all.length+' soru insan onaylı.' : all.length+' soru insan incelemesi bekliyor.'}</p>
+ <div class="matrix">${all.map((q,i)=>`<button class="${q.status==='human-reviewed'?'checked':''}" title="${e(q.anchor)}" aria-label="${i+1}. soru · ${e(q.anchor)}">${i+1}</button>`).join('')}</div>
+ <small>Seçili soru turuncu renkle gösterilir. Seçimleriniz veri setini değiştirmez.</small></div><div id="record" class="stack" aria-live="polite"></div></section>
+ <h2>Başka nasıl katılabilirim?</h2><div class="communityLinks">${[['new-project','Projeni paylaş'],['translation','Çeviriyi iyileştir'],['docs-fix','Bir yazıyı düzelt'],['tutorial','Rehber öner'],['code-example','Kod örneği ekle'],['dataset','Veri seti öner']].map(([id,t])=>form(id,t)).join('')}</div>
+ <div class="below"><h3>Öneriler nasıl değerlendirilir?</h3><p>Bağlantılar GitHub’da yeni bir sekme açar. GitHub hesabınızla giriş yapıp formu gönderdiğinizde öneriniz herkese açık olur. Kişisel bilgi paylaşmayın. Projeyi yönetenler öneriyi inceler, gerekirse açıklama ister ve kabul edilen değişiklikleri sonraki sürüme ekler.</p><div class="actions">${external('/blob/main/CONTRIBUTING.md','Katkı rehberi')}${external('/issues','Tüm konular')}${external('/pulls','Kod önerileri')}</div></div>`;
+ const buttons=[...main.querySelectorAll('.matrix button')];
+ function select(i){
+ const q=all[i];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('record').innerHTML=`<div class="row"><span class="tag">${e(q.id)}</span><small>${q.status==='human-reviewed'?'İnsan onaylı':'İncelemeye açık'}</small></div><h3>“${e(q.anchor)}”</h3><p>Hangi ifade anlamca en yakın? Başka bir seçenek de doğru olabilir mi?</p><ol type="A">${q.options.map(x=>'<li>'+e(x)+'</li>').join('')}</ol><details><summary>Yanıtı ve gerekçeyi gör</summary><p class="ref">${e(q.options[q.answer])}</p><p>${e(q.explanation.tr)}</p></details><div class="actions">${report(q)}<button id="another">Sonraki →</button></div><small>GitHub’da soru numarasıyla bir taslak açılır. Göndermeden önce gerekçenizi ekleyin.</small>`;
+ $('another').onclick=()=>{select((i+1)%all.length);$('another').focus({preventScroll:true})};
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>select(i));select(Math.max(0,all.findIndex(q=>q.id==='otm-0062')));
+}
+function printScene(){
+ let seed=597;
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ let town='',ripples='',stars='';
+ for(let i=-5;i<110;i++){
+ const x=i*13,y=Math.round(164-25*Math.cos(i/13)-rand()*24);
+ town+=`<g transform="translate(${x} ${y})"><path fill="var(--town)" d="M0 60V0L7 -5 14 0V60Z"/><path d="M3 4h2v3H3Zm6 0h2v3H9ZM3 10h2v3H3Z" fill="var(--window)"/></g>`;
+ }
+ for(let i=0;i<80;i++)ripples+=`M${Math.round(rand()*1260-30)} ${Math.round(rand()*59+173)}h${Math.round(5+rand()*44)}`;
+ for(let i=0;i<26;i++)stars+=`<use href="#spark" transform="translate(${rand()*1200} ${rand()*105}) scale(${.22+rand()*.52})"/>`;
+ return `<svg class="chase" viewBox="0 0 1200 287" aria-hidden="true">
+ <defs>
+ <path id="bird" d="M0 2Q14 -3 24 6Q30 -5 50 -6Q30 0 24 13Q14 4 0 2Z"/>
+ <path id="spark" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10" fill="#ffef9c"/>
+ <path id="cloud" d="M0 0q8 -10 28 -9q11 -21 36 -15q24 -39 57 -6q23 -4 30 17q23 -3 30 8l34 5Z"/>
+ <pattern id="road" x="0" y="0" width="84" height="44" patternUnits="userSpaceOnUse"><path d="M4 24h42m12 -14h16" stroke="var(--curb)" stroke-width="3"/></pattern>
+ </defs>
+ <g class="stars">${stars}</g>
+ <g class="sun"><circle cx="998" cy="86" r="68" fill="var(--sun)"/><circle class="shade" cx="1027" cy="59" r="60" fill="var(--sky)"/></g>
+ <g fill="var(--cloud)"><use href="#cloud" transform="translate(24 72)"/><use href="#cloud" transform="translate(752 50) scale(.72)"/><use href="#cloud" transform="translate(1029 108) scale(.9)"/></g>
+ <path fill="var(--hill)" d="M-10 89Q63 72 158 120T385 125Q520 85 641 136T888 130Q1002 110 1205 67V213H-10Z"/>
+ <g fill="var(--spire)">
+ <path d="M0 152Q84 89 203 143T425 143Q493 129 639 151T881 139Q1061 61 1200 131V184H0Z" opacity=".48"/>
+ <g transform="translate(1051 32)"><path d="M-17 128V52H-21V45H-18L-1 7V0H1V7L20 45H23V52H19V128Z"/><path stroke="var(--window)" stroke-width="4" d="M-17 43h36M-17 54h36M-11 61v10m11 -10v10m11 -10v10M-11 78v8m11 -8v8m11 -8v8"/></g>
+ <g transform="translate(67 49)"><path d="M0 100V71H10Q12 46 37 45V39H40V45Q63 46 66 71H80V100ZM-6 95V36H-8V33H-6L-4 1 -2 33H0V36H-2V95ZM81 97V35H79V32H81L84 -3 86 32H88V35H86V97Z"/></g>
+ </g>${town}
+ <path fill="var(--water)" d="M0 168H1200V237H0Z"/>
+ <path stroke="var(--glint)" stroke-width="2" d="${ripples}"/>
+ <g class="ferry" transform="translate(590 181)">
+ <path fill="#fffef0" d="M-42 5V-9H-27V-17H30V-9H43V5Z"/><path d="M-6 -17V-31H5V-17M-48 3H54L42 14H-37Z" fill="#172764"/>
+ <path d="M-36 -4h74M-22 -13h48" stroke="#3655ac" stroke-width="4" stroke-dasharray="5 4"/>
+ <path stroke="#fc5735" stroke-width="5" d="M-6 -25H5"/><path stroke="white" d="M-72 15H50" stroke-width="3"/>
+ </g>
+ <g fill="var(--ink)"><use href="#bird" transform="translate(522 65) rotate(-9) scale(.76)"/><use href="#bird" transform="translate(571 47) scale(.53)"/><use href="#bird" transform="translate(602 57) rotate(13) scale(.38)"/></g>
+ <path fill="var(--ground)" d="M0 231H1200V288H0Z"/>
+ <path stroke="var(--curb)" stroke-width="3" d="M0 232H1200"/>
+ <path fill="url(#road)" d="M0 234H1200V288H0Z"/>
+ <g fill="var(--shadow)"><ellipse cx="363" cy="253" rx="123" ry="6"/><ellipse cx="847" cy="253" rx="123" ry="6"/></g>
+ <g class="cat runner"><g fill="currentColor">
+ <path d="M113 137C38 167 65 67 10 78C30 53 62 76 70 100Q81 132 114 112Z"/>
+ <path d="M142 149Q85 171 62 203L24 195Q17 187 29 184L51 183 94 134ZM119 151L107 185 145 203Q152 199 146 193L125 177 156 151Z"/>
+ <path d="M91 143Q94 98 142 98L215 100 233 90 226 62 255 79 280 55 283 95 300 104 284 121 259 132 246 151 158 153Q100 175 91 143Z"/>
+ <path d="M197 142L209 168 246 205Q260 209 260 200L232 160 247 140M215 145L287 171 324 154Q325 146 311 147L286 152 239 128Z"/>
+ <path d="M165 100l4 27 9 -27m9 0 3 20 9 -20M110 110l5 17 8 -23" fill="var(--sky)"/>
+ <path d="M256 96Q267 81 278 93Q267 107 256 96" fill="white"/><circle cx="271" cy="93" r="4.6" fill="#101936"/>
+ <path d="M265 109l48 -13M268 112l49 3M267 115l43 13" fill="none" stroke="currentColor" stroke-width="2"/>
+ <path d="M229 99l28 37 -9 5 -29 -39Z" fill="var(--red)"/>
+ <path d="M40 158L-11 161 31 153ZM28 135L-46 137 14 131Z"/>
+ </g></g>
+ <g class="dog runner"><g fill="currentColor">
+ <path d="M102 117Q59 114 25 64Q23 118 95 143M108 148L74 184 13 184Q5 176 25 172L58 166 87 122ZM156 149L109 181 148 201Q157 211 138 212L80 189 79 165 115 133Z"/>
+ <path d="M74 148Q69 106 104 96Q130 88 181 101Q207 106 226 75L246 58Q257 43 283 62L296 79 336 76 325 106 288 111 310 117Q300 127 278 124L255 166 230 176 185 153 99 158Z"/>
+ <path d="M190 146Q219 192 271 214Q289 213 276 201L250 172 243 149ZM222 145L300 166 337 148Q339 139 319 141L296 146 248 124Z"/>
+ <path d="M252 61Q229 26 192 53Q177 67 151 52Q189 99 231 70Z"/>
+ <path d="M254 79a11 11 0 1 0 22 0a11 11 0 1 0-22 0" fill="white"/><circle cx="270" cy="78" r="5.5" fill="#101936"/>
+ <path d="M232 67L269 141 259 153 218 87Z" fill="var(--red)"/>
+ <circle cx="266" cy="151" r="9" fill="var(--red)"/>
+ <path d="M305 111Q316 135 326 117Q327 109 303 109Z" fill="var(--red)"/>
+ <path d="M314 77l15 16 -2 3 -19 -19ZM134 105Q137 126 158 129T184 104Z" fill="var(--sky)"/>
+ <path d="M55 144L-10 149 38 141ZM35 126L-35 128 25 122ZM36 157L-21 163 23 156Z"/>
+ </g></g></svg>`;
+}
+const modelNotes={
+ embedding:['Anlamsal arama','Arşivde bir konuyu, farklı sözcüklerle anlatılmış olsa bile bulmak.','Örneğin “gece dinlenememek” sorgusuyla uyku hakkındaki bir yazıyı arayabilirsiniz. Model, sorguyu ve belgeleri sayılarla temsil eder. Belgeleri yakınlıklarına göre sıralamak için bu sayılar kullanılır. Model kendi başına yanıt yazmaz.','embedding-nedir'],
+ base:['Dil modelini uyarlama','Bir temel modeli belirli bir alana ait metinlerle eğitmeye devam etmek.','Örneğin bir araştırma ekibi, kullanım izni olan metinlerle modeli kendi alanının terimlerine uyarlayabilir. Ek eğitim, donanım ve görev bazında değerlendirme gerekir. Bu sürüm doğrudan sohbet için hazırlanmamıştır.','base-ve-instruct-farki'],
+ translation:['Çeviri','Bir metni başka bir dilde ifade etmek.','Örneğin bir makale özetinin çeviri taslağını hazırlayabilirsiniz. Hedef dil desteğini model kartından kontrol edin. Özellikle terimleri, adları ve sayıları yayımlamadan önce kaynak metinle karşılaştırın.','bilge-nedir']
+};
+function modelIndex(){
+ return `<div class="modelIndex">${db.models.filter(m=>m.hfId).map(m=>{
+ const [name,desc,example,slug]=modelNotes[m.category];
+ return `<details><summary><span>${name}</span><span>${desc}</span><code>${e(m.name)}</code><b aria-hidden="true"></b></summary>
+ <div class="expanded"><p>${example}</p><div class="actions"><a href="#oku/${slug}">İlgili rehber →</a><a href="${e(m.links.huggingface)}" target="_blank" rel="noopener noreferrer">Model kartı ↗</a></div></div></details>`;
+ }).join('')}</div>`;
+}
+function models(){
+ main.innerHTML=intro('BİLGE modelleri','Bir kullanım alanını seçerek örneği ve modelin sınırlarını inceleyebilirsiniz. Aşağıdaki bilgiler proje kataloğunun 12 Aralık 2026 tarihli sürümüne dayanır.','Model rehberi')+
+ modelIndex()+`<div class="below"><h2>Duyurulan modeller</h2><p>${db.models.filter(m=>!m.hfId).map(m=>e(m.name)).join(' ve ')} katalog tarihinde duyurulmuştu. Güncel erişim için <a href="https://www.bilge.gov.tr/acik-modellerimiz/">resmî model sayfasına</a> bakabilirsiniz.</p><div class="actions">${link('cihaz','Donanım gereksinimleri')}${link('oku/model-lisanslari','Model lisansları')}${link('kod','Python örnekleri')}</div></div>`;
+}
+function about(){
+ main.innerHTML=`<article class="narrow flow">${intro('Açık Zekâ hakkında','Açık Zekâ, BİLGE modellerinin Türkçede nasıl kullanılabileceğini anlatan ücretsiz, açık kaynaklı bir topluluk projesidir.','Proje bilgileri')}
+ <h2>Açık Zekâ nedir?</h2><p>Açık Zekâ bağımsız bir açık kaynak projesidir. TÜBİTAK veya TÜBİTAK BİLGEM ile resmî bir bağlantısı yoktur. Bu kurumlar projeyi hazırlamamış, onaylamamış veya desteklememiştir. BİLGE adı yalnızca ilgili modelleri tanımlamak için kullanılır.</p>
+ <h2>Burada ne denenebilir?</h2><p>“Yüz” ve “${(db.scenes.length+1).toLocaleString('tr-TR')} hareketli cümle” deneylerinde cümleler ve çizimler önceden hazırlanmıştır. Kelime ağı aynı metinde geçen sözcükleri, arama aracı ortak sözcükleri gösterir. Ana sayfadaki üç örnek, sözlük destekli kelime araması, önceden hazırlanmış çeviriler ve ardışık kelime sayımı kullanır. Bu sürümde BİLGE çalıştırılmıyor. Projeye ait bir model performans sonucu henüz yoktur.</p>
+ <p>Türkçe anlam soruları ve arama örneklerinin kaynak eşleştirmeleri yapay zekâ yardımıyla hazırlandı. ${db.questions.filter(q=>q.status!=='human-reviewed').length} soru insan incelemesi bekliyor. Testteki sayı, seçimlerinizin taslak anahtarla kaç kez eşleştiğini gösterir. Bilimsel bir dil yeterliği ölçümü değildir.</p>
+ <h2>Kaynaklar ve güncellik</h2><p>Model bilgileri 12 Aralık 2026 tarihli proje araştırmasına dayanır. Yeni sürümler, kullanım şartları ve indirmeler için <a href="https://www.bilge.gov.tr/acik-modellerimiz/">BİLGE model sayfasını</a>, <a href="https://huggingface.co/BILGEM-AI">BİLGEM model kartlarını</a> ve <a href="https://www.bilge.gov.tr/license">lisans metnini</a> inceleyebilirsiniz.</p>
+ <p>Proje kodu MIT, özgün veri ve rehberler CC BY 4.0 lisansıyla paylaşılır. Model lisansları ayrıdır. <a href="${repo}/blob/main/docs/evaluation-methodology.md">Değerlendirme yöntemi ↗</a></p>
+ <h2>Model kaynakları</h2><p>Bu rehberdeki model dosyalarının kaynağı <a href="https://huggingface.co/BILGEM-AI">TÜBİTAK BİLGEM’in resmî hesabıdır</a>. Site model ağırlığı indirmez. Model dosyalarına erişim için ilgili model kartındaki koşulları inceleyin.</p>
+ <h2>Gizlilik ve düzeltmeler</h2><p>Belge metni ve sorularınız tarayıcınızda işlenir. Belge aracı sözcükleri karşılaştırarak ilgili cümleleri alıntılar. Metin analizi cümle uzunluğuna, karşılaştırma ise sözcük ve noktalama farklarına bakar. Bu işlemler BİLGE çalıştırmaz. Belge metni dış hizmetlere gönderilmez. Öneri formundaki GitHub bağlantısını açarsanız taslağınız GitHub’a aktarılır. Gönderdiğiniz öneriler herkese açıktır. Kişisel bilgi eklemeyin.</p>
+ <p><a href="#topluluk">Bir düzeltme önerin</a> veya ${external('/issues','GitHub’daki konuları inceleyin')}.</p></article>`;
+}
+
+// Original line drawing. Positions here describe the illustration, not model data.
+function bosphorus(){
+ let state=87;
+ const rnd=()=>((state=16807*state%2147483647)/2147483647);
+ const f=n=>+n.toFixed(1);
+ const path=(d,c,w=1,o=1,attr='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" opacity="${o}" ${attr}/>`;
+ const dot=(x,y,r,c)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${c}"/>`;
+ const cyan='#5af2e0',ice='#b7fff6',blue='#448eed',dusk='#1b5383',ink='#081c32';
+ let banks='',sea='',deck='',stars='',lights='',city='';
+ for(let i=0;i<168;i++){
+  let x=40+rnd()*800,y=15+rnd()*262;
+  stars+=dot(x,y,i%12===0?1.35:.62,i%8===0?ice:'#347ba2');
+ }
+ for(let k=0;k<16;k++){
+  let d='';
+  for(let x=0;x<=840;x+=5){
+   const y=290+k*3.1-11*Math.cos(x/40+k*.09)-16*Math.sin(x/92)-14*Math.sin(x/65+k*.18)-36*Math.exp(-((x-750)**2)/14500);
+   d+=(x?'L':'M')+x+' '+f(y);
+  }
+  banks+=path(d,k%3?blue:cyan,.85,.18+k*.009);
+ }
+ for(let i=0;i<155;i++){
+  const x=i*5.6,y=310-Math.cos(x/42)*10-55*Math.exp(-((x-740)**2)/10400)-rnd()*17;
+  city+=path('M'+f(x)+' 344V'+f(y)+'h5v'+f(344-y),dusk,.6,.75,'fill="'+ink+'"');
+  if(i%3)city+=dot(x+1,y+3,.86,i%4===0?ice:blue);
+ }
+ for(let i=0;i<38;i++){
+  const y=330+i*2.55,d=['M0 '+f(y)];
+  for(let x=0;x<850;x+=10)d.push('L'+x+' '+f(y+(1.4+i*.12)*Math.sin(x/48+i*.31)+Math.sin(x/17+i*.21)));
+  sea+=path(d.join(' '),i%4===0?cyan:blue,.75,.2+i*.008);
+ }
+ for(let i=0;i<156;i++){
+  const x=[238,596,666,706][i%4]+(rnd()-.5)*115;
+  sea+=path('M'+f(x)+' '+f(332+rnd()*78)+'h'+f(1+rnd()*17),i%4===2?blue:cyan,1.3,.24+rnd()*.6);
+ }
+ // Two supporting frames in perspective and paired suspension cables.
+ for(const rear of [true,false]){
+  const shift=rear?-1:0,near=rear?553:618,far=rear?214:239;
+  const top=x=>254-(x-220)*.105+(rear?-8:0);
+  const roof=x=>x===near?39:160;
+  for(const x of [near,far]){
+   const w=x===near?11:5,y=roof(x),floor=332+shift*2;
+   deck+=path(`M${x-w} ${floor}L${x-w*.5} ${y}h${w}L${x+w} ${floor}Z`,rear?blue:cyan,1.45,1,'fill="'+ink+'"');
+   deck+=path('M'+x+' '+y+'V'+floor,blue,2,.8);
+   deck+=dot(x,y,2.6,'#ff946c');
+   if(!rear){
+    const delta=x===near?65:25;
+    for(const yy of [y+11,top(x)-4,top(x)+50]){
+     deck+=path(`M${x-delta} ${yy-3}L${x} ${yy}v${w*.63}L${x-delta} ${yy+w*.63-3}Z`,cyan,1,.82,'fill="#134767"');
+    }
+   }
+  }
+  const cable=x=>{
+   if(x<far)return 163+89*(1-Math.max(0,x/ far)**2.7);
+   if(x>near)return 43+147*(1-Math.exp(-(x-near)/150));
+   const t=(x-far)/(near-far);return 163-120*t+311*t*(1-t);
+  };
+  let d='';
+  for(let x=0;x<=840;x+=2){
+   d+=(x?'L':'M')+x+' '+f(cable(x));
+   if(x%10===0&&top(x)>cable(x))deck+=path(`M${x} ${f(cable(x))}V${f(top(x))}`,rear?blue:cyan,.85,rear?.35:.63);
+  }
+  deck+=path(d,rear?blue:ice,rear?1.3:2);
+  deck+=path(`M0 ${top(0)}L840 ${top(840)}`,cyan,1.8);
+ }
+ deck+=path('M0 277L840 189 840 201 0 281Z',cyan,1.2,1,'fill="#0c3652"');
+ for(let x=0;x<840;x+=8){
+  const y=277-.105*x;
+  deck+=path(`M${x} ${f(y)}l4 ${f(4+x*.009)} 4 -${f(4.8+x*.009)}`,cyan,.75,.6);
+  lights+=dot(x,y-4,x>490?1.4:1,ice);
+ }
+ return `<svg class="strait" aria-hidden="true" viewBox="0 0 840 420" fill="none">
+ <defs><linearGradient id="veil"><stop stop-color="white" stop-opacity="0"/><stop offset=".24" stop-color="white"/></linearGradient><mask id="coast"><rect width="840" height="420" fill="url(#veil)"/></mask></defs>
+ <g mask="url(#coast)">${stars}${banks}${city}<path d="M0 330H840V420H0Z" fill="${ink}"/>${sea}${deck}${lights}
+ <path class="crossing" stroke="${ice}" stroke-width="3" stroke-linecap="round" stroke-dasharray="15 900" d="M0 273L840 185"/>
+ <g transform="translate(394 345)"><path fill="${ink}" stroke="${cyan}" d="M-52 0h104L41 10h-81ZM-36 -2v-10h14v-8h41v8h16v10M-5 -20v-10h9v10"/><path stroke="${ice}" stroke-width="3" stroke-dasharray="4 4" d="M-31 -7h64M-18 -16h34"/><path stroke="${ice}" d="M-80 12H55M-50 15H20"/></g></g></svg>`;
+}
+/*EXAMPLE_CODE*/
+const uses=[
+ ['embedding','Belgelerde anlam arama','Bir arşivde, aradığınız kelimeler geçmese bile konuyla ilgili metinleri bulun.','“Gece dinlenemiyorum” sorgusuyla uyku düzenini anlatan yazıları arayabilirsiniz. Model metinleri sayısal olarak temsil eder. Uygulamanız bu temsilleri karşılaştırarak en yakın belgeleri sıralar.','Metin benzerliğini öğrenin','embedding-nedir'],
+ ['translation','Metin çevirisi','Bir makalenin özetini veya bir teknik belgenin bölümlerini başka bir dile çevirin.','Örneğin bir araştırma ekibi, makale özetleri için çeviri taslakları hazırlayabilir. Dil desteğini model kartından, terimleri ve sayıları da özgün metinden kontrol edin.','Model ailesini tanıyın','bilge-nedir'],
+ ['base','Alana özel model geliştirme','Temel modeli kendi alanınıza ait metinlerle eğiterek uzmanlık terimlerine uyarlayın.','Örneğin bir ekip, kullanım izni olan teknik raporlarla modelin eğitimine devam edebilir. Bu seçenek ek eğitim ve değerlendirme gerektirir. Temel model hazır bir sohbet asistanı değildir.','Temel model nedir?','base-ve-instruct-farki']
+];
+function home(){
+ main.innerHTML=`<section class="coast"><div class="coastInside">
+ <div class="definition">
+ <h1>Açık Zekâ</h1>
+ <p class="independentNote"><strong>Bağımsız bir açık kaynak projesidir.</strong> TÜBİTAK veya TÜBİTAK BİLGEM ile resmî bir bağlantısı yoktur.</p>
+ <p>Bir kelimenin yerini değiştirin, anlamı nasıl etkilediğini görün. Kendi metinlerinizi karşılaştırın, belgelerinizde arama yapın.</p>
+ <p><a class="modelGuideLink" href="#modeller">BİLGE nedir?</a> BİLGE, TÜBİTAK BİLGEM’in Türkçe için geliştirdiği dil modellerinin ortak adı.</p>
+
+<div class="guideLinks"><a id="jumpDemo" href="#examples">3 kullanım örneği <span aria-hidden="true">↓</span></a><a href="#meslek">8 meslek <span aria-hidden="true">→</span></a><a href="#fikir">30 proje fikri <span aria-hidden="true">→</span></a></div>
+ <h2 id="toolHeading">Burada ne yapabilirsiniz?</h2>
+ <p class="toolNote">Ücretsiz araçlar tarayıcınızda çalışır. Bu sitede BİLGE çalıştırılmaz.</p>
+ ${window.toolMenu()}
+ </div><div id="homeLab"></div></div></section>
+ ${window.discoveryLinks()}<div class="byline"><span>Model adları bilgi vermek amacıyla kullanılır. Örnekler eğitim amaçlıdır.</span><a href="#hakkinda">Kaynaklar ve yöntem →</a></div>
+ <section id="examples" aria-labelledby="demoTitle"></section>
+ <section class="tasks"><div class="sectionHead"><h2>Hangi iş için hangi model?</h2><a href="#cihaz">Donanım gereksinimleri →</a></div>
+ ${uses.map(([category,title,text,detail,action,guide],i)=>{
+ const m=db.models.find(model=>model.category===category&&model.hfId);
+ return `<details name="use" class="usecase"><summary><span class="caseName"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="${['M18 27H5V4H23V12M9 10H19M9 15H15M23 15a5.6 5.6 0 1 0 .01 0M27 25l4 5','M2 7h17M10 3v4M15 7q-1 11-13 15M6 11q2 5 9 9M16 29l7-18 7 18M19 23h9','M2 9l14-7 14 7-14 7ZM2 15l14 7 14-7M2 22l14 7 14-7'][i]}"/></svg>${title}</span><span>${text}</span><code>${e(m.name)}</code><b aria-hidden="true"></b></summary>
+ <div class="expanded"><p>${detail}</p><div class="actions"><a href="#oku/${guide}">${action} →</a><a href="${e(m.links.huggingface)}" target="_blank" rel="noopener noreferrer">Resmî model kartı ↗</a></div></div></details>`
+ }).join('')}</section>
+ <div class="nextSteps"><section><h2>Bir de “yüz”ü deneyin</h2><p>“Yüz” bir sayı mı, bir insanın yüzü mü, yoksa yüzme komutu mu? Cümleyi değiştirip çizime bakın.</p>
+ <a href="#yuz">Bir sözcük, üç anlam →</a><a href="#test">Türkçe anlam testi →</a><a href="#dene">Tüm deneyler →</a></section>
+ <section><h2>Uygulama geliştirme</h2><p>Kendi belgelerinizde arama yapan bir uygulamanın nasıl kurulacağını öğrenin. Kod örneklerini ve farklı meslekler için hazırlanan proje fikirlerini inceleyin.</p>
+ <a href="#fikir">30 proje fikri →</a><a href="#kod">Python örnekleri →</a><a href="#topluluk">Projeye katkıda bulunun →</a></section></div>`;
+ window.sentenceGallery(0,{home:true,root:$('homeLab'),rows:db.scenes,escape:e,original:printScene});
+ homeExamples();
+}
+function meanings(){
+ main.innerHTML=`<div class="edition">
+ <section class="feature" aria-labelledby="featureTitle">
+ <div class="dateline"><h1 id="featureTitle">Bir sözcük, üç anlam</h1><span>Çizimlerden birini seçin ↓</span></div>
+ <div class="folioArt">
+ <svg class="plate" viewBox="0 0 1320 380" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="ben" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><circle cx="3" cy="3" r="1.8" fill="var(--black)"/></pattern>
+ <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path d="M1 0V6" stroke="var(--black)" stroke-width="2.3"/></pattern>
+ <pattern id="foam" width="48" height="22" patternUnits="userSpaceOnUse"><path d="M-3 3Q12 21 24 5Q36 20 51 4" fill="none" stroke="var(--sea)" stroke-width="4"/></pattern>
+ <path id="waveLine" d="M874 268q32 35 63 0q32 35 63 0q32 35 63 0q32 35 63 0q32 35 63 0q32 35 63 0q32 35 63 0"/>
+ <clipPath id="hair"><path d="M10 312L69 98Q95 -1 197 34L251 66 158 303Z"/></clipPath>
+ <filter id="pressInk" x="-8%" y="-10%" width="116%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="7" result="shake"/><feDisplacementMap in="SourceGraphic" in2="shake" scale="2.4"/></filter>
+ <filter id="rough"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<g filter="url(#pressInk)">
+<!-- Two intersecting planes of a face -->
+<g data-sense="0">
+<path d="M6 343L60 138Q78 32 171 28L202 51 153 268 92 341Z" fill="url(#lines)"/>
+<path d="M58 199C23 100 96 3 193 35Q271 40 272 150L315 211 265 216 254 292 175 278 190 344 62 344 102 240Z" fill="var(--verm)"/>
+<path d="M56 190Q-1 19 189 23Q254 24 286 103L173 85 118 211Z" fill="var(--black)"/>
+<path d="M73 179C42 151 12 187 36 223Q53 247 89 226Z" fill="var(--verm)"/>
+<path d="M47 194Q61 181 73 212L55 208" fill="none" stroke="var(--black)" stroke-width="5"/>
+<path d="M177 90L262 112 259 145 224 141 241 219 152 262Z" fill="var(--gold)"/>
+<path d="M176 154Q226 112 264 160Q217 199 176 154Z" fill="var(--sheet)"/>
+<circle class="pupil" cx="230" cy="155" r="18" fill="var(--black)"/><circle cx="236" cy="150" r="4.5" fill="var(--sheet)"/>
+<path d="M166 129Q203 91 265 128Q216 116 166 129M251 159 283 214 243 207Z" fill="var(--black)"/>
+<path d="M190 237Q234 221 268 236L252 243 267 254Q218 258 190 237" fill="var(--black)"/>
+<circle cx="140" cy="204" r="37" fill="url(#ben)"/>
+<path d="M102 246L175 278 181 305Z" fill="var(--black)"/>
+<path d="M48 316 180 312 247 344 40 344Z" fill="var(--sea)"/>
+<path d="M288 131l39 -23m-35 38 44 -6m-40 23 29 12" fill="none" stroke="var(--black)" stroke-width="4"/>
+</g>
+<!-- Hand-drawn lettering -->
+<g fill="var(--black)" class="lettering">
+<path d="M324 100H404L451 226 482 100H555L485 308Q468 366 403 366H355V309H399Q416 309 422 294Z"/>
+<path d="M560 100H634V218Q635 247 663 246Q696 245 696 209V100H771V295H700V268Q678 305 623 300Q560 296 560 232Z"/>
+<circle cx="615" cy="49" r="34"/><circle cx="710" cy="49" r="34"/>
+<path d="M791 100H976V149L883 239 975 237V295H785V246L877 155 791 156Z"/>
+</g>
+<path d="M541 334Q713 301 941 328L949 331Q754 318 543 348Z" fill="var(--verm)"/>
+<!-- A perforated numeral printed over the type -->
+<g data-sense="1" transform="translate(847 55) rotate(-13)">
+ <g class="stamp">
+ <path fill="var(--gold)" d="M-2 -19H167V64H-2Z"/>
+ <path d="M5 -13H160V58H5Z" stroke="#1b1b18" stroke-width="1.8" stroke-dasharray="3 3" fill="none"/>
+ <g fill="none" stroke="#1b1b18" stroke-width="11"><path d="M26 10L45 2V46"/><ellipse cx="81" cy="22" rx="16" ry="21"/><ellipse cx="124" cy="22" rx="16" ry="21"/></g>
+ </g>
+</g>
+<!-- Freestyle stroke -->
+<g data-sense="2">
+<path d="M943 343L1023 225 1306 248 1316 346Z" fill="url(#foam)"/>
+<path d="M1006 211Q1009 147 1070 144Q1137 142 1140 225L1169 248H1028L1009 240 984 232Z" fill="var(--gold)"/>
+<path d="M1032 155Q1095 107 1139 169L1155 220 1080 228Z" fill="var(--verm)"/>
+<path d="M1001 198L1099 176 1106 191 1061 201 1044 219 1015 217Z" fill="var(--black)"/>
+<path d="M1015 199L1046 192 1037 206 1020 207Z" fill="var(--sheet)"/>
+<path d="M1025 231L1043 232 1030 238Z" fill="var(--black)"/>
+<path d="M1189 270L1241 142 1136 94 1091 98 1048 86 1107 67 1157 65 1284 100Q1306 107 1295 145L1257 273Z" fill="var(--verm)"/>
+<path d="M1242 142L1276 110 1246 216 1218 232Z" fill="url(#ben)"/>
+<path d="M1131 91L1115 117 1101 117 1113 89M1129 234L1188 205 1269 258 1292 277 1081 278Z" fill="var(--gold)"/>
+<path d="M1163 207Q1214 194 1234 247L1207 258Z" fill="var(--black)"/>
+<path d="M1011 274Q1118 195 1216 266L1200 310 991 312Z" fill="var(--sheet)"/>
+<g stroke="var(--sea)" stroke-width="13" fill="none" class="waterline">
+ <use href="#waveLine" transform="translate(332 -21) scale(.75 1)"/>
+ <use href="#waveLine" transform="translate(165 7) scale(.87 1)"/>
+ <use href="#waveLine" transform="translate(0 35)"/>
+</g>
+<path d="M1030 112 1020 68 1034 104M1184 46 1208 8 1196 47M1205 57 1253 35 1214 64M1290 199 1314 179 1294 210" fill="var(--sea)"/>
+</g>
+</g>
+<rect x="0" y="0" width="1320" height="380" filter="url(#rough)" opacity=".085" pointer-events="none" style="mix-blend-mode:multiply"/>
+</svg>
+
+ </div>
+ <div class="legend"><div class="switcher" role="group" aria-label="Yüz sözcüğünün anlamını seçin">
+ ${['Çehre','Sayı','Yüzmek'].map((t,i)=>`<button type="button" data-choice="${i}"><span>0${i+1}</span>${t}</button>`).join('')}
+ </div><div id="context" aria-live="polite" aria-atomic="true"></div>
+ <button id="cycle" aria-label="Sonraki anlam">→</button></div>
+ </section>
+ <section class="reading">
+ <div><h2>Bir model farkı nasıl anlar?</h2><p>“Yüz” sözcüğünün hangi anlamda kullanıldığını çevresindeki sözcüklerden çıkarırız. Örneğin “kıyıya kadar” ifadesi, bir sayıdan değil, yüzme eyleminden söz edildiğine işaret eder.</p>
+ <p>BİLGE’nin metin benzerliği modeliyle bir cümleyi üç farklı açıklamayla karşılaştırabiliriz. Bu deneyi henüz modelle yapmadık. Yukarıdaki örnekler önceden yazıldı. <a href="#hakkinda">Yöntem ve kaynaklar</a></p><a href="#oku/embedding-nedir">Metin benzerliği nasıl ölçülür? ↗</a></div>
+ <div class="subject"><a href="#kovala"><h2>Sıradaki deney <span>↗</span></h2><p>Kim kimi kovaladı? Sözcükleri ve ekleri değiştirin.</p>${printScene()}</a></div>
+ </section></div>
+ <div class="row"><a href="#dene">← Tüm deneyler</a><a href="#modeller">Modelleri inceleyin →</a></div>`;
+ const examples=[
+ ['Kalabalıkta tanıdık bir <em>yüz</em> aradım.', 'Burada “yüz”, bir insanın çehresi.'],
+ ['Bu salonda <em>yüz</em> kişi var.', 'Burada “yüz”, kişi sayısını bildiriyor.'],
+ ['Kıyıya kadar <em>yüz</em>.', 'Burada “yüz”, yüzmek fiilinin emir biçimi.']];
+ let current=0;
+ const choices=main.querySelectorAll('[data-choice]');
+ function choose(i){
+ current=i;
+ choices.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+ main.querySelectorAll('[data-sense]').forEach(g=>g.classList.toggle('picked',Number(g.dataset.sense)===i));
+ $('context').innerHTML=`<p>“${examples[i][0]}”</p><p>${examples[i][1]}</p>`;
+ }
+ choices.forEach((b,i)=>b.onclick=()=>choose(i));
+ main.querySelectorAll('[data-sense]').forEach(g=>g.onclick=()=>choose(Number(g.dataset.sense)));
+ $('cycle').onclick=()=>choose((current+1)%3);
+ choose(0);
+}
+function chaseDemo(id,browse=false){window.sentenceGallery(id,{browse,rows:db.scenes,root:main,escape:e,original:printScene})}
+const categories=['Deyim','Atasözü','Anlam yakınlığı','Olumsuzluk','Ekler','Kültürel bağlam','Konuşma dili','Çok anlamlılık','Sözcük sırası','Yazım'];
+let round=0,qs=[],picks=[];
+function start(){
+ const groups=db.questions.reduce((g,x)=>{(g[x.category]??=[]).push(x);return g},Object.create(null));
+ qs=Object.values(groups).map((group,i)=>({...group[(round+i*3)%group.length],label:categories[i]}));
+ picks=[];quiz();
+}
+function quiz(){
+ const n=picks.length;
+ if(n===qs.length){
+ const hits=qs.filter((q,i)=>q.answer===picks[i]).length;
+ main.innerHTML=`<div class="narrow stack"><div class="panel stack"><div class="tag">Açık Zekâ · Tur ${round+1}</div><h1>${hits} / 10</h1><p>Yanıtlarınız ${hits} soruda taslak cevap anahtarıyla eşleşti. Bu sonuç yalnızca bu turdaki seçimlerinizi gösterir.</p><div class="actions"><button class="primary" id="more">Yeni tur →</button><button id="share">Sonuç kartını indir</button>${link('topluluk','Soru önerin')}</div></div>${qs.map((q,i)=>`<details><summary>${q.answer===picks[i]?'✓':'○'} ${e(q.anchor)}</summary><p>Seçiminiz · ${e(q.options[picks[i]])}</p><p>${e(q.explanation.tr)}</p></details>`).join('')}${link('oku/embedding-nedir','Model bunu nasıl karşılaştırır?')}</div>`;
+ $('more').onclick=()=>{round=(round+1)%10;start()};
+ $('share').onclick=()=>{const c=document.createElement('canvas');c.width=1080;c.height=700;const g=c.getContext('2d');g.fillStyle='#183caf';g.fillRect(0,0,1080,700);g.fillStyle='#fff9e8';g.font='bold 44px Arial';g.fillText('Açık Zekâ   /   Türkçe anlam testi',65,102);g.font='bold 180px Georgia';g.fillText(hits+' / 10',60,355);g.font='36px Arial';g.fillText('Taslak cevap anahtarıyla eşleşen yanıtlarım',65,455);g.font='28px Arial';g.fillText('Türkçe Anlam Laboratuvarı   ·   Tur '+(round+1),65,605);const a=document.createElement('a');a.href=c.toDataURL();a.download='acik-zeka.png';a.click()};
+ }else{
+ const q=qs[n];
+ main.innerHTML=`<div class="narrow stack"><a href="#basla">← Tüm araçlar</a><h1 style="font-size:32px">Türkçemi geliştir</h1><div class="row"><span class="tag">${q.label} · Tur ${round+1}</span><small>Soru ${n+1} / 10</small></div><progress value="${n+1}" max="10" aria-label="Soru"></progress><h2>“${e(q.anchor)}”</h2><p>Hangi cümle anlamca en yakın?</p><div class="pair">${q.options.map((o,i)=>`<button class="opt"><b>${'ABCD'[i]}</b> ${e(o)}</button>`).join('')}</div><div id="feedback" aria-live="polite"></div><small>Yapay zekâyla hazırlanan taslak sorular insan incelemesi bekliyor. BİLGE model testi bekleniyor.</small></div>`;
+ const buttons=main.querySelectorAll('.opt');
+ buttons.forEach((b,i)=>b.onclick=()=>{
+ picks.push(i);buttons.forEach(x=>x.disabled=true);buttons[q.answer].classList.add('ok');if(i!==q.answer)b.classList.add('miss');
+ $('feedback').innerHTML=`<div class="panel"><h3>${i===q.answer?'Anahtarla eşleşti':'Anahtardaki yanıt · '+'ABCD'[q.answer]}</h3><p>${e(q.explanation.tr)}</p><button class="primary" id="next">${n===9?'Sonucumu gör':'Sonraki soru'} →</button>${report(q)}</div>`;$('next').onclick=quiz;$('next').focus({preventScroll:true});
+ });
+ }
+ window.scrollTo(0,0);main.focus({preventScroll:true});
+}
+function search(){
+ main.innerHTML=intro('Aynı fikir, farklı kelimeler','Bir örnek seçin veya kendi sorgunuzu yazın. Hazır örneklerde kelime araması sonuçlarını önceden seçilen taslak kaynakla karşılaştırabilirsiniz.')+`<div class="stack"><label>20 hazır sorgu<select id="example">${options(db.queries.map(q=>q.text))}</select></label><label>40 belgede ara<input id="query" maxlength="250"></label><div class="pair" id="results"></div><div class="note">BİLGE ile anlamsal arama testi bekleniyor. Kelime araması ekleri ayrı tutar. “Uyku” ve “uykusuzluk” farklı sözcükler sayılır.</div>${link('oku/anlamsal-arama-uygulamasi','Kendi aramamı nasıl kurarım?')}</div>`;
+ const show=()=>{
+ const value=$('query').value, set=new Set(words(value)),q=db.queries.find(x=>x.text===value);
+ const ranked=db.docs.map(d=>({...d,m:[...new Set(words(d.title+' '+d.text))].filter(w=>set.has(w))})).filter(d=>d.m.length).sort((a,b)=>b.m.length-a.m.length).slice(0,3);
+ const doc=d=>`<details open><summary>${e(d.title)}</summary><p>${e(d.text)}</p>${d.m?'<small>Ortak sözcükler · '+e(d.m.join(', '))+'</small>':''}</details>`;
+ $('results').innerHTML=`<div class="panel"><h3>Kelime araması</h3>${ranked.map(doc).join('')||'Ortak sözcük bulunamadı.'}</div><div class="panel"><h3>Taslak kaynak</h3>${q?db.docs.filter(d=>q.relevant.includes(d.id)).map(doc).join(''):'Bu sorgu için hazır bir kaynak yok. Örneklerden birini seçebilirsiniz.'}</div>`;
+ };
+ $('example').onchange=()=>{$('query').value=db.queries[$('example').value].text;show()};$('query').oninput=()=>{$('example').selectedIndex=db.queries.findIndex(q=>q.text===$('query').value);show()};$('example').value=10;$('example').onchange();
+}
+function split(){
+ main.innerHTML=intro('Bir cümle kaç parça?','Sözcükler, noktalama ve karakterler farklı biçimlerde sayılabilir. Bir ek getirip iki satırın nasıl değiştiğini izleyin.')+`<div class="stack"><label>50 örnek<select id="sample">${options(db.inputs)}</select></label><label>Metnin<input maxlength="140" id="text"></label><div id="pieces" class="stack"></div><div class="note">Buradaki renkler basit metin bölme kurallarını gösteriyor. BİLGE’nin gerçek metin parçalama sonuçları henüz doğrulanmadı.</div>${link('oku/tokenizer-nasil-calisir','Token nedir?')}</div>`;
+ const show=()=>{const v=$('text').value.normalize('NFC');$('pieces').innerHTML=[['Sözcükler ve noktalama',v.match(/[\p{L}\p{M}\p{N}]+|[^\s]/gu)||[]],['Karakterler ve boşluklar',Array.from(new Intl.Segmenter('tr').segment(v),x=>x.segment)]].map(([t,a])=>`<div class="panel"><h3>${t} · ${a.length}</h3><div class="chips">${a.map(x=>'<span class="token">'+e(x===' '?'␣':x)+'</span>').join('')}</div></div>`).join('')};
+ $('sample').onchange=()=>{$('text').value=db.inputs[$('sample').value];show()};$('text').oninput=()=>{$('sample').selectedIndex=db.inputs.indexOf($('text').value);show()};$('sample').onchange();
+}
+function network(){
+ const rows=[...db.docs.map(d=>d.title+' '+d.text),...db.questions.map(q=>[q.anchor,...q.options].join(' ')),...db.guides.flatMap(g=>{const el=document.createElement('template');el.innerHTML=g.html;return [...el.content.querySelectorAll('p')].map(p=>p.textContent)})];
+ const freq=new Map(),sets=rows.map(s=>new Set(words(s).filter(w=>w.length>3&&w.length<17&&!['için','daha','olarak','olan','gibi','sonra','veya','kadar','önce','aynı','ancak','bunu','http','https'].includes(w))));
+ sets.forEach(a=>a.forEach(w=>freq.set(w,(freq.get(w)||0)+1)));
+ const list=[...freq.keys()].sort((a,b)=>freq.get(b)-freq.get(a)).slice(0,1000).sort((a,b)=>a.localeCompare(b,'tr'));
+ main.innerHTML=intro('Kelime ağı','Bir kelime seçin. Çevresinde, aynı belgede, soru grubunda veya rehber paragrafında en sık birlikte geçtiği sözcükleri göreceksiniz.')+`<div class="stack"><label>${list.length} sözcük arasından seç<select id="pick">${options(list)}</select></label><div class="pair"><div class="panel" id="graph"></div><div class="panel" id="near"></div></div><div class="note">Çizgiler ortak metinleri gösterir. Uzaklıkların sayısal anlamı yoktur. BİLGE vektörleriyle anlam haritası model testi bekliyor.</div></div>`;
+ const draw=()=>{
+ const w=list[$('pick').value],ids=sets.flatMap((s,i)=>s.has(w)?[i]:[]),ns=list.filter(x=>x!==w).map(x=>[x,ids.filter(i=>sets[i].has(x)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||freq.get(a[0])-freq.get(b[0])).slice(0,6);
+ const pts=ns.map(([x],i)=>[x,250+Math.cos(i*Math.PI/3)*145,185+Math.sin(i*Math.PI/3)*153]);
+ $('graph').innerHTML=`<svg class="plot" viewBox="0 0 500 370" aria-hidden="true">${pts.map(([,a,b])=>`<path d="M250 185L${a} ${b}" stroke="#a7b5ac" stroke-width="2"/>`).join('')}${[...pts,[w,250,185]].map(([x,a,b])=>`<g data-word="${x}" transform="translate(${a} ${b})"><rect x="-96" y="-22" width="192" height="44" rx="22" fill="${x===w?'#f6c6ab':'#d9ece2'}"/><text text-anchor="middle" y="6">${e(x)}</text></g>`).join('')}</svg>`;
+ $('near').innerHTML=`<h3>${e(w)} · ${ids.length} metin</h3><div class="chips">${ns.map(([x,n])=>`<button data-word="${x}">${e(x)} · ${n}</button>`).join('')}</div><small>Örnek bağlam</small><p class="flow">${e(rows[ids[0]])}</p>`;
+ main.querySelectorAll('[data-word]').forEach(el=>el.onclick=()=>{$('pick').value=list.indexOf(el.dataset.word);draw()});
+ };$('pick').onchange=draw;$('pick').selectedIndex=Math.max(0,list.indexOf('model'));draw();
+}
+const profiles=[
+['İçerik üreticisi','Videoda konu bul','Benzer başlıkları ayıkla','Yorumları temalara ayır','Podcast arşivini tara','Senaryo için kaynak derle','video dökümlerini zaman kodlu paragraflara'],
+['Öğrenci','Notlarda kavram ara','Tanımları karşılaştır','Sınav sorularını grupla','Ders kitaplarında örnek bul','Çalışma kartlarına kaynak seç','ders notlarını konu başlıklarına'],
+['Öğretmen','Kazanıma uygun etkinlik bul','Tekrarlanan soruları yakala','Anonim geri bildirimleri grupla','Metinlerden okuma listesi yap','Ders hazırlığı için alıntı derle','etkinlik arşivini tekil etkinliklere'],
+['Yazılımcı','Hata raporlarında ara','Yinelenen kayıtları işaretle','Özellik taleplerini grupla','API belgelerinde işlev bul','Kod asistanına belge getir','açık proje belgelerini işlevlere'],
+['Gazeteci ve araştırmacı','Röportajlarda ifade bul','Benzer haberleri eşleştir','Manşetleri konulara ayır','Makale özetlerinde ara','Dosya haber için kaynak derle','kullanım iznin olan metinleri kaynaklı paragraflara'],
+['Girişimci','Ürün kataloğunda ihtiyaca göre ara','Benzer ürünleri eşleştir','Anonim talepleri sınıflandır','Destek belgelerinde çözüm bul','Yardım asistanına kaynak seç','ürün belgelerini başlık ve açıklamalara']];
+function ideas(){
+ main.innerHTML=intro('Neler yapabilirim?','Altı alandaki 30 fikirden birini seçin. İlk denemenizi küçük bir veri setiyle yapın.','Proje bul')+`<div class="stack"><a href="#meslek">Mesleğinize göre örnek uygulama seçin →</a><div class="chips" id="profiles">${profiles.map(p=>'<button>'+p[0]+'</button>').join('')}</div><p>Her fikir Bilge-embedding-1B ile başlar. <a href="#cihaz">Donanımı kontrol et</a>.</p><div id="ideas" class="stack"></div></div>`;
+ const btns=[...$('profiles').children];
+ btns.forEach((b,i)=>b.onclick=()=>{
+ btns.forEach(x=>{x.classList.toggle('primary',x===b);x.setAttribute('aria-pressed',x===b)});
+ const p=profiles[i];$('ideas').innerHTML=p.slice(1,6).map((t,j)=>{
+ const [slug,step,level]=[['semantic-search','Bir soru yazın. En yakın üç kaydın soruyla gerçekten ilgili olup olmadığını kontrol edin.','Kolay'],['similarity','İki metin seçip benzerliklerini karşılaştırın. Yanıltıcı bir örnekle yeniden deneyin.','Kolay'],['clustering','Metinleri üç gruba ayırın. Her gruptan birkaç örneği okuyup gruba ad verin.','Orta'],['semantic-search','Aynı fikri iki farklı biçimde arayın. İlk üç sonuç nasıl değişti?','Orta'],['rag-starter','En ilgili parçaları kaynaklarıyla birlikte bir isteme ekleyin. Yanıt yazdırmak için ayrıca bir üretici model gerekir.','İleri']][j];
+ return `<details class="panel" ${j===0?'open':''}><summary>${t} · ${level}</summary><p>Önce ${p[6]} ayırın. On örnekle başlayın. ${step}</p>${link('oku/'+slug,'Kod tarifine git →')}</details>`;
+ }).join('')});btns[0].click();
+}
+function device(){
+ main.innerHTML='<div class="desk stack"><a href="#basla">← Tüm araçlar</a>'+intro('Bilgisayarım BİLGE çalıştırır mı?','Bellek türünü ve kapasitesini girin. Sonuçlar BF16 biçimindeki modeller içindir. Bu araç cihazınızda hız veya uyumluluk testi yapmaz.','Donanım')+`<div class="stack"><div class="pair"><label>Bellek türü<select id="kind">${options(['Apple Silicon · birleşik bellek','Ayrı GPU · VRAM','Yalnızca CPU · RAM'])}</select></label><label>Bellek (GB)<input type="number" id="mem" min="1" max="8192" step="any" value="16"></label></div><div id="estimate" class="grid" aria-live="polite"></div><div id="tip" class="note"></div><div class="actions">${link('oku/apple-silicon-uzerinde-calistirma','Apple Silicon rehberi')}${link('arac/kur','Kurulum planı oluştur')}</div></div></div>`;
+ const calc=()=>{
+ const n=$('mem').valueAsNumber,k=+$('kind').value;
+ $('tip').textContent=['Birleşik belleği işletim sistemi ve diğer uygulamalar da kullanır. VRAM eşikleri doğrudan uygulanamaz. MPS performansı henüz ölçülmedi.','Eşikler yalnızca bellek içindir. Sürücü, işlem türü ve girdi uzunluğu sonucu değiştirebilir.','Toplam RAM’in bir bölümünü işletim sistemi kullanır. CPU performansı ölçülmedi.'][k]+(k===1?'':' Tahmin her parametre için 2 bayt ve 1 GB için bir milyar bayt kullanır.');
+ $('estimate').innerHTML=$('mem').value && $('mem').validity.valid?db.models.filter(m=>m.hardware).map(m=>{const h=m.hardware,a=parseInt(h.minVramBf16),b=parseInt(h.recommendedVramBf16);
+ if(k!==1){
+ const size=m.parameters*2/1e9;
+ return `<div class="panel flow"><small>${e(m.name)}</small><h3>${n<size?'Ağırlıklar sığmıyor':'Ağırlıklar için yer var'}</h3><p>Yalnızca ağırlıklar yaklaşık ${size.toLocaleString('tr',{maximumFractionDigits:2})} GB tutar. İşlem sırasında ek alan gerekir.</p><a href="${h.source}">Model kaynağı ↗</a></div>`;
+ }
+ return `<div class="panel flow"><small>${e(m.name)}</small><h3>${n<a?'Minimumun altında':n<b?'Minimumu karşılıyor':'Önerilen eşiğe ulaşıyor'}</h3><p>En az ${a} GB<br>Önerilen ${b} GB${b===96?'+':''} VRAM</p><a href="${h.source}">Model kaynağı ↗</a></div>`}).join(''):'1 ile 8192 arasında bir değer gir.'};
+ $('kind').value='1';$('kind').onchange=calc;$('mem').oninput=calc;calc();
+}
+function library(code){
+ main.innerHTML=intro(code?'Python örnekleri':'BİLGE rehberleri',code?'Model içeren adımlar henüz doğrulanmadı. Lisansı inceleyin ve modele özgü kodu okumadan çalıştırmayın.':'İlk kez karşılaşıyorsanız “BİLGE nedir?” yazısıyla başlayın. Sonraki rehberlerde model seçimini, kurulum adımlarını ve uygulama örneklerini bulabilirsiniz.',code?'Geliştir':'Keşfet')+
+ (code?'':'<p style="margin-bottom:24px"><a href="#kod">Python örneklerine geç →</a></p>')+'<div class="grid">'+(code?db.recipes:db.guides).map((g,i)=>`<a class="card" href="#oku/${g.id}"><small class="num">${String(i+1).padStart(2,'0')} ↗</small><h3>${e(g.title)}</h3><p>${e(g.description)}</p></a>`).join('')+'</div>';
+}
+function article(id){
+ const g=[...db.guides,...db.recipes].find(x=>x.id===id);if(!g)return library(false);
+ main.innerHTML=`<div class="narrow flow"><a href="#${g.sources?'ogren':'kod'}">← ${g.sources?'Rehberler':'Kod tarifleri'}</a>${intro(e(g.title),e(g.description),g.sources?'Öğren':'Geliştir')}<div class="note">Varsa model çalıştıran örnekler henüz doğrulanmadı.</div><article>${g.html}</article><p>${external('/issues/new?'+new URLSearchParams({template:'docs-fix.yml',title:'[Dokümantasyon] '+g.title,page_url:g.sources?'content/tr/learn/'+g.id+'.md':'examples/'+g.id+'/README.md'}),'Bu sayfaya düzeltme öner')}</p>${g.sources?'<h3>Kaynaklar</h3>'+g.sources.map(x=>`<p><a href="${e(x)}">${e(x)}</a></p>`).join(''):`<a href="https://github.com/sercansolmaz/acik-zeka/tree/main/examples/${id}">Kaynak dosyaları ↗</a>`}</div>`;
+}
+$('skip').onclick=ev=>{ev.preventDefault();main.focus();main.scrollIntoView()};
+function menu(open){
+ document.querySelector('header').classList.toggle('open',open);
+ $('menu').setAttribute('aria-expanded',String(open));
+}
+$('menu').onclick=()=>menu(!document.querySelector('header').classList.contains('open'));
+$('mainNav').onclick=()=>menu(false);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&document.querySelector('header').classList.contains('open')){menu(false);$('menu').focus()}});
+$('sky').onclick=()=>{
+ const night=document.body.classList.toggle('night');
+ $('sky').title=night?'Gündüze geç':'Geceye geç';
+ $('sky').setAttribute('aria-label',$('sky').title);
+};
+function render(){
+
+ window.sentenceGallery.dispose?.();
+ window.sentenceGallery.dispose=null;
+ menu(false);
+ const [route,id]=location.hash.slice(1).split('/');
+ const routes={...window.discoveryRoutes(id),arac:()=>window.openTool(id),basla:home,examples:home,yuz:meanings,kovala:()=>chaseDemo(id),galeri:()=>chaseDemo(id,true),oner:()=>window.suggestScene({root:main,rows:db.scenes,repo,back:'#kovala'+(db.scenes[Number(id)-1]?'/'+Number(id):''),escape:e}),modeller:models,hakkinda:about,topluluk:community,dene:()=>{main.innerHTML=intro('Türkçe Anlam Laboratuvarı','Türkçe örneklerini tarayıcıda inceleyebilir, bir kelimenin farklı anlamlarını ve eklerin cümleye etkisini görebilirsiniz. Bu sürümde BİLGE modelinin performansı henüz ölçülmedi.')+window.discoveryLinks()+cards()},test:start,ag:network,ara:search,parca:split,fikir:ideas,cihaz:device,ogren:()=>library(false),kod:()=>library(true),oku:()=>article(id)};
+ (Object.hasOwn(routes,route)?routes[route]:home)();
+ document.querySelectorAll('nav a').forEach(a=>{if(a.hash===location.hash)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ document.title=route==='basla'||!route?'Açık Zekâ · Türkçe ve yapay zekâ için bağımsız rehber':(main.querySelector('h1,h2')?.textContent||'Türkçe Anlam Laboratuvarı')+' · Açık Zekâ';window.scrollTo(0,0);main.focus({preventScroll:true});
+ if(route==='examples')$('jumpDemo').click();
+}
+window.addEventListener('hashchange',render);render();
+</script></html>

@@ -13,7 +13,7 @@ __pycache__/
 *.safetensors
 *.bin
 *.gguf
-models/
+/models/
 hf-cache/
 # secrets
 .env

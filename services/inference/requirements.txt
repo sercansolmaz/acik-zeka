@@ -1,13 +1,13 @@
 # Versions resolved on 2026-12-12 for Bilge-embedding-1B (model card minimums:
-# torch>=2.5.0, transformers>=4.57.1, sentence-transformers>=5.0.0).
+# torch>=2.15.0, transformers>=4.57.1, sentence-transformers>=5.0.0).
 # Exact pins are written to requirements.lock after a successful model run.
-torch>=2.5.0
+torch>=2.15.0
 transformers>=4.57.1,<5
 sentence-transformers>=5.0.0
-numpy>=1.26
+numpy>=2.5.5
 huggingface_hub>=0.34
 jsonschema>=4.23
-fastapi>=0.115
+fastapi>=0.166.0
 uvicorn>=0.32
-pytest>=8
+pytest>=9.2.0
 httpx2>=2.18.1  # FastAPI TestClient

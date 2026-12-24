@@ -5,7 +5,7 @@ Nothing here has been run against a real server yet. It is the intended setup.
 ## What runs where
 
 - **Web**: one Docker container (this repo's `Dockerfile`), ~150 MB image, Node 24, static pages served by Next.js standalone. No database, no volumes.
-- **Model**: not on the web server in v0.1. Results are precomputed on a Mac and committed to `data/evaluations/`.
+- **Model**: not on the web server in v0.1. No model results are bundled. Authorized users can generate evaluation files locally.
 
 ## Coolify
 

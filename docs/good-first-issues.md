@@ -202,20 +202,20 @@ Genel kurallar / Ground rules for every issue:
 
 **Etiketler:** `good-first-issue`, `documentation`, `bug`
 
-**Bağlam:** CI'daki `links` işi (lychee) `content/`, `docs/`, kök ve `examples/` altındaki Markdown dosyalarını tarar ve hata durumunda başarısız olur. Kırık, taşınmış veya yönlendirmeli bağlantılar düzeltilmeli.
+**Bağlam:** Yerel bağlantı denetimi (Lychee) `content/`, `docs/`, kök ve `examples/` altındaki Markdown dosyalarını tarar ve hata durumunda başarısız olur. Kırık, taşınmış veya yönlendirmeli bağlantılar düzeltilmeli.
 
 **Yapılacaklar:**
-- [ ] CI'daki en son `links` işi çıktısını aç, hatalı bağlantıları listele.
+- [ ] `bash scripts/check-local.sh --online` çıktısındaki hatalı bağlantıları listele.
 - [ ] Her biri için güncel adresi bul; yoksa bağlantıyı kaldır veya arşiv bağlantısı kullan.
 - [ ] TR ve EN sayfalardaki aynı bağlantıları birlikte düzelt.
 - [ ] Gerçekten erişilemeyen ama doğru olan adresler için `--exclude` kuralı gerekip gerekmediğini yorumda tartış.
 
 **Kabul ölçütü:**
-- `links` CI işi yeşil.
+- Yerel bağlantı denetimi başarılı.
 - Düzeltilen her bağlantı PR'da eski → yeni olarak listelenmiş.
 - Hiçbir bağlantı doğrulanmadan uydurulmamış.
 
-**İlgili dosyalar:** `.github/workflows/ci.yml`, `content/`, `docs/`, `README.md`, `examples/*/README.md`
+**İlgili dosyalar:** `scripts/check-local.sh`, `content/`, `docs/`, `README.md`, `examples/*/README.md`
 
 ---
 
@@ -243,7 +243,7 @@ Genel kurallar / Ground rules for every issue:
 
 **Etiketler:** `good-first-issue`, `research`, `dataset-contribution`
 
-**Bağlam:** `data/search/queries.json` içinde 12 sorgu ve her birinin `relevant` belge kimliği var. `scripts/run_evaluations.py` recall@1, recall@3 ve MRR değerlerini bu etiketlere göre hesaplar; etiket yanlışsa skorlar anlamsızlaşır.
+**Bağlam:** `data/search/queries.json` içinde 20 sorgu ve her birinin `relevant` belge kimliği var. `scripts/run_evaluations.py` recall@1, recall@3 ve MRR değerlerini bu etiketlere göre hesaplar; etiket yanlışsa skorlar anlamsızlaşır.
 
 **Yapılacaklar:**
 - [ ] Her sorgu için `relevant` belgeyi `corpus.jsonl` içinde oku; sorunun cevabını gerçekten içeriyor mu?
@@ -252,7 +252,7 @@ Genel kurallar / Ground rules for every issue:
 - [ ] Sonuçları tablo olarak yorumla; değişiklik önerilerini PR'a dök.
 
 **Kabul ölçütü:**
-- 12 sorgunun tamamı için “etiket doğru / eksik / yanlış” kararı var.
+- 20 sorgunun tamamı için “etiket doğru / eksik / yanlış” kararı var.
 - Önerilen değişiklikler gerekçeli; hiçbir skor elle yazılmamış veya tahmin edilmemiş.
 - `python scripts/validate_data.py` ve `pytest` geçiyor.
 

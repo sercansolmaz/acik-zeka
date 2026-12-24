@@ -1,0 +1,230 @@
+[
+  {
+    "slug": "bilge-embedding-1b",
+    "name": "Bilge-embedding-1B",
+    "hfId": "BILGEM-AI/Bilge-embedding-1B",
+    "status": "released",
+    "category": "embedding",
+    "parameters": 1268058112,
+    "parametersLabel": "1.3B",
+    "license": {
+      "id": "bilge-community-1.0",
+      "name": "Bilge Community License 1.0",
+      "url": "https://bilge.gov.tr/license"
+    },
+    "gated": true,
+    "revision": "fe3d333f21dca7dc28d62bffc9d9a8660f2efd16",
+    "description": {
+      "tr": "Metni 2048 sayıyla temsil eder. Benzer cümleleri ve ilgili belgeleri bulmaya yarar.",
+      "en": "Represents text as 2,048 numbers for similarity and retrieval."
+    },
+    "useCases": [
+      {
+        "tr": "Anlamsal arama ve kümeleme",
+        "en": "Semantic search and clustering"
+      }
+    ],
+    "notFor": [
+      {
+        "tr": "Yanıt yazma",
+        "en": "Generating answers"
+      }
+    ],
+    "hardware": {
+      "minVramBf16": "4 GB",
+      "recommendedVramBf16": "8 GB",
+      "source": "https://bilge.gov.tr/acik-modellerimiz/"
+    },
+    "requirements": [
+      "torch>=2.5.0",
+      "transformers>=4.57.1",
+      "sentence-transformers>=5.0.0"
+    ],
+    "install": null,
+    "links": {
+      "huggingface": "https://huggingface.co/BILGEM-AI/Bilge-embedding-1B",
+      "official": "https://bilge.gov.tr/acik-modellerimiz/"
+    },
+    "relatedLearn": [
+      "embedding-nedir",
+      "bilge-nedir"
+    ],
+    "officialBenchmarks": [
+      {
+        "name": "TR-TEB",
+        "metric": "Mean (type)",
+        "value": 68.22,
+        "source": "https://huggingface.co/BILGEM-AI/Bilge-embedding-1B"
+      },
+      {
+        "name": "TR-TEB",
+        "metric": "Mean (dataset)",
+        "value": 70.44,
+        "source": "https://huggingface.co/BILGEM-AI/Bilge-embedding-1B"
+      }
+    ],
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "bilge-9b-base",
+    "name": "Bilge-9B-base",
+    "hfId": "BILGEM-AI/Bilge-9B-base",
+    "status": "released",
+    "category": "base",
+    "parameters": 9031693312,
+    "parametersLabel": "9.0B",
+    "license": {
+      "id": "bilge-community-1.0",
+      "name": "Bilge Community License 1.0",
+      "url": "https://bilge.gov.tr/license"
+    },
+    "gated": true,
+    "revision": "80a1afcddd45b33cebad7924d3233316d33dde88",
+    "description": {
+      "tr": "Türkçe metinlerle çalışmak ve özel görevlere uyarlamak için temel dil modeli.",
+      "en": "A base language model for Turkish and task adaptation."
+    },
+    "useCases": [
+      {
+        "tr": "Metin tamamlama",
+        "en": "Text completion"
+      }
+    ],
+    "notFor": [
+      {
+        "tr": "Hazır sohbet asistanı",
+        "en": "Out-of-the-box chat"
+      }
+    ],
+    "hardware": {
+      "minVramBf16": "24 GB",
+      "recommendedVramBf16": "48 GB",
+      "source": "https://bilge.gov.tr/acik-modellerimiz/"
+    },
+    "requirements": [
+      "transformers>=5"
+    ],
+    "install": null,
+    "links": {
+      "huggingface": "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+      "official": "https://bilge.gov.tr/acik-modellerimiz/"
+    },
+    "relatedLearn": [
+      "base-ve-instruct-farki",
+      "bilge-nedir"
+    ],
+    "officialBenchmarks": [],
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "bilge-gemma3-27b-translate",
+    "name": "Bilge-gemma3-27b-translate",
+    "hfId": "BILGEM-AI/Bilge-gemma3-27b-translate",
+    "status": "released",
+    "category": "translation",
+    "parameters": 27432406640,
+    "parametersLabel": "27.4B",
+    "license": {
+      "id": "gemma-bilge",
+      "name": "Gemma + Bilge Additional Terms",
+      "url": "https://bilge.gov.tr/license"
+    },
+    "gated": true,
+    "revision": "e9e6fcf101e386ae7d7c8f7b82dffa9afcb0a103",
+    "description": {
+      "tr": "Gemma 3 tabanlı çeviri modeli.",
+      "en": "Translation model based on Gemma 3."
+    },
+    "useCases": [
+      {
+        "tr": "Çeviri",
+        "en": "Translation"
+      }
+    ],
+    "notFor": [
+      {
+        "tr": "Düşük bellekli cihazlarda BF16",
+        "en": "BF16 on low-memory devices"
+      }
+    ],
+    "hardware": {
+      "minVramBf16": "80 GB",
+      "recommendedVramBf16": "96 GB",
+      "source": "https://bilge.gov.tr/acik-modellerimiz/"
+    },
+    "requirements": [],
+    "install": null,
+    "links": {
+      "huggingface": "https://huggingface.co/BILGEM-AI/Bilge-gemma3-27b-translate",
+      "official": "https://bilge.gov.tr/acik-modellerimiz/"
+    },
+    "relatedLearn": [
+      "bilge-nasil-indirilir",
+      "bilge-nedir"
+    ],
+    "officialBenchmarks": [],
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "bilge-1b-base",
+    "name": "Bilge-1B-base",
+    "hfId": null,
+    "status": "announced",
+    "category": "base",
+    "parameters": null,
+    "parametersLabel": null,
+    "license": null,
+    "gated": null,
+    "revision": null,
+    "description": {
+      "tr": "Duyuruldu. İndirme bağlantısı henüz yok.",
+      "en": "Announced. No download link yet."
+    },
+    "useCases": [],
+    "notFor": [],
+    "hardware": null,
+    "requirements": [],
+    "install": null,
+    "links": {
+      "huggingface": null,
+      "official": "https://bilge.gov.tr/acik-modellerimiz/"
+    },
+    "relatedLearn": [
+      "base-ve-instruct-farki",
+      "bilge-nedir"
+    ],
+    "officialBenchmarks": [],
+    "lastVerified": "2026-12-12"
+  },
+  {
+    "slug": "bilge-gemma3-27b-it",
+    "name": "Bilge-gemma3-27B-it",
+    "hfId": null,
+    "status": "announced",
+    "category": "instruct",
+    "parameters": null,
+    "parametersLabel": null,
+    "license": null,
+    "gated": null,
+    "revision": null,
+    "description": {
+      "tr": "Duyuruldu. İndirme bağlantısı henüz yok.",
+      "en": "Announced. No download link yet."
+    },
+    "useCases": [],
+    "notFor": [],
+    "hardware": null,
+    "requirements": [],
+    "install": null,
+    "links": {
+      "huggingface": null,
+      "official": "https://bilge.gov.tr/acik-modellerimiz/"
+    },
+    "relatedLearn": [
+      "base-ve-instruct-farki",
+      "bilge-nedir"
+    ],
+    "officialBenchmarks": [],
+    "lastVerified": "2026-12-12"
+  }
+]

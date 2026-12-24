@@ -82,5 +82,61 @@
     "relevant": [
       "doc-028"
     ]
+  },
+  {
+    "id": "q-13",
+    "text": "Kervanlar Asya ile Avrupa arasında hangi yoldan giderdi?",
+    "relevant": [
+      "doc-010"
+    ]
+  },
+  {
+    "id": "q-14",
+    "text": "Hamuru kabartmak için un ve suyla beslenen kültür",
+    "relevant": [
+      "doc-013"
+    ]
+  },
+  {
+    "id": "q-15",
+    "text": "Kanatlı hayvanlar kışın neden sıcak ülkelere gider?",
+    "relevant": [
+      "doc-022"
+    ]
+  },
+  {
+    "id": "q-16",
+    "text": "Denizin altında renkli canlıların oluşturduğu yaşam alanları",
+    "relevant": [
+      "doc-024"
+    ]
+  },
+  {
+    "id": "q-17",
+    "text": "Kırk iki kilometreden uzun süren koşu yarışı",
+    "relevant": [
+      "doc-032"
+    ]
+  },
+  {
+    "id": "q-18",
+    "text": "Topu çemberden geçirerek sayı kazanılan oyun",
+    "relevant": [
+      "doc-033"
+    ]
+  },
+  {
+    "id": "q-19",
+    "text": "Kentte iki tekerle işe gitmek",
+    "relevant": [
+      "doc-037"
+    ]
+  },
+  {
+    "id": "q-20",
+    "text": "Raylar üzerinde şehirler arasında hızlı yolculuk",
+    "relevant": [
+      "doc-038"
+    ]
   }
 ]
