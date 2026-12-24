@@ -2,23 +2,32 @@ name: CI
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
   web:
+    if: github.event_name == 'workflow_dispatch' || (!github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository)
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: web
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: web/package-lock.json
       - run: npm ci --no-audit --no-fund
       - name: Schemas are in sync with Zod
         run: npm run schemas && git diff --exit-code -- ../data/schemas
@@ -32,22 +41,28 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
 
   data-and-python:
+    if: github.event_name == 'workflow_dispatch' || (!github.event.repository.private && github.event.pull_request.head.repo.full_name == github.repository)
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # No model download in CI: tests never load model weights.
       - name: Install lightweight test deps (CPU torch)
         run: |
-          pip install --index-url https://download.pytorch.org/whl/cpu "torch>=2.5.0"
-          pip install "transformers>=4.57.1,<5" "sentence-transformers>=5.0.0" numpy jsonschema fastapi httpx2 pytest scikit-learn
+          pip install --index-url https://download.pytorch.org/whl/cpu "$(grep '^torch>=' services/inference/requirements.txt)"
+          pip install -r services/inference/requirements.txt scikit-learn
       - name: Dataset schema, duplicate ID and license metadata checks
         run: python scripts/validate_data.py
       - run: python -m pytest
+      - run: python -m unittest discover -s .github/tests
 
   links:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -58,6 +73,7 @@ jobs:
           fail: true
 
   secrets:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
