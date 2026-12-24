@@ -45,7 +45,7 @@ pytest test_lib.py -q
 
 ## Lisans
 
-Bu örnek kodu MIT lisanslıdır (depo kökündeki LICENSE). Model lisansı ayrıdır: bilge-community-1.0. Built with Bilge — https://bilge.gov.tr/license
+Bu örnek kodu MIT lisanslıdır (depo kökündeki LICENSE). Model lisansı ayrıdır: bilge-community-1.0. Modeli kullanan bir ürün yayımlarken gereken atıf örneği: Built with Bilge — https://bilge.gov.tr/license
 
 ## Kaynak
 
@@ -55,4 +55,4 @@ Model kartı: https://huggingface.co/BILGEM-AI/Bilge-embedding-1B
 
 ## English summary
 
-Semantic search over a small Turkish document list or a local folder of `.txt`/`.md` files (`--dir`, split into ~1500-character chunks). Queries use `encode_query`, documents use `encode_document`; the top-k results are printed with their cosine scores. The model needs `trust_remote_code=True`; review the remote code at the pinned revision first. Unit tests run without the model; end-to-end runs with the model are not yet verified. Code: MIT; model: bilge-community-1.0 (Built with Bilge — https://bilge.gov.tr/license).
+Semantic search over a small Turkish document list or a local folder of `.txt`/`.md` files (`--dir`, split into ~1500-character chunks). Queries use `encode_query`, documents use `encode_document`; the top-k results are printed with their cosine scores. The model needs `trust_remote_code=True`; review the remote code at the pinned revision first. Unit tests run without the model; end-to-end runs with the model are not yet verified. Code: MIT; model: bilge-community-1.0 (attribution for products using the model: Built with Bilge — https://bilge.gov.tr/license).

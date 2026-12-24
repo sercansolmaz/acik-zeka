@@ -101,32 +101,16 @@ def run_search(loaded: be.Loaded) -> None:
     )
 
 
-# Ungated, openly licensed tokenizers used for comparison (license checked 2026-12-12).
-COMPARE_TOKENIZERS = [
-    {"id": "bert-turkish", "repo": "dbmdz/bert-base-turkish-cased", "label": "BERTurk (dbmdz, MIT)"},
-    {"id": "qwen2.5", "repo": "Qwen/Qwen2.5-0.5B", "label": "Qwen2.5 (Apache-2.0)"},
-]
-
-
 def run_tokenizer() -> None:
-    from huggingface_hub import model_info
     from transformers import AutoTokenizer
 
     inputs = json.loads((ROOT / "data" / "lab" / "tokenizer-inputs.json").read_text(encoding="utf-8"))
-    tokenizers = [{"id": "bilge", "repo": be.MODEL_ID, "label": "BİLGE (Bilge-embedding-1B)", "revision": be.MODEL_REVISION}]
-    for t in COMPARE_TOKENIZERS:
-        tokenizers.append({**t, "revision": model_info(t["repo"]).sha})
-    loaded = {
-        t["id"]: AutoTokenizer.from_pretrained(t["repo"], revision=t["revision"]) for t in tokenizers
-    }
+    tokenizer = AutoTokenizer.from_pretrained(be.MODEL_ID, revision=be.MODEL_REVISION, trust_remote_code=False)
     items = []
     for text in inputs:
-        by = {}
-        for t in tokenizers:
-            tok = loaded[t["id"]]
-            ids = tok(text, add_special_tokens=False)["input_ids"]
-            pieces = [tok.decode([i]) for i in ids]
-            by[t["id"]] = {"tokens": pieces, "count": len(ids)}
+        ids = tokenizer(text, add_special_tokens=False)["input_ids"]
+        pieces = [tokenizer.decode([i]) for i in ids]
+        by = {"bilge": {"tokens": pieces, "count": len(ids)}}
         items.append({"text": text, "characters": len(text), "words": len(text.split()), "byTokenizer": by})
     import transformers
 
@@ -135,8 +119,8 @@ def run_tokenizer() -> None:
         {
             "kind": "tokenizer",
             "tokenizers": [
-                {"id": t["id"], "label": t["label"], "revision": t["revision"], "library": f"transformers {transformers.__version__}"}
-                for t in tokenizers
+                {"id": "bilge", "label": "BİLGE (Bilge-embedding-1B)", "revision": be.MODEL_REVISION,
+                 "library": f"transformers {transformers.__version__}"}
             ],
             "ranAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "script": SCRIPT + " tokenizer",

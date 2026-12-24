@@ -79,13 +79,9 @@ Kaynak: `https://huggingface.co/api/datasets?author=BILGEM-AI&full=true`. Lisans
 
 Lisans etiketi olmayan veri setleri katalogda "lisans belirtilmemiş — kullanmadan önce kaynağı kontrol edin" olarak gösterilir. Hiçbir veri seti bu depoya kopyalanmaz; yalnızca bağlantı verilir.
 
-## 5. Bağımsız topluluk projeleri (gözlem, 2026-12-12)
+## 5. Model kaynakları
 
-HF araması (`search=bilge`, `filter=base_model:BILGEM-AI/...`) 11 Aralık 2026 itibarıyla onlarca türev gösteriyor: GGUF/MLX/ONNX/OpenVINO nicemlemeleri (ör. `risorc/*`, `yusufpapurcu/*`, `mesutfelat/*-Bilge-embedding-1B-MLX-*`, `BTX24/*-Bilge-Embedding-1B-INT*`), LoRA ve topluluk "Instruct/Sohbet" ince ayarları (ör. `merterbak/Mert-Bilge-9B-Instruct-TR`, `AlperKTS/KTS-Bilge-9B-Sohbet`), bir gayriresmî demo Space'i (`tamerkanak/Bilge-9B-base-unofficial-demo`). GitHub'da `FatihAltunel/bilge-embedding-1b-tr-test` (MIT) bulundu.
-
-Bu projeler **test edilmedi, kaliteleri doğrulanmadı**. Showcase kataloğuna yalnızca sahibi tarafından katkı formuyla eklenen ve bakımcılar tarafından doğrulanan projeler girer; bu liste otomatik olarak vitrine konmaz.
-
-Not: "bilge" kelimesi Türkçede yaygın bir ad olduğu için aramada BİLGE ile ilgisiz pek çok sonuç çıkar (ör. 2023–2025 tarihli kişisel depolar). Bunlar listelenmedi.
+Model dosyaları ve metin parçalayıcılar için yalnızca [TÜBİTAK BİLGEM’in resmî hesabı](https://huggingface.co/BILGEM-AI) kullanılır. Bağımsız dönüştürmeler ve yeniden eğitilmiş sürümler kapsam dışıdır. Taşınabilir sayfa model yüklemez. Belge araması cihazda sözcük eşleştirmesiyle yapılır.
 
 ## 6. İlham alınan projeler
 
@@ -95,7 +91,7 @@ Not: "bilge" kelimesi Türkçede yaygın bir ad olduğu için aramada BİLGE ile
 ## 7. Model çalıştırma stratejisi (karar)
 
 - İlk model `Bilge-embedding-1B`. M1 Max 64 GB'ta (MPS ve CPU) çalıştırılması beklenir; bu **test edilene kadar iddia edilmez**. Sonuçlar `docs/hardware-results.md` dosyasına yazılır.
-- Halka açık sürüm **precomputed** modunda: sonuçlar gerçek model çalıştırılarak üretilir, repo içine JSON olarak konur, her kayıtta model, revision, kütüphane sürümleri, cihaz, dtype, prompt ve tarih bulunur.
+- Halka açık sürüm BİLGE çalıştırmıyor. Yetkili erişimle yapılabilecek model ölçümleri ayrı bir çalışmadır.
 - Model ağırlıkları repoya girmez. GitHub Actions modeli indirmez; model testleri ayrı ve elle tetiklenir.
 
 ## 8. Model değerlendirmesi

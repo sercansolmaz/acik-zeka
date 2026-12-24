@@ -26,18 +26,14 @@ Source: `LICENSE` in the model repositories (Bilge Community License 1.0, last m
 
 | Term | What we do |
 |---|---|
-| Attribution (§2): public products using the model must show "Built with Bilge" + link | Footer on every page, model pages, Lab result pages, About page, README, NOTICE |
+| Attribution (§2): public products using the model must show "Built with Bilge" + link | The published site does not run BİLGE. Apply the notice and license link when distributing a model or publishing a product that uses it. |
 | Naming (§1): "Bilge" / "Bilge-" reserved; derivatives start with your own name | We publish no derived models. Our project name is "Açık Zekâ" |
 | Trademark: "Bilge" or its logo may not be primary or secondary branding of your product | "Bilge" appears only to identify the models (nominative use). No official logos. Domain names should not contain "bilge" |
-| No endorsement (§3) | Independence notice in footer, About, README, OG images |
-| Outputs (§7): may be used for any legal purpose; must not be presented as TÜBİTAK's statements | Lab results are labelled as model outputs from our runs |
+| No endorsement (§3) | Independence notice on the home page, in the footer, About page, README and NOTICE |
+| Outputs (§7): may be used for any legal purpose; must not be presented as TÜBİTAK's statements | No project-generated BİLGE results are published in this release. |
 | Acceptable use (§8) | Lab content is benign language data; contribution review rejects harmful content |
 | Governing law: Türkiye, courts of Ankara | noted |
 
 ## Third parties
 
 See `THIRD_PARTY_NOTICES.md`. Dataset catalog entries link to sources only; no third-party data is copied.
-
-## Open questions for the maintainer
-
-- Whether to ask TÜBİTAK BİLGEM (bilge@tubitak.gov.tr) for written confirmation that the project name, descriptions and attribution placement are acceptable. Not required by the license for nominative use, but cheap insurance before a public launch.

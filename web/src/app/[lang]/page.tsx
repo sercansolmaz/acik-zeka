@@ -48,8 +48,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
 
-      <section className="grid gap-10 border-b border-ink pb-14 pt-12 md:grid-cols-12 md:pt-20">
-        <div className="md:col-span-9">
+      <section className="grid gap-10 border-b border-ink pb-14 pt-12 lg:grid-cols-12 md:pt-20">
+        <div className="lg:col-span-9">
           <p className="mb-6 font-mono text-xs uppercase tracking-[0.18em] text-muted">{dict.home.eyebrow}</p>
           <h1 className="text-5xl font-semibold leading-[1.02] tracking-tight md:text-7xl">{dict.home.heroTitle}</h1>
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted md:text-xl">{dict.home.heroBody}</p>
@@ -62,7 +62,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             </ButtonLink>
           </div>
         </div>
-        <aside className="self-end md:col-span-3">
+        <aside className="max-w-md self-end lg:col-span-3 lg:max-w-none">
           <Notice>{dict.footer.independent}</Notice>
         </aside>
       </section>
