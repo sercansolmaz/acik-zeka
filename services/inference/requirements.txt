@@ -1,7 +1,7 @@
 # Versions resolved on 2026-12-12 for Bilge-embedding-1B (model card minimums:
-# torch>=2.5.0, transformers>=4.57.1, sentence-transformers>=5.0.0).
+# torch>=2.15.0, transformers>=4.57.1, sentence-transformers>=5.0.0).
 # Exact pins are written to requirements.lock after a successful model run.
-torch>=2.5.0
+torch>=2.15.0
 transformers>=4.57.1,<5
 sentence-transformers>=5.0.0
 numpy>=1.26
