@@ -2,7 +2,7 @@
 # torch>=2.15.0, transformers>=4.57.1, sentence-transformers>=5.0.0).
 # Exact pins are written to requirements.lock after a successful model run.
 torch>=2.15.0
-transformers>=4.57.1,<5
+transformers>=5.27.1,<6
 sentence-transformers>=5.0.0
 numpy>=2.5.5
 huggingface_hub>=0.34
